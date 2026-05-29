@@ -277,19 +277,19 @@ void MenuBar::AddToolsMenu()
 {
   QMenu* tools_menu = addMenu(tr("&Tools"));
 
-  tools_menu->addAction(tr("&Resource Pack Manager"), this,
-                        [this] { emit ShowResourcePackManager(); });
+  // tools_menu->addAction(tr("&Resource Pack Manager"), this,
+  //                       [this] { emit ShowResourcePackManager(); });
 
   tools_menu->addAction(tr("&Cheats Manager"), this, [this] { emit ShowCheatsManager(); });
 
-  tools_menu->addAction(tr("FIFO Player"), this, &MenuBar::ShowFIFOPlayer);
+  // tools_menu->addAction(tr("FIFO Player"), this, &MenuBar::ShowFIFOPlayer);
 
-  auto* usb_device_menu = new QMenu(tr("Emulated USB Devices"), tools_menu);
-  usb_device_menu->addAction(tr("&Skylanders Portal"), this, &MenuBar::ShowSkylanderPortal);
-  usb_device_menu->addAction(tr("&Infinity Base"), this, &MenuBar::ShowInfinityBase);
-  usb_device_menu->addAction(tr("&Wii Speak"), this, &MenuBar::ShowWiiSpeakWindow);
-  usb_device_menu->addAction(tr("&Logitech USB Microphone"), this, &MenuBar::ShowLogitechMicWindow);
-  tools_menu->addMenu(usb_device_menu);
+  // auto* usb_device_menu = new QMenu(tr("Emulated USB Devices"), tools_menu);
+  // usb_device_menu->addAction(tr("&Skylanders Portal"), this, &MenuBar::ShowSkylanderPortal);
+  // usb_device_menu->addAction(tr("&Infinity Base"), this, &MenuBar::ShowInfinityBase);
+  // usb_device_menu->addAction(tr("&Wii Speak"), this, &MenuBar::ShowWiiSpeakWindow);
+  // usb_device_menu->addAction(tr("&Logitech USB Microphone"), this, &MenuBar::ShowLogitechMicWindow);
+  // tools_menu->addMenu(usb_device_menu);
 
   tools_menu->addSeparator();
 
@@ -298,17 +298,17 @@ void MenuBar::AddToolsMenu()
 
   tools_menu->addSeparator();
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  m_achievements_action =
-      tools_menu->addAction(tr("Achievements"), this, [this] { emit ShowAchievementsWindow(); });
-#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
-  m_achievements_dev_menu = tools_menu->addMenu(tr("RetroAchievements Development"));
-  m_raintegration_event_hook = AchievementManager::GetInstance().dev_menu_update_event.Register(
-      [this] { QueueOnObject(this, [this] { UpdateAchievementDevelopmentMenu(); }); });
-  m_achievements_dev_menu->menuAction()->setVisible(false);
-#endif  // RC_CLIENT_SUPPORTS_RAINTEGRATION
-  tools_menu->addSeparator();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   m_achievements_action =
+//       tools_menu->addAction(tr("Achievements"), this, [this] { emit ShowAchievementsWindow(); });
+// #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
+//   m_achievements_dev_menu = tools_menu->addMenu(tr("RetroAchievements Development"));
+//   m_raintegration_event_hook = AchievementManager::GetInstance().dev_menu_update_event.Register(
+//       [this] { QueueOnObject(this, [this] { UpdateAchievementDevelopmentMenu(); }); });
+//   m_achievements_dev_menu->menuAction()->setVisible(false);
+// #endif  // RC_CLIENT_SUPPORTS_RAINTEGRATION
+//   tools_menu->addSeparator();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   QMenu* gc_ipl = tools_menu->addMenu(tr("Load GameCube Main Menu"));
 
@@ -319,8 +319,8 @@ void MenuBar::AddToolsMenu()
   m_pal_ipl =
       gc_ipl->addAction(tr("PAL"), this, [this] { emit BootGameCubeIPL(DiscIO::Region::PAL); });
 
-  m_dev_ipl = gc_ipl->addAction(tr("Triforce"), this,
-                                [this] { emit BootGameCubeIPL(DiscIO::Region::Unknown); });
+  // m_dev_ipl = gc_ipl->addAction(tr("Triforce"), this,
+  //                               [this] { emit BootGameCubeIPL(DiscIO::Region::Unknown); });
 
   tools_menu->addAction(tr("Memory Card Manager"), this, [this] { emit ShowMemcardManager(); });
 
@@ -588,8 +588,8 @@ void MenuBar::AddViewMenu()
 
   view_menu->addSeparator();
 
-  AddGameListTypeSection(view_menu);
-  view_menu->addSeparator();
+  // AddGameListTypeSection(view_menu);
+  // view_menu->addSeparator();
   AddListColumnsMenu(view_menu);
   view_menu->addSeparator();
   AddShowPlatformsMenu(view_menu);
@@ -701,25 +701,25 @@ void MenuBar::AddHelpMenu()
   help_menu->addAction(tr("&About"), this, &MenuBar::ShowAboutDialog);
 }
 
-void MenuBar::AddGameListTypeSection(QMenu* view_menu)
-{
-  QAction* list_view = view_menu->addAction(tr("List View"));
-  list_view->setCheckable(true);
-
-  QAction* grid_view = view_menu->addAction(tr("Grid View"));
-  grid_view->setCheckable(true);
-
-  QActionGroup* list_group = new QActionGroup(this);
-  list_group->addAction(list_view);
-  list_group->addAction(grid_view);
-
-  bool prefer_list = Settings::Instance().GetPreferredView();
-  list_view->setChecked(prefer_list);
-  grid_view->setChecked(!prefer_list);
-
-  connect(list_view, &QAction::triggered, this, &MenuBar::ShowList);
-  connect(grid_view, &QAction::triggered, this, &MenuBar::ShowGrid);
-}
+// void MenuBar::AddGameListTypeSection(QMenu* view_menu)
+// {
+//   QAction* list_view = view_menu->addAction(tr("List View"));
+//   list_view->setCheckable(true);
+// 
+//   QAction* grid_view = view_menu->addAction(tr("Grid View"));
+//   grid_view->setCheckable(true);
+// 
+//   QActionGroup* list_group = new QActionGroup(this);
+//   list_group->addAction(list_view);
+//   list_group->addAction(grid_view);
+// 
+//   bool prefer_list = Settings::Instance().GetPreferredView();
+//   list_view->setChecked(prefer_list);
+//   grid_view->setChecked(!prefer_list);
+// 
+//   connect(list_view, &QAction::triggered, this, &MenuBar::ShowList);
+//   connect(grid_view, &QAction::triggered, this, &MenuBar::ShowGrid);
+// }
 
 void MenuBar::AddListColumnsMenu(QMenu* view_menu)
 {
@@ -763,7 +763,7 @@ void MenuBar::AddShowPlatformsMenu(QMenu* view_menu)
   static const QMap<QString, const Config::Info<bool>*> platform_map{
       {tr("Show Wii"), &Config::MAIN_GAMELIST_LIST_WII},
       {tr("Show GameCube"), &Config::MAIN_GAMELIST_LIST_GC},
-      {tr("Show Triforce"), &Config::MAIN_GAMELIST_LIST_TRI},
+      // {tr("Show Triforce"), &Config::MAIN_GAMELIST_LIST_TRI},
       {tr("Show WAD"), &Config::MAIN_GAMELIST_LIST_WAD},
       {tr("Show ELF/DOL"), &Config::MAIN_GAMELIST_LIST_ELF_DOL}};
 
@@ -1108,7 +1108,7 @@ void MenuBar::UpdateToolsMenu(const Core::State state)
   m_ntscj_ipl->setEnabled(is_uninitialized && File::Exists(Config::GetBootROMPath(JAP_DIR)));
   m_ntscu_ipl->setEnabled(is_uninitialized && File::Exists(Config::GetBootROMPath(USA_DIR)));
   m_pal_ipl->setEnabled(is_uninitialized && File::Exists(Config::GetBootROMPath(EUR_DIR)));
-  m_dev_ipl->setEnabled(is_uninitialized && File::Exists(Config::GetBootROMPath(DEV_DIR)));
+  // m_dev_ipl->setEnabled(is_uninitialized && File::Exists(Config::GetBootROMPath(DEV_DIR)));
   m_wad_install_action->setEnabled(is_uninitialized);
   m_import_backup->setEnabled(is_uninitialized);
   m_check_nand->setEnabled(is_uninitialized);

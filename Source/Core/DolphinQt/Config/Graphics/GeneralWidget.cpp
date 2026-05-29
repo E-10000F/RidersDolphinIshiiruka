@@ -96,13 +96,13 @@ void GeneralWidget::CreateWidgets()
   basic_grid->addWidget(m_enable_vsync, 0, 0);
   basic_grid->addWidget(m_enable_fullscreen, 0, 1);
 
-  auto* const precision_timing =
-      new ConfigBool(tr("Precision Frame Timing"), Config::MAIN_PRECISION_FRAME_TIMING);
-  precision_timing->SetDescription(
-      tr("Uses high resolution timers and \"busy waiting\" for improved frame pacing."
-         "<br><br>This will marginally increase power usage."
-         "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"));
-  basic_grid->addWidget(precision_timing, 1, 0);
+  // auto* const precision_timing =
+  //     new ConfigBool(tr("Precision Frame Timing"), Config::MAIN_PRECISION_FRAME_TIMING);
+  // precision_timing->SetDescription(
+  //     tr("Uses high resolution timers and \"busy waiting\" for improved frame pacing."
+  //        "<br><br>This will marginally increase power usage."
+  //        "<br><br><dolphin_emphasis>If unsure, leave this checked.</dolphin_emphasis>"));
+  // basic_grid->addWidget(precision_timing, 1, 0);
 
   // Other
   auto* m_options_box = new QGroupBox(tr("Other"));
@@ -122,11 +122,11 @@ void GeneralWidget::CreateWidgets()
   auto* shader_compilation_box = new QGroupBox(tr("Shader Compilation"));
   auto* shader_compilation_layout = new QGridLayout();
 
-  const std::array<const char*, 4> modes = {{
-      QT_TR_NOOP("Specialized (Default)"),
-      QT_TR_NOOP("Exclusive Ubershaders"),
+  const std::array<const char*, 2> modes = {{
       QT_TR_NOOP("Hybrid Ubershaders"),
-      QT_TR_NOOP("Skip Drawing"),
+      QT_TR_NOOP("Asynchronous Shaders")
+      // QT_TR_NOOP("Not supposed to be here."),
+      // QT_TR_NOOP("Nor this one."),
   }};
   for (size_t i = 0; i < modes.size(); i++)
   {
@@ -273,26 +273,16 @@ void GeneralWidget::AddDescriptions()
       "if emulation speed is below 100%.<br><br><dolphin_emphasis>If unsure, leave "
       "this "
       "unchecked.</dolphin_emphasis>");
-  static const char TR_SHADER_COMPILE_SPECIALIZED_DESCRIPTION[] =
-      QT_TR_NOOP("Ubershaders are never used. Stuttering will occur during shader "
-                 "compilation, but GPU demands are low.<br><br>Recommended for low-end hardware. "
-                 "<br><br><dolphin_emphasis>If unsure, select this mode.</dolphin_emphasis>");
-  // The "very powerful GPU" mention below is by 2021 PC GPU standards
-  static const char TR_SHADER_COMPILE_EXCLUSIVE_UBER_DESCRIPTION[] = QT_TR_NOOP(
-      "Ubershaders will always be used. Provides a near stutter-free experience at the cost of "
-      "very high GPU performance requirements.<br><br><dolphin_emphasis>Don't use this unless you "
-      "encountered stuttering with Hybrid Ubershaders and have a very powerful "
-      "GPU.</dolphin_emphasis>");
   static const char TR_SHADER_COMPILE_HYBRID_UBER_DESCRIPTION[] = QT_TR_NOOP(
       "Ubershaders will be used to prevent stuttering during shader compilation, but "
       "specialized shaders will be used when they will not cause stuttering.<br><br>In the "
       "best case it eliminates shader compilation stuttering while having minimal "
-      "performance impact, but results depend on video driver behavior.");
+      "performance impact, but results depend on video driver behavior."
+      "<br><br><dolphin_emphasis>Recommended for Higher-End Devices.</dolphin_emphasis>");
   static const char TR_SHADER_COMPILE_SKIP_DRAWING_DESCRIPTION[] = QT_TR_NOOP(
       "Prevents shader compilation stuttering by not rendering waiting objects. Can work in "
       "scenarios where Ubershaders doesn't, at the cost of introducing visual glitches and broken "
-      "effects.<br><br><dolphin_emphasis>Not recommended, only use if the other "
-      "options give poor results.</dolphin_emphasis>");
+      "effects.<br><br><dolphin_emphasis>Recommended for Lower-End Devices.</dolphin_emphasis>");
   static const char TR_SHADER_COMPILE_BEFORE_START_DESCRIPTION[] =
       QT_TR_NOOP("Waits for all shaders to finish compiling before starting a game. Enabling this "
                  "option may reduce stuttering or hitching for a short time after the game is "
@@ -322,13 +312,9 @@ void GeneralWidget::AddDescriptions()
 
   m_render_main_window->SetDescription(tr(TR_RENDER_TO_MAINWINDOW_DESCRIPTION));
 
-  m_shader_compilation_mode[0]->SetDescription(tr(TR_SHADER_COMPILE_SPECIALIZED_DESCRIPTION));
+  m_shader_compilation_mode[0]->SetDescription(tr(TR_SHADER_COMPILE_HYBRID_UBER_DESCRIPTION));
 
-  m_shader_compilation_mode[1]->SetDescription(tr(TR_SHADER_COMPILE_EXCLUSIVE_UBER_DESCRIPTION));
-
-  m_shader_compilation_mode[2]->SetDescription(tr(TR_SHADER_COMPILE_HYBRID_UBER_DESCRIPTION));
-
-  m_shader_compilation_mode[3]->SetDescription(tr(TR_SHADER_COMPILE_SKIP_DRAWING_DESCRIPTION));
+  m_shader_compilation_mode[1]->SetDescription(tr(TR_SHADER_COMPILE_SKIP_DRAWING_DESCRIPTION));
 
   m_wait_for_shaders->SetDescription(tr(TR_SHADER_COMPILE_BEFORE_START_DESCRIPTION));
 }

@@ -38,8 +38,8 @@ private:
 
   void ValidateSelectionState();
 
-  void OnUSBWhitelistAddButton();
-  void OnUSBWhitelistRemoveButton();
+  // void OnUSBWhitelistAddButton();
+  // void OnUSBWhitelistRemoveButton();
 
   void BrowseSDRaw();
   void BrowseSDSyncFolder();
@@ -48,10 +48,10 @@ private:
   QVBoxLayout* m_main_layout;
 
   // Misc Settings
-  ConfigBool* m_screensaver_checkbox;
+  // ConfigBool* m_screensaver_checkbox;
   ConfigBool* m_pal60_mode_checkbox;
-  ConfigBool* m_connect_keyboard_checkbox;
-  ConfigBool* m_wiilink_checkbox;
+  // ConfigBool* m_connect_keyboard_checkbox;
+  // ConfigBool* m_wiilink_checkbox;
   ConfigChoiceU32* m_system_language_choice;
   QLabel* m_system_language_choice_label;
   ConfigChoiceMap<bool>* m_aspect_ratio_choice;

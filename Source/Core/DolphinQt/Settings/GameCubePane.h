@@ -31,10 +31,10 @@ class GameCubePane : public QWidget
 public:
   explicit GameCubePane(MainWindow* main_window);
 
-  static std::string GetOpenGBARom(std::string_view title);
+  // static std::string GetOpenGBARom(std::string_view title);
 
 signals:
-  void ShowTriforceWindow();
+  // void ShowTriforceWindow();
 
 private:
   void CreateWidgets();
@@ -55,12 +55,12 @@ private:
   void BrowseAGPRom(ExpansionInterface::Slot slot);
   void SetAGPRom(ExpansionInterface::Slot slot, const QString& filename);
 
-#ifdef HAS_LIBMGBA
-  void BrowseGBABios();
-  void BrowseGBARom(size_t index);
-  void SaveRomPathChanged();
-  void BrowseGBASaves();
-#endif  // HAS_LIBMGBA
+// #ifdef HAS_LIBMGBA
+//   void BrowseGBABios();
+//   void BrowseGBARom(size_t index);
+//   void SaveRomPathChanged();
+//   void BrowseGBASaves();
+// #endif  // HAS_LIBMGBA
 
   ConfigBool* m_skip_main_menu;
   ConfigChoice* m_language_combo;
@@ -81,11 +81,11 @@ private:
   Common::EnumMap<QLabel*, ExpansionInterface::MAX_MEMCARD_SLOT> m_gci_override_labels;
   Common::EnumMap<QLineEdit*, ExpansionInterface::MAX_MEMCARD_SLOT> m_gci_paths;
 
-  ConfigBool* m_gba_save_rom_path;
-  QPushButton* m_gba_browse_bios;
-  ConfigUserPath* m_gba_bios_edit;
-  std::array<QPushButton*, 5> m_gba_browse_roms;
-  std::array<ConfigText*, 5> m_gba_rom_edits;
-  QPushButton* m_gba_browse_saves;
-  ConfigUserPath* m_gba_saves_edit;
+  // ConfigBool* m_gba_save_rom_path;
+  // QPushButton* m_gba_browse_bios;
+  // ConfigUserPath* m_gba_bios_edit;
+  // std::array<QPushButton*, 5> m_gba_browse_roms;
+  // std::array<ConfigText*, 5> m_gba_rom_edits;
+  // QPushButton* m_gba_browse_saves;
+  // ConfigUserPath* m_gba_saves_edit;
 };

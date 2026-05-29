@@ -42,22 +42,22 @@ private:
   ConfigBool* m_enable_mmu_checkbox;
   ConfigBool* m_pause_on_panic_checkbox;
   ConfigBool* m_accurate_cpu_cache_checkbox;
-  ConfigBool* m_cpu_clock_override_checkbox;
-  ConfigFloatSlider* m_cpu_clock_override_slider;
-  QLabel* m_cpu_label;
+  // ConfigBool* m_cpu_clock_override_checkbox;
+  // ConfigFloatSlider* m_cpu_clock_override_slider;
+  // QLabel* m_cpu_label;
 
-  ConfigBool* m_vi_rate_override_checkbox;
-  ConfigFloatSlider* m_vi_rate_override_slider;
-  QLabel* m_vi_label;
+  // ConfigBool* m_vi_rate_override_checkbox;
+  // ConfigFloatSlider* m_vi_rate_override_slider;
+  // QLabel* m_vi_label;
 
   ConfigBool* m_custom_rtc_checkbox;
   QDateTimeEdit* m_custom_rtc_datetime;
 
-  ConfigBool* m_ram_override_checkbox;
-  ConfigSliderU32* m_mem1_override_slider;
-  QLabel* m_mem1_label;
-  ConfigSliderU32* m_mem2_override_slider;
-  QLabel* m_mem2_label;
+  // ConfigBool* m_ram_override_checkbox;
+  // ConfigSliderU32* m_mem1_override_slider;
+  // QLabel* m_mem1_label;
+  // ConfigSliderU32* m_mem2_override_slider;
+  // QLabel* m_mem2_label;
 
   QPushButton* m_reset_button;
 };

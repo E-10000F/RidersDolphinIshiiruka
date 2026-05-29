@@ -214,17 +214,134 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
   DiscordRichPresence discord_presence = {};
   if (game_artwork.empty())
   {
-    discord_presence.largeImageKey = "dolphin_logo";
+    discord_presence.largeImageKey = "dolphin_logo_big_thin";
     discord_presence.largeImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.details = "Not in-game";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "GXEE8P") // Vanilla OG NTSC-U
+  {
+    discord_presence.largeImageKey = "sonicridersog_usa";
+    discord_presence.largeImageText = "Sonic Riders (U)";
+    discord_presence.details = "Sonic Riders";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "GXEJ8P") // Vanilla OG NTSC-J
+  {
+    discord_presence.largeImageKey = "sonicridersog_jap";
+    discord_presence.largeImageText = "Sonic Riders (J)";
+    discord_presence.details = "Sonic Riders";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "GXEP8P") // Vanilla OG PAL
+  {
+    discord_presence.largeImageKey = "sonicridersog_pal";
+    discord_presence.largeImageText = "Sonic Riders (E)";
+    discord_presence.details = "Sonic Riders";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "RS9E8P") // Vanilla ZG NTSC-U
+  {
+    discord_presence.largeImageKey = "sonicriderszg_usa2";
+    discord_presence.largeImageText = "Sonic Riders Zero Gravity (U)";
+    discord_presence.details = "Sonic Riders Zero Gravity";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "RS9J8P") // Vanilla ZG NTSC-J
+  {
+    discord_presence.largeImageKey = "sonicriderszg_jap2";
+    discord_presence.largeImageText = "Sonic Riders Zero Gravity (J)";
+    discord_presence.details = "Sonic Riders Zero Gravity";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "RS9P8P") // Vanilla ZG PAL
+  {
+    discord_presence.largeImageKey = "sonicriderszg_pal2";
+    discord_presence.largeImageText = "Sonic Riders Zero Gravity (E)";
+    discord_presence.details = "Sonic Riders Zero Gravity";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "GXSRTE")
+  {
+    discord_presence.largeImageKey = "sonicriderste";
+    discord_presence.largeImageText = "Sonic Riders: Tournament Edition";
+    discord_presence.details = "Sonic Riders: Tournament Edition";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "GXTE8P")
+  {
+    discord_presence.largeImageKey = "sonicriderste_old";
+    discord_presence.largeImageText = "Sonic Riders: Tournament Edition";
+    discord_presence.details = "Sonic Riders: Tournament Edition";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "GDXE8P")
+  {
+    discord_presence.largeImageKey = "sonicridersdx";
+    discord_presence.largeImageText = "Sonic Riders DX";
+    discord_presence.details = "Sonic Riders DX";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "SRDX8P")
+  {
+    discord_presence.largeImageKey = "sonicridersdx";
+    discord_presence.largeImageText = "Sonic Riders DX";
+    discord_presence.details = "Sonic Riders DX";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "FUTURE")
+  {
+    discord_presence.largeImageKey = "sonicridersfuture2";
+    discord_presence.largeImageText = "Sonic Riders Future";
+    discord_presence.details = "Sonic Riders Future";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "GXEX8P")
+  {
+    discord_presence.largeImageKey = "sonicridersplus";
+    discord_presence.largeImageText = "Sonic Riders Plus";
+    discord_presence.details = "Sonic Riders Plus";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "ENHNCD")
+  {
+    discord_presence.largeImageKey = "sonicridersenhanced";
+    discord_presence.largeImageText = "Sonic Riders Enhanced";
+    discord_presence.details = "Sonic Riders Enhanced";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "SRZE8P")
+  {
+    discord_presence.largeImageKey = "sonicridersregravitified2";
+    discord_presence.largeImageText = "Sonic Riders Regravitified";
+    discord_presence.details = "Sonic Riders Regravitified";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
   }
   else
   {
     discord_presence.largeImageKey = game_artwork.c_str();
     discord_presence.largeImageText = title.c_str();
-    discord_presence.smallImageKey = "dolphin_logo";
+    discord_presence.details = title.c_str();
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
     discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
   }
-  discord_presence.details = title.empty() ? "Not in-game" : title.c_str();
+  // if (title.empty())
+  //   discord_presence.details = "Not in-game";
+  // else
+  //   discord_presence.details = title.c_str();
   if (reset_timer)
   {
     s_start_timestamp = std::chrono::duration_cast<std::chrono::seconds>(

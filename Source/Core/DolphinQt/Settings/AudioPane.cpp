@@ -187,10 +187,10 @@ void AudioPane::CreateWidgets()
   audio_buffer_size_label->setText(tr("%1 ms").arg(audio_buffer_size->value()));
   audio_buffer_size_label->setFixedWidth(QFontMetrics(font()).boundingRect(tr(" 000 ms")).width());
 
-  m_audio_fill_gaps = new ConfigBool(tr("Fill Audio Gaps"), Config::MAIN_AUDIO_FILL_GAPS);
+  // m_audio_fill_gaps = new ConfigBool(tr("Fill Audio Gaps"), Config::MAIN_AUDIO_FILL_GAPS);
 
-  m_audio_preserve_pitch =
-      new ConfigBool(tr("Preserve Audio Pitch"), Config::MAIN_AUDIO_PRESERVE_PITCH);
+  // m_audio_preserve_pitch =
+  //     new ConfigBool(tr("Preserve Audio Pitch"), Config::MAIN_AUDIO_PRESERVE_PITCH);
 
   m_speed_up_mute_enable = new ConfigBool(tr("Mute When Disabling Speed Limit"),
                                           Config::MAIN_AUDIO_MUTE_ON_DISABLED_SPEED_LIMIT);
@@ -202,8 +202,8 @@ void AudioPane::CreateWidgets()
   buffer_layout->addWidget(audio_buffer_size_label);
 
   playback_layout->addLayout(buffer_layout, 0, 0);
-  playback_layout->addWidget(m_audio_fill_gaps, 1, 0);
-  playback_layout->addWidget(m_audio_preserve_pitch, 2, 0);
+  // playback_layout->addWidget(m_audio_fill_gaps, 1, 0);
+  // playback_layout->addWidget(m_audio_preserve_pitch, 2, 0);
   playback_layout->addWidget(m_speed_up_mute_enable, 3, 0);
   playback_layout->setRowStretch(4, 1);
   playback_box->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
@@ -461,11 +461,11 @@ void AudioPane::AddDescriptions()
   m_speed_up_mute_enable->SetTitle(tr("Mute When Disabling Speed Limit"));
   m_speed_up_mute_enable->SetDescription(tr(TR_SPEED_UP_MUTE_DESCRIPTION));
 
-  m_audio_fill_gaps->SetTitle(tr("Fill Audio Gaps"));
-  m_audio_fill_gaps->SetDescription(tr(TR_FILL_AUDIO_GAPS_DESCRIPTION));
+  // m_audio_fill_gaps->SetTitle(tr("Fill Audio Gaps"));
+  // m_audio_fill_gaps->SetDescription(tr(TR_FILL_AUDIO_GAPS_DESCRIPTION));
 
-  m_audio_preserve_pitch->SetTitle(tr("Preserve Audio Pitch"));
-  m_audio_preserve_pitch->SetDescription(tr(TR_PRESERVE_AUDIO_PITCH_DESCRIPTION));
+  // m_audio_preserve_pitch->SetTitle(tr("Preserve Audio Pitch"));
+  // m_audio_preserve_pitch->SetDescription(tr(TR_PRESERVE_AUDIO_PITCH_DESCRIPTION));
 
 #ifdef HAVE_CUBEB
   static const char TR_WIIMOTE_ROUTING_DESCRIPTION[] =

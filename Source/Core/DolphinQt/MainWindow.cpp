@@ -252,26 +252,26 @@ MainWindow::MainWindow(Core::System& system, std::unique_ptr<BootParameters> boo
           });
 #endif
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(m_game_list, &GameList::OpenAchievementSettings, this,
-          &MainWindow::ShowAchievementSettings);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(m_game_list, &GameList::OpenAchievementSettings, this,
+//           &MainWindow::ShowAchievementSettings);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   InitCoreCallbacks();
 
   NetPlayInit();
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  AchievementManager::GetInstance().Init(reinterpret_cast<void*>(winId()));
-  if (AchievementManager::GetInstance().IsHardcoreModeActive())
-    Settings::Instance().SetDebugModeEnabled(false);
-  // This needs to trigger on both RA_HARDCORE_ENABLED and RA_ENABLED
-  m_config_changed_callback_id = Config::AddConfigChangedCallback(
-      [this] { QueueOnObject(this, [this] { this->OnHardcoreChanged(); }); });
-  // If hardcore is enabled when the emulator starts, make sure it turns off what it needs to
-  if (Config::Get(Config::RA_HARDCORE_ENABLED))
-    OnHardcoreChanged();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   AchievementManager::GetInstance().Init(reinterpret_cast<void*>(winId()));
+//   if (AchievementManager::GetInstance().IsHardcoreModeActive())
+//     Settings::Instance().SetDebugModeEnabled(false);
+//   // This needs to trigger on both RA_HARDCORE_ENABLED and RA_ENABLED
+//   m_config_changed_callback_id = Config::AddConfigChangedCallback(
+//       [this] { QueueOnObject(this, [this] { this->OnHardcoreChanged(); }); });
+//   // If hardcore is enabled when the emulator starts, make sure it turns off what it needs to
+//   if (Config::Get(Config::RA_HARDCORE_ENABLED))
+//     OnHardcoreChanged();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
 #if defined(__unix__) || defined(__unix) || defined(__APPLE__)
   auto* daemon = new SignalDaemon(this);
@@ -557,8 +557,8 @@ void MainWindow::ConnectMenuBar()
 
   // Tools
   connect(m_menu_bar, &MenuBar::ShowMemcardManager, this, &MainWindow::ShowMemcardManager);
-  connect(m_menu_bar, &MenuBar::ShowResourcePackManager, this,
-          &MainWindow::ShowResourcePackManager);
+  // connect(m_menu_bar, &MenuBar::ShowResourcePackManager, this,
+  //         &MainWindow::ShowResourcePackManager);
   connect(m_menu_bar, &MenuBar::ShowCheatsManager, this, &MainWindow::ShowCheatsManager);
   connect(m_menu_bar, &MenuBar::BootGameCubeIPL, this, &MainWindow::OnBootGameCubeIPL);
   connect(m_menu_bar, &MenuBar::ImportNANDBackup, this, &MainWindow::OnImportNANDBackup);
@@ -566,16 +566,16 @@ void MainWindow::ConnectMenuBar()
   connect(m_menu_bar, &MenuBar::BootWiiSystemMenu, this, &MainWindow::BootWiiSystemMenu);
   connect(m_menu_bar, &MenuBar::StartNetPlay, this, &MainWindow::ShowNetPlaySetupDialog);
   connect(m_menu_bar, &MenuBar::BrowseNetPlay, this, &MainWindow::ShowNetPlayBrowser);
-  connect(m_menu_bar, &MenuBar::ShowFIFOPlayer, this, &MainWindow::ShowFIFOPlayer);
-  connect(m_menu_bar, &MenuBar::ShowSkylanderPortal, this, &MainWindow::ShowSkylanderPortal);
-  connect(m_menu_bar, &MenuBar::ShowInfinityBase, this, &MainWindow::ShowInfinityBase);
-  connect(m_menu_bar, &MenuBar::ShowWiiSpeakWindow, this, &MainWindow::ShowWiiSpeakWindow);
-  connect(m_menu_bar, &MenuBar::ShowLogitechMicWindow, this, &MainWindow::ShowLogitechMicWindow);
+  // connect(m_menu_bar, &MenuBar::ShowFIFOPlayer, this, &MainWindow::ShowFIFOPlayer);
+  // connect(m_menu_bar, &MenuBar::ShowSkylanderPortal, this, &MainWindow::ShowSkylanderPortal);
+  // connect(m_menu_bar, &MenuBar::f, this, &MainWindow::ShowInfinityBase);
+  // connect(m_menu_bar, &MenuBar::ShowWiiSpeakWindow, this, &MainWindow::ShowWiiSpeakWindow);
+  // connect(m_menu_bar, &MenuBar::ShowLogitechMicWindow, this, &MainWindow::ShowLogitechMicWindow);
   connect(m_menu_bar, &MenuBar::ConnectWiiRemote, this, &MainWindow::OnConnectWiiRemote);
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(m_menu_bar, &MenuBar::ShowAchievementsWindow, this, &MainWindow::ShowAchievementsWindow);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(m_menu_bar, &MenuBar::ShowAchievementsWindow, this, &MainWindow::ShowAchievementsWindow);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   // Movie
   connect(m_menu_bar, &MenuBar::PlayRecording, this, &MainWindow::OnPlayRecording);
@@ -586,8 +586,8 @@ void MainWindow::ConnectMenuBar()
   connect(m_menu_bar, &MenuBar::ConfigureOSD, this, &MainWindow::ShowOSDWindow);
 
   // View
-  connect(m_menu_bar, &MenuBar::ShowList, m_game_list, &GameList::SetListView);
-  connect(m_menu_bar, &MenuBar::ShowGrid, m_game_list, &GameList::SetGridView);
+  // connect(m_menu_bar, &MenuBar::ShowList, m_game_list, &GameList::SetListView);
+  // connect(m_menu_bar, &MenuBar::ShowGrid, m_game_list, &GameList::SetGridView);
   connect(m_menu_bar, &MenuBar::PurgeGameListCache, m_game_list, &GameList::PurgeCache);
   connect(m_menu_bar, &MenuBar::ShowSearch, m_search_bar, &SearchBar::Show);
 
@@ -658,10 +658,10 @@ void MainWindow::ConnectHotkeys()
     movie.SetReadOnly(read_only);
     emit ReadOnlyModeChanged(read_only);
   });
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(m_hotkey_scheduler, &HotkeyScheduler::OpenAchievements, this,
-          &MainWindow::ShowAchievementsWindow, Qt::QueuedConnection);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(m_hotkey_scheduler, &HotkeyScheduler::OpenAchievements, this,
+//           &MainWindow::ShowAchievementsWindow, Qt::QueuedConnection);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   connect(m_hotkey_scheduler, &HotkeyScheduler::Step, m_code_widget, &CodeWidget::Step);
   connect(m_hotkey_scheduler, &HotkeyScheduler::StepOver, m_code_widget, &CodeWidget::StepOver);
@@ -676,10 +676,10 @@ void MainWindow::ConnectHotkeys()
   connect(m_hotkey_scheduler, &HotkeyScheduler::AddBreakpoint, m_code_widget,
           &CodeWidget::AddBreakpoint);
 
-  connect(m_hotkey_scheduler, &HotkeyScheduler::SkylandersPortalHotkey, this,
-          &MainWindow::ShowSkylanderPortal);
-  connect(m_hotkey_scheduler, &HotkeyScheduler::InfinityBaseHotkey, this,
-          &MainWindow::ShowInfinityBase);
+  // connect(m_hotkey_scheduler, &HotkeyScheduler::SkylandersPortalHotkey, this,
+  //         &MainWindow::ShowSkylanderPortal);
+  // connect(m_hotkey_scheduler, &HotkeyScheduler::InfinityBaseHotkey, this,
+  //         &MainWindow::ShowInfinityBase);
 }
 
 void MainWindow::ConnectToolBar()
@@ -694,6 +694,7 @@ void MainWindow::ConnectToolBar()
   connect(m_tool_bar, &ToolBar::StopPressed, this, &MainWindow::RequestStop);
   connect(m_tool_bar, &ToolBar::FullScreenPressed, this, &MainWindow::FullScreen);
   connect(m_tool_bar, &ToolBar::ScreenShotPressed, this, &MainWindow::ScreenShot);
+  connect(m_tool_bar, &ToolBar::NetPlaySetupDialogPressed, this, &MainWindow::ShowNetPlaySetupDialog);
   connect(m_tool_bar, &ToolBar::SettingsPressed, this, &MainWindow::ShowSettingsWindow);
   connect(m_tool_bar, &ToolBar::ControllersPressed, this, &MainWindow::ShowControllersWindow);
   connect(m_tool_bar, &ToolBar::GraphicsPressed, this, &MainWindow::ShowGraphicsWindow);
@@ -1339,11 +1340,11 @@ void MainWindow::ShowControllersWindow()
   m_settings_window->SelectPane(SettingsWindowPaneIndex::Controllers);
 }
 
-void MainWindow::ShowTriforceWindow()
-{
-  ShowSettingsWindow();
-  m_settings_window->SelectPane(SettingsWindowPaneIndex::Triforce);
-}
+// void MainWindow::ShowTriforceWindow()
+// {
+//   ShowSettingsWindow();
+//   m_settings_window->SelectPane(SettingsWindowPaneIndex::Triforce);
+// }
 
 void MainWindow::ShowFreeLookWindow()
 {
@@ -1352,10 +1353,10 @@ void MainWindow::ShowFreeLookWindow()
     m_freelook_window = new FreeLookWindow(this);
     InstallHotkeyFilter(m_freelook_window);
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-    connect(m_freelook_window, &FreeLookWindow::OpenAchievementSettings, this,
-            &MainWindow::ShowAchievementSettings);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//     connect(m_freelook_window, &FreeLookWindow::OpenAchievementSettings, this,
+//             &MainWindow::ShowAchievementSettings);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   }
 
   m_freelook_window->show();
@@ -1443,67 +1444,67 @@ void MainWindow::ShowNetPlayBrowser()
   browser->exec();
 }
 
-void MainWindow::ShowFIFOPlayer()
-{
-  if (!m_fifo_window)
-  {
-    m_fifo_window.reset(new FIFOPlayerWindow(m_system.GetFifoPlayer(), m_system.GetFifoRecorder()));
-    connect(m_fifo_window.get(), &FIFOPlayerWindow::LoadFIFORequested, this,
-            [this](const QString& path) { StartGame(path, ScanForSecondDisc::No); });
-  }
+// void MainWindow::ShowFIFOPlayer()
+// {
+//   if (!m_fifo_window)
+//   {
+//     m_fifo_window.reset(new FIFOPlayerWindow(m_system.GetFifoPlayer(), m_system.GetFifoRecorder()));
+//     connect(m_fifo_window.get(), &FIFOPlayerWindow::LoadFIFORequested, this,
+//             [this](const QString& path) { StartGame(path, ScanForSecondDisc::No); });
+//   }
+// 
+//   m_fifo_window->show();
+//   m_fifo_window->raise();
+//   m_fifo_window->activateWindow();
+// }
 
-  m_fifo_window->show();
-  m_fifo_window->raise();
-  m_fifo_window->activateWindow();
-}
-
-void MainWindow::ShowSkylanderPortal()
-{
-  if (!m_skylander_window)
-  {
-    m_skylander_window = new SkylanderPortalWindow();
-  }
-
-  m_skylander_window->show();
-  m_skylander_window->raise();
-  m_skylander_window->activateWindow();
-}
-
-void MainWindow::ShowInfinityBase()
-{
-  if (!m_infinity_window)
-  {
-    m_infinity_window = new InfinityBaseWindow();
-  }
-
-  m_infinity_window->show();
-  m_infinity_window->raise();
-  m_infinity_window->activateWindow();
-}
-
-void MainWindow::ShowWiiSpeakWindow()
-{
-  if (!m_wii_speak_window)
-  {
-    m_wii_speak_window = new WiiSpeakWindow();
-  }
-
-  m_wii_speak_window->show();
-  m_wii_speak_window->raise();
-  m_wii_speak_window->activateWindow();
-}
-
-void MainWindow::ShowLogitechMicWindow()
-{
-  if (!m_logitech_mic_window)
-  {
-    m_logitech_mic_window = new LogitechMicWindow();
-  }
-
-  m_logitech_mic_window->show();
-  m_logitech_mic_window->raise();
-  m_logitech_mic_window->activateWindow();
-}
+// void MainWindow::ShowSkylanderPortal()
+// {
+//   if (!m_skylander_window)
+//   {
+//     m_skylander_window = new SkylanderPortalWindow();
+//   }
+// 
+//   m_skylander_window->show();
+//   m_skylander_window->raise();
+//   m_skylander_window->activateWindow();
+// }
+// 
+// void MainWindow::ShowInfinityBase()
+// {
+//   if (!m_infinity_window)
+//   {
+//     m_infinity_window = new InfinityBaseWindow();
+//   }
+// 
+//   m_infinity_window->show();
+//   m_infinity_window->raise();
+//   m_infinity_window->activateWindow();
+// }
+// 
+// void MainWindow::ShowWiiSpeakWindow()
+// {
+//   if (!m_wii_speak_window)
+//   {
+//     m_wii_speak_window = new WiiSpeakWindow();
+//   }
+// 
+//   m_wii_speak_window->show();
+//   m_wii_speak_window->raise();
+//   m_wii_speak_window->activateWindow();
+// }
+// 
+// void MainWindow::ShowLogitechMicWindow()
+// {
+//   if (!m_logitech_mic_window)
+//   {
+//     m_logitech_mic_window = new LogitechMicWindow();
+//   }
+// 
+//   m_logitech_mic_window->show();
+//   m_logitech_mic_window->raise();
+//   m_logitech_mic_window->activateWindow();
+// }
 
 void MainWindow::StateLoad()
 {
@@ -1681,7 +1682,7 @@ bool MainWindow::NetPlayJoin()
   if (server)
   {
     server->SetHostInputAuthority(host_input_authority);
-    server->AdjustPadBufferSize(Config::Get(Config::NETPLAY_BUFFER_SIZE));
+    server->AdjustMinimumPadBufferSize(Config::Get(Config::NETPLAY_MINIMUM_BUFFER_SIZE));
   }
 
   // Create Client
@@ -2072,38 +2073,38 @@ void MainWindow::OnConnectWiiRemote(int id)
   }
 }
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-void MainWindow::ShowAchievementsWindow()
-{
-  if (!m_achievements_window)
-  {
-    m_achievements_window = new AchievementsWindow(this);
-  }
-
-  m_achievements_window->show();
-  m_achievements_window->raise();
-  m_achievements_window->activateWindow();
-  m_achievements_window->UpdateData(AchievementManager::UpdatedItems{.all = true});
-}
-
-void MainWindow::ShowAchievementSettings()
-{
-  ShowAchievementsWindow();
-  m_achievements_window->ForceSettingsTab();
-}
-
-void MainWindow::OnHardcoreChanged()
-{
-  bool hardcore_active = AchievementManager::GetInstance().IsHardcoreModeActive();
-  if (hardcore_active)
-    Settings::Instance().SetDebugModeEnabled(false);
-  // EmulationStateChanged causes several dialogs to redraw, including anything affected by hardcore
-  // mode. Every dialog that depends on hardcore mode is redrawn by EmulationStateChanged.
-  if (hardcore_active != m_former_hardcore_setting)
-    emit Settings::Instance().EmulationStateChanged(Core::GetState(Core::System::GetInstance()));
-  m_former_hardcore_setting = hardcore_active;
-}
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// void MainWindow::ShowAchievementsWindow()
+// {
+//   if (!m_achievements_window)
+//   {
+//     m_achievements_window = new AchievementsWindow(this);
+//   }
+// 
+//   m_achievements_window->show();
+//   m_achievements_window->raise();
+//   m_achievements_window->activateWindow();
+//   m_achievements_window->UpdateData(AchievementManager::UpdatedItems{.all = true});
+// }
+// 
+// void MainWindow::ShowAchievementSettings()
+// {
+//   ShowAchievementsWindow();
+//   m_achievements_window->ForceSettingsTab();
+// }
+// 
+// void MainWindow::OnHardcoreChanged()
+// {
+//   bool hardcore_active = AchievementManager::GetInstance().IsHardcoreModeActive();
+//   if (hardcore_active)
+//     Settings::Instance().SetDebugModeEnabled(false);
+//   // EmulationStateChanged causes several dialogs to redraw, including anything affected by hardcore
+//   // mode. Every dialog that depends on hardcore mode is redrawn by EmulationStateChanged.
+//   if (hardcore_active != m_former_hardcore_setting)
+//     emit Settings::Instance().EmulationStateChanged(Core::GetState(Core::System::GetInstance()));
+//   m_former_hardcore_setting = hardcore_active;
+// }
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
 void MainWindow::ShowMemcardManager()
 {
@@ -2112,12 +2113,12 @@ void MainWindow::ShowMemcardManager()
   manager.exec();
 }
 
-void MainWindow::ShowResourcePackManager()
-{
-  ResourcePackManager manager(this);
-
-  manager.exec();
-}
+// void MainWindow::ShowResourcePackManager()
+// {
+//   ResourcePackManager manager(this);
+// 
+//   manager.exec();
+// }
 
 void MainWindow::ShowCheatsManager()
 {
@@ -2131,10 +2132,10 @@ void MainWindow::ShowCheatsManager()
     connect(m_cheats_manager, &CheatsManager::OpenGeneralSettings, this,
             &MainWindow::ShowGeneralWindow);
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-    connect(m_cheats_manager, &CheatsManager::OpenAchievementSettings, this,
-            &MainWindow::ShowAchievementSettings);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//     connect(m_cheats_manager, &CheatsManager::OpenAchievementSettings, this,
+//             &MainWindow::ShowAchievementSettings);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   }
 
   m_cheats_manager->show();
@@ -2156,10 +2157,10 @@ void MainWindow::ShowRiivolutionBootWidget(const UICommon::GameFile& game)
   RiivolutionBootWidget w(disc.volume->GetGameID(), disc.volume->GetRevision(),
                           disc.volume->GetDiscNumber(), game.GetFilePath(), this);
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(&w, &RiivolutionBootWidget::OpenAchievementSettings, this,
-          &MainWindow::ShowAchievementSettings);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(&w, &RiivolutionBootWidget::OpenAchievementSettings, this,
+//           &MainWindow::ShowAchievementSettings);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   w.exec();
   if (!w.ShouldBoot())

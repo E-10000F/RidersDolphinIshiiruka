@@ -99,18 +99,18 @@ void GameConfigWidget::CreateWidgets()
   auto* core_layout = new QGridLayout;
   core_box->setLayout(core_layout);
 
-  m_enable_dual_core = new ConfigBool(tr("Enable Dual Core"), Config::MAIN_CPU_THREAD, layer);
+  // m_enable_dual_core = new ConfigBool(tr("Enable Dual Core"), Config::MAIN_CPU_THREAD, layer);
   m_enable_mmu = new ConfigBool(tr("Enable MMU"), Config::MAIN_MMU, layer);
   m_enable_fprf = new ConfigBool(tr("Enable FPRF"), Config::MAIN_FPRF, layer);
-  m_sync_gpu = new ConfigBool(tr("Synchronize GPU thread"), Config::MAIN_SYNC_GPU, layer);
+  // m_sync_gpu = new ConfigBool(tr("Synchronize GPU thread"), Config::MAIN_SYNC_GPU, layer);
   m_emulate_disc_speed =
       new ConfigBool(tr("Emulate Disc Speed"), Config::MAIN_FAST_DISC_SPEED, layer, true);
   m_use_dsp_hle = new ConfigBool(tr("DSP HLE (fast)"), Config::MAIN_DSP_HLE, layer);
 
-  const std::vector<std::string> choice{tr("auto").toStdString(), tr("none").toStdString(),
-                                        tr("fake-completion").toStdString()};
-  m_deterministic_dual_core =
-      new ConfigStringChoice(choice, Config::MAIN_GPU_DETERMINISM_MODE, layer);
+  // const std::vector<std::string> choice{tr("auto").toStdString(), tr("none").toStdString(),
+  //                                       tr("fake-completion").toStdString()};
+  // m_deterministic_dual_core =
+  //     new ConfigStringChoice(choice, Config::MAIN_GPU_DETERMINISM_MODE, layer);
 
   m_enable_mmu->SetDescription(tr(
       "Enables the Memory Management Unit, needed for some games. (ON = Compatible, OFF = Fast)"));
@@ -118,22 +118,22 @@ void GameConfigWidget::CreateWidgets()
   m_enable_fprf->SetDescription(
       tr("Enables Floating Point Result Flag calculation, needed for a few "
          "games. (ON = Compatible, OFF = Fast)"));
-  m_sync_gpu->SetDescription(
-      tr("Synchronizes the GPU and CPU threads to help prevent random freezes "
-         "in Dual core mode. (ON = Compatible, OFF = Fast)"));
+  // m_sync_gpu->SetDescription(
+  //     tr("Synchronizes the GPU and CPU threads to help prevent random freezes "
+  //        "in Dual core mode. (ON = Compatible, OFF = Fast)"));
   m_emulate_disc_speed->SetDescription(
       tr("Enable emulated disc speed. Disabling this can cause crashes "
          "and other problems in some games. "
          "(ON = Compatible, OFF = Unlocked)"));
 
-  core_layout->addWidget(m_enable_dual_core, 0, 0);
+  // core_layout->addWidget(m_enable_dual_core, 0, 0);
   core_layout->addWidget(m_enable_mmu, 1, 0);
   core_layout->addWidget(m_enable_fprf, 2, 0);
-  core_layout->addWidget(m_sync_gpu, 3, 0);
+  // core_layout->addWidget(m_sync_gpu, 3, 0);
   core_layout->addWidget(m_emulate_disc_speed, 4, 0);
   core_layout->addWidget(m_use_dsp_hle, 5, 0);
-  core_layout->addWidget(new QLabel(tr("Deterministic dual core:")), 6, 0);
-  core_layout->addWidget(m_deterministic_dual_core, 6, 1);
+  // core_layout->addWidget(new QLabel(tr("Deterministic dual core:")), 6, 0);
+  // core_layout->addWidget(m_deterministic_dual_core, 6, 1);
 
   // Stereoscopy
   auto* stereoscopy_box = new QGroupBox(tr("Stereoscopy"));
@@ -329,8 +329,8 @@ void GameConfigWidget::LoadSettings()
     }
   };
 
-  for (ConfigBool* config : {m_enable_dual_core, m_enable_mmu, m_enable_fprf, m_sync_gpu,
-                             m_use_dsp_hle, m_use_monoscopic_shadows})
+  for (ConfigBool* config : {m_enable_mmu, m_enable_fprf, m_use_dsp_hle, 
+                              m_use_monoscopic_shadows})
   {
     update_bool(config);
   }

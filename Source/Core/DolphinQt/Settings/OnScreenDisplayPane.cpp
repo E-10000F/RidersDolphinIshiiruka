@@ -48,7 +48,7 @@ void OnScreenDisplayPane::CreateLayout()
   m_show_vtimes = new ConfigBool(tr("Show VBlank Times"), Config::GFX_SHOW_VTIMES);
   m_show_speed = new ConfigBool(tr("Show % Speed"), Config::GFX_SHOW_SPEED);
   m_show_graph = new ConfigBool(tr("Show Performance Graphs"), Config::GFX_SHOW_GRAPHS);
-  m_speed_colors = new ConfigBool(tr("Show Speed Colors"), Config::GFX_SHOW_SPEED_COLORS);
+  // m_speed_colors = new ConfigBool(tr("Show Speed Colors"), Config::GFX_SHOW_SPEED_COLORS);
   m_perf_sample_window = new ConfigInteger(0, 10000, Config::GFX_PERF_SAMP_WINDOW, 100);
 
   performance_layout->addWidget(m_show_fps, 0, 0);
@@ -57,7 +57,7 @@ void OnScreenDisplayPane::CreateLayout()
   performance_layout->addWidget(m_show_vtimes, 1, 1);
   performance_layout->addWidget(m_show_speed, 2, 0);
   performance_layout->addWidget(m_show_graph, 2, 1);
-  performance_layout->addWidget(m_speed_colors, 3, 0);
+  // performance_layout->addWidget(m_speed_colors, 3, 0);
   performance_layout->addWidget(new QLabel(tr("Performance Sample Window (ms):")), 4, 0);
   m_perf_sample_window->SetTitle(tr("Performance Sample Window (ms)"));
   performance_layout->addWidget(m_perf_sample_window, 4, 1);
@@ -228,7 +228,7 @@ void OnScreenDisplayPane::AddDescriptions()
   m_show_graph->SetDescription(tr(TR_SHOW_GRAPHS_DESCRIPTION));
   m_show_speed->SetDescription(tr(TR_SHOW_SPEED_DESCRIPTION));
   m_perf_sample_window->SetDescription(tr(TR_PERF_SAMP_WINDOW_DESCRIPTION));
-  m_speed_colors->SetDescription(tr(TR_SHOW_SPEED_COLORS_DESCRIPTION));
+  // m_speed_colors->SetDescription(tr(TR_SHOW_SPEED_COLORS_DESCRIPTION));
 
   m_show_ping->SetDescription(tr(TR_SHOW_NETPLAY_PING_DESCRIPTION));
   m_show_chat->SetDescription(tr(TR_SHOW_NETPLAY_MESSAGES_DESCRIPTION));

@@ -329,13 +329,8 @@ static const char* GetShaderCompilationMode()
   {
   case ShaderCompilationMode::AsynchronousUberShaders:
     return "async-ubershaders";
-  case ShaderCompilationMode::AsynchronousSkipRendering:
-    return "async-skip-rendering";
-  case ShaderCompilationMode::SynchronousUberShaders:
-    return "sync-ubershaders";
-  case ShaderCompilationMode::Synchronous:
   default:
-    return "sync";
+    return "async-skip-rendering";
   }
 }
 

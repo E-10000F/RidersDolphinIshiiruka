@@ -33,16 +33,16 @@
 #include "UICommon/DiscordPresence.h"
 #endif
 
-constexpr int AUTO_UPDATE_DISABLE_INDEX = 0;
-constexpr int AUTO_UPDATE_RELEASE_INDEX = 1;
-constexpr int AUTO_UPDATE_DEV_INDEX = 2;
-
-constexpr const char* AUTO_UPDATE_DISABLE_STRING = "";
-// Before the official switch to the rolling release cycle in 2407, de facto releases were called
-// beta builds. To maintain backward compatibility and let users update from those builds to current
-// releases the value of this string remains "beta".
-constexpr const char* AUTO_UPDATE_RELEASE_STRING = "beta";
-constexpr const char* AUTO_UPDATE_DEV_STRING = "dev";
+// constexpr int AUTO_UPDATE_DISABLE_INDEX = 0;
+// constexpr int AUTO_UPDATE_RELEASE_INDEX = 1;
+// constexpr int AUTO_UPDATE_DEV_INDEX = 2;
+// 
+// constexpr const char* AUTO_UPDATE_DISABLE_STRING = "";
+// // Before the official switch to the rolling release cycle in 2407, de facto releases were called
+// // beta builds. To maintain backward compatibility and let users update from those builds to current
+// // releases the value of this string remains "beta".
+// constexpr const char* AUTO_UPDATE_RELEASE_STRING = "beta";
+// constexpr const char* AUTO_UPDATE_DEV_STRING = "dev";
 
 constexpr int FALLBACK_REGION_NTSCJ_INDEX = 0;
 constexpr int FALLBACK_REGION_NTSCU_INDEX = 1;
@@ -70,14 +70,14 @@ void GeneralPane::CreateLayout()
   // Create layout here
   CreateBasic();
 
-  if (AutoUpdateChecker::SystemSupportsAutoUpdates())
-    CreateAutoUpdate();
+  // if (AutoUpdateChecker::SystemSupportsAutoUpdates())
+  //   CreateAutoUpdate();
 
   CreateFallbackRegion();
 
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-  CreateAnalytics();
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+//   CreateAnalytics();
+// #endif
 
   m_main_layout->addStretch(1);
   setLayout(m_main_layout);
@@ -87,10 +87,10 @@ void GeneralPane::OnEmulationStateChanged(Core::State state)
 {
   const bool running = state != Core::State::Uninitialized;
 
-  m_checkbox_dualcore->setEnabled(!running);
+  // m_checkbox_dualcore->setEnabled(!running);
   m_checkbox_cheats->setEnabled(!running);
   m_checkbox_load_games_into_memory->setEnabled(!running);
-  m_checkbox_override_region_settings->setEnabled(!running);
+  // m_checkbox_override_region_settings->setEnabled(!running);
 #ifdef USE_DISCORD_PRESENCE
   m_checkbox_discord_presence->setEnabled(!running);
 #endif
@@ -107,13 +107,13 @@ void GeneralPane::ConnectLayout()
   connect(m_checkbox_discord_presence, &QCheckBox::toggled, this, &GeneralPane::OnSaveConfig);
 #endif
 
-  if (AutoUpdateChecker::SystemSupportsAutoUpdates())
-  {
-    connect(m_combobox_update_track, &QComboBox::currentIndexChanged, this,
-            &GeneralPane::OnSaveConfig);
-    connect(&Settings::Instance(), &Settings::AutoUpdateTrackChanged, this,
-            &GeneralPane::LoadConfig);
-  }
+  // if (AutoUpdateChecker::SystemSupportsAutoUpdates())
+  // {
+  //   connect(m_combobox_update_track, &QComboBox::currentIndexChanged, this,
+  //           &GeneralPane::OnSaveConfig);
+  //   connect(&Settings::Instance(), &Settings::AutoUpdateTrackChanged, this,
+  //           &GeneralPane::LoadConfig);
+  // }
 
   // Advanced
   connect(m_combobox_speedlimit, &QComboBox::currentIndexChanged, [this] {
@@ -125,12 +125,12 @@ void GeneralPane::ConnectLayout()
           &GeneralPane::OnSaveConfig);
   connect(&Settings::Instance(), &Settings::FallbackRegionChanged, this, &GeneralPane::LoadConfig);
 
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-  connect(&Settings::Instance(), &Settings::AnalyticsToggled, this, &GeneralPane::LoadConfig);
-  connect(m_checkbox_enable_analytics, &QCheckBox::toggled, this, &GeneralPane::OnSaveConfig);
-  connect(m_button_generate_new_identity, &QPushButton::clicked, this,
-          &GeneralPane::GenerateNewIdentity);
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+//   connect(&Settings::Instance(), &Settings::AnalyticsToggled, this, &GeneralPane::LoadConfig);
+//   connect(m_checkbox_enable_analytics, &QCheckBox::toggled, this, &GeneralPane::OnSaveConfig);
+//   connect(m_button_generate_new_identity, &QPushButton::clicked, this,
+//           &GeneralPane::GenerateNewIdentity);
+// #endif
 }
 
 void GeneralPane::CreateBasic()
@@ -140,8 +140,8 @@ void GeneralPane::CreateBasic()
   basic_group->setLayout(basic_group_layout);
   m_main_layout->addWidget(basic_group);
 
-  m_checkbox_dualcore = new ConfigBool(tr("Enable Dual Core (speedhack)"), Config::MAIN_CPU_THREAD);
-  basic_group_layout->addWidget(m_checkbox_dualcore);
+  // m_checkbox_dualcore = new ConfigBool(tr("Enable Dual Core (speedhack)"), Config::MAIN_CPU_THREAD);
+  // basic_group_layout->addWidget(m_checkbox_dualcore);
 
   m_checkbox_cheats = new ConfigBool(tr("Enable Cheats"), Config::MAIN_ENABLE_CHEATS);
   basic_group_layout->addWidget(m_checkbox_cheats);
@@ -155,13 +155,13 @@ void GeneralPane::CreateBasic()
          "<br>System memory requirements will be much higher with this setting enabled."
          "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"));
 
-  m_checkbox_override_region_settings =
-      new ConfigBool(tr("Allow Mismatched Region Settings"), Config::MAIN_OVERRIDE_REGION_SETTINGS);
-  basic_group_layout->addWidget(m_checkbox_override_region_settings);
-
-  m_checkbox_auto_disc_change =
-      new ConfigBool(tr("Change Discs Automatically"), Config::MAIN_AUTO_DISC_CHANGE);
-  basic_group_layout->addWidget(m_checkbox_auto_disc_change);
+  // m_checkbox_override_region_settings =
+  //     new ConfigBool(tr("Allow Mismatched Region Settings"), Config::MAIN_OVERRIDE_REGION_SETTINGS);
+  // basic_group_layout->addWidget(m_checkbox_override_region_settings);
+// 
+  // m_checkbox_auto_disc_change =
+  //     new ConfigBool(tr("Change Discs Automatically"), Config::MAIN_AUTO_DISC_CHANGE);
+  // basic_group_layout->addWidget(m_checkbox_auto_disc_change);
 
 #ifdef USE_DISCORD_PRESENCE
   m_checkbox_discord_presence = new ToolTipCheckBox(tr("Show Current Game on Discord"));
@@ -190,28 +190,28 @@ void GeneralPane::CreateBasic()
   speed_limit_layout->addRow(tr("&Speed Limit:"), m_combobox_speedlimit);
 }
 
-void GeneralPane::CreateAutoUpdate()
-{
-  auto* auto_update_group = new QGroupBox(tr("Auto Update Settings"));
-  auto* auto_update_group_layout = new QFormLayout;
-  auto_update_group->setLayout(auto_update_group_layout);
-  m_main_layout->addWidget(auto_update_group);
-
-  auto_update_group_layout->setFormAlignment(Qt::AlignLeft | Qt::AlignTop);
-  auto_update_group_layout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
-
-  m_combobox_update_track = new ToolTipComboBox();
-
-  auto_update_group_layout->addRow(tr("&Auto Update:"), m_combobox_update_track);
-
-  for (const QString& option :
-       {tr("Don't Update"),
-        // i18n: Releases is a noun.
-        tr("Releases (every few months)"), tr("Dev (multiple times a day)")})
-  {
-    m_combobox_update_track->addItem(option);
-  }
-}
+// void GeneralPane::CreateAutoUpdate()
+// {
+//   auto* auto_update_group = new QGroupBox(tr("Auto Update Settings"));
+//   auto* auto_update_group_layout = new QFormLayout;
+//   auto_update_group->setLayout(auto_update_group_layout);
+//   m_main_layout->addWidget(auto_update_group);
+// 
+//   auto_update_group_layout->setFormAlignment(Qt::AlignLeft | Qt::AlignTop);
+//   auto_update_group_layout->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
+// 
+//   m_combobox_update_track = new ToolTipComboBox();
+// 
+//   auto_update_group_layout->addRow(tr("&Auto Update:"), m_combobox_update_track);
+// 
+//   for (const QString& option :
+//        {tr("Don't Update"),
+//         // i18n: Releases is a noun.
+//         tr("Releases (every few months)"), tr("Dev (multiple times a day)")})
+//   {
+//     m_combobox_update_track->addItem(option);
+//   }
+// }
 
 void GeneralPane::CreateFallbackRegion()
 {
@@ -232,43 +232,43 @@ void GeneralPane::CreateFallbackRegion()
     m_combobox_fallback_region->addItem(option);
 }
 
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-void GeneralPane::CreateAnalytics()
-{
-  auto* analytics_group = new QGroupBox(tr("Usage Statistics Reporting Settings"));
-  auto* analytics_group_layout = new QVBoxLayout;
-  analytics_group->setLayout(analytics_group_layout);
-  m_main_layout->addWidget(analytics_group);
-
-  m_checkbox_enable_analytics = new ToolTipCheckBox(tr("Enable Usage Statistics Reporting"));
-  m_button_generate_new_identity = new ToolTipPushButton(tr("Generate a New Statistics Identity"));
-  analytics_group_layout->addWidget(m_checkbox_enable_analytics);
-  analytics_group_layout->addWidget(m_button_generate_new_identity);
-}
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+// void GeneralPane::CreateAnalytics()
+// {
+//   auto* analytics_group = new QGroupBox(tr("Usage Statistics Reporting Settings"));
+//   auto* analytics_group_layout = new QVBoxLayout;
+//   analytics_group->setLayout(analytics_group_layout);
+//   m_main_layout->addWidget(analytics_group);
+// 
+//   m_checkbox_enable_analytics = new ToolTipCheckBox(tr("Enable Usage Statistics Reporting"));
+//   m_button_generate_new_identity = new ToolTipPushButton(tr("Generate a New Statistics Identity"));
+//   analytics_group_layout->addWidget(m_checkbox_enable_analytics);
+//   analytics_group_layout->addWidget(m_button_generate_new_identity);
+// }
+// #endif
 
 void GeneralPane::LoadConfig()
 {
   const QSignalBlocker blocker(this);
 
-  if (AutoUpdateChecker::SystemSupportsAutoUpdates())
-  {
-    const auto track = Settings::Instance().GetAutoUpdateTrack().toStdString();
+  // if (AutoUpdateChecker::SystemSupportsAutoUpdates())
+  // {
+  //   const auto track = Settings::Instance().GetAutoUpdateTrack().toStdString();
+// 
+  //   // If the track doesn't match any known value, set to "beta" which is the
+  //   // default config value on Dolphin release builds.
+  //   if (track == AUTO_UPDATE_DISABLE_STRING)
+  //     SignalBlocking(m_combobox_update_track)->setCurrentIndex(AUTO_UPDATE_DISABLE_INDEX);
+  //   else if (track == AUTO_UPDATE_DEV_STRING)
+  //     SignalBlocking(m_combobox_update_track)->setCurrentIndex(AUTO_UPDATE_DEV_INDEX);
+  //   else
+  //     SignalBlocking(m_combobox_update_track)->setCurrentIndex(AUTO_UPDATE_RELEASE_INDEX);
+  // }
 
-    // If the track doesn't match any known value, set to "beta" which is the
-    // default config value on Dolphin release builds.
-    if (track == AUTO_UPDATE_DISABLE_STRING)
-      SignalBlocking(m_combobox_update_track)->setCurrentIndex(AUTO_UPDATE_DISABLE_INDEX);
-    else if (track == AUTO_UPDATE_DEV_STRING)
-      SignalBlocking(m_combobox_update_track)->setCurrentIndex(AUTO_UPDATE_DEV_INDEX);
-    else
-      SignalBlocking(m_combobox_update_track)->setCurrentIndex(AUTO_UPDATE_RELEASE_INDEX);
-  }
-
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-  SignalBlocking(m_checkbox_enable_analytics)
-      ->setChecked(Settings::Instance().IsAnalyticsEnabled());
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+//   SignalBlocking(m_checkbox_enable_analytics)
+//       ->setChecked(Settings::Instance().IsAnalyticsEnabled());
+// #endif
 
 #ifdef USE_DISCORD_PRESENCE
   SignalBlocking(m_checkbox_discord_presence)
@@ -291,25 +291,25 @@ void GeneralPane::LoadConfig()
     SignalBlocking(m_combobox_fallback_region)->setCurrentIndex(FALLBACK_REGION_NTSCJ_INDEX);
 }
 
-static QString UpdateTrackFromIndex(int index)
-{
-  QString value;
-
-  switch (index)
-  {
-  case AUTO_UPDATE_DISABLE_INDEX:
-    value = QString::fromStdString(AUTO_UPDATE_DISABLE_STRING);
-    break;
-  case AUTO_UPDATE_RELEASE_INDEX:
-    value = QString::fromStdString(AUTO_UPDATE_RELEASE_STRING);
-    break;
-  case AUTO_UPDATE_DEV_INDEX:
-    value = QString::fromStdString(AUTO_UPDATE_DEV_STRING);
-    break;
-  }
-
-  return value;
-}
+// static QString UpdateTrackFromIndex(int index)
+// {
+//   QString value;
+// 
+//   switch (index)
+//   {
+//   case AUTO_UPDATE_DISABLE_INDEX:
+//     value = QString::fromStdString(AUTO_UPDATE_DISABLE_STRING);
+//     break;
+//   case AUTO_UPDATE_RELEASE_INDEX:
+//     value = QString::fromStdString(AUTO_UPDATE_RELEASE_STRING);
+//     break;
+//   case AUTO_UPDATE_DEV_INDEX:
+//     value = QString::fromStdString(AUTO_UPDATE_DEV_STRING);
+//     break;
+//   }
+// 
+//   return value;
+// }
 
 static DiscIO::Region UpdateFallbackRegionFromIndex(int index)
 {
@@ -340,36 +340,36 @@ void GeneralPane::OnSaveConfig()
 {
   Config::ConfigChangeCallbackGuard config_guard;
 
-  if (AutoUpdateChecker::SystemSupportsAutoUpdates())
-  {
-    Settings::Instance().SetAutoUpdateTrack(
-        UpdateTrackFromIndex(m_combobox_update_track->currentIndex()));
-  }
+  // if (AutoUpdateChecker::SystemSupportsAutoUpdates())
+  // {
+  //   Settings::Instance().SetAutoUpdateTrack(
+  //       UpdateTrackFromIndex(m_combobox_update_track->currentIndex()));
+  // }
 
 #ifdef USE_DISCORD_PRESENCE
   Discord::SetDiscordPresenceEnabled(m_checkbox_discord_presence->isChecked());
 #endif
 
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-  Settings::Instance().SetAnalyticsEnabled(m_checkbox_enable_analytics->isChecked());
-  DolphinAnalytics::Instance().ReloadConfig();
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+//   Settings::Instance().SetAnalyticsEnabled(m_checkbox_enable_analytics->isChecked());
+//   DolphinAnalytics::Instance().ReloadConfig();
+// #endif
   Settings::Instance().SetFallbackRegion(
       UpdateFallbackRegionFromIndex(m_combobox_fallback_region->currentIndex()));
 }
 
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-void GeneralPane::GenerateNewIdentity()
-{
-  DolphinAnalytics::Instance().GenerateNewIdentity();
-  DolphinAnalytics::Instance().ReloadConfig();
-  ModalMessageBox message_box(this);
-  message_box.setIcon(QMessageBox::Information);
-  message_box.setWindowTitle(tr("Identity Generation"));
-  message_box.setText(tr("New identity generated."));
-  message_box.exec();
-}
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+// void GeneralPane::GenerateNewIdentity()
+// {
+//   DolphinAnalytics::Instance().GenerateNewIdentity();
+//   DolphinAnalytics::Instance().ReloadConfig();
+//   ModalMessageBox message_box(this);
+//   message_box.setIcon(QMessageBox::Information);
+//   message_box.setWindowTitle(tr("Identity Generation"));
+//   message_box.setText(tr("New identity generated."));
+//   message_box.exec();
+// }
+// #endif
 
 void GeneralPane::AddDescriptions()
 {
@@ -426,25 +426,25 @@ void GeneralPane::AddDescriptions()
   static constexpr char TR_FALLBACK_REGION_DESCRIPTION[] =
       QT_TR_NOOP("Sets the region used for titles whose region cannot be determined automatically."
                  "<br><br>This setting cannot be changed while emulation is active.");
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-  static constexpr char TR_ENABLE_ANALYTICS_DESCRIPTION[] = QT_TR_NOOP(
-      "If selected, Dolphin can collect data on its performance, feature usage, emulated games, "
-      "and configuration, as well as data on your system's hardware and operating system."
-      "<br><br>No private data is ever collected. This data helps us understand how people and "
-      "emulated games use Dolphin and prioritize our efforts. It also helps us identify rare "
-      "configurations that are causing bugs, performance and stability issues.");
-  static constexpr char TR_GENERATE_NEW_IDENTITY_DESCRIPTION[] =
-      QT_TR_NOOP("Generate a new anonymous ID for your usage statistics. This will cause any "
-                 "future statistics to be unassociated with your previous statistics.");
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+//   static constexpr char TR_ENABLE_ANALYTICS_DESCRIPTION[] = QT_TR_NOOP(
+//       "If selected, Dolphin can collect data on its performance, feature usage, emulated games, "
+//       "and configuration, as well as data on your system's hardware and operating system."
+//       "<br><br>No private data is ever collected. This data helps us understand how people and "
+//       "emulated games use Dolphin and prioritize our efforts. It also helps us identify rare "
+//       "configurations that are causing bugs, performance and stability issues.");
+//   static constexpr char TR_GENERATE_NEW_IDENTITY_DESCRIPTION[] =
+//       QT_TR_NOOP("Generate a new anonymous ID for your usage statistics. This will cause any "
+//                  "future statistics to be unassociated with your previous statistics.");
+// #endif
 
-  m_checkbox_dualcore->SetDescription(tr(TR_DUALCORE_DESCRIPTION));
+  // m_checkbox_dualcore->SetDescription(tr(TR_DUALCORE_DESCRIPTION));
 
   m_checkbox_cheats->SetDescription(tr(TR_CHEATS_DESCRIPTION));
 
-  m_checkbox_override_region_settings->SetDescription(tr(TR_OVERRIDE_REGION_SETTINGS_DESCRIPTION));
+  // m_checkbox_override_region_settings->SetDescription(tr(TR_OVERRIDE_REGION_SETTINGS_DESCRIPTION));
 
-  m_checkbox_auto_disc_change->SetDescription(tr(TR_AUTO_DISC_CHANGE_DESCRIPTION));
+  // m_checkbox_auto_disc_change->SetDescription(tr(TR_AUTO_DISC_CHANGE_DESCRIPTION));
 
 #ifdef USE_DISCORD_PRESENCE
   m_checkbox_discord_presence->SetDescription(tr(TR_DISCORD_PRESENCE_DESCRIPTION));
@@ -452,21 +452,21 @@ void GeneralPane::AddDescriptions()
 
   m_combobox_speedlimit->SetTitle(tr("Speed Limit"));
 
-  if (AutoUpdateChecker::SystemSupportsAutoUpdates())
-  {
-    m_combobox_update_track->SetTitle(tr("Auto Update"));
-    m_combobox_update_track->SetDescription(tr(TR_UPDATE_TRACK_DESCRIPTION));
-  }
+  // if (AutoUpdateChecker::SystemSupportsAutoUpdates())
+  // {
+  //   m_combobox_update_track->SetTitle(tr("Auto Update"));
+  //   m_combobox_update_track->SetDescription(tr(TR_UPDATE_TRACK_DESCRIPTION));
+  // }
 
   m_combobox_fallback_region->SetTitle(tr("Fallback Region"));
   m_combobox_fallback_region->SetDescription(tr(TR_FALLBACK_REGION_DESCRIPTION));
 
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-  m_checkbox_enable_analytics->SetDescription(tr(TR_ENABLE_ANALYTICS_DESCRIPTION));
-
-  m_button_generate_new_identity->SetTitle(tr("Generate a New Statistics Identity"));
-  m_button_generate_new_identity->SetDescription(tr(TR_GENERATE_NEW_IDENTITY_DESCRIPTION));
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+//   m_checkbox_enable_analytics->SetDescription(tr(TR_ENABLE_ANALYTICS_DESCRIPTION));
+// 
+//   m_button_generate_new_identity->SetTitle(tr("Generate a New Statistics Identity"));
+//   m_button_generate_new_identity->SetDescription(tr(TR_GENERATE_NEW_IDENTITY_DESCRIPTION));
+// #endif
 }
 
 void GeneralPane::UpdateDescriptionsUsingHardcoreStatus()

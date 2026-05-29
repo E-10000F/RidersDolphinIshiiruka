@@ -14,36 +14,36 @@
 
 AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent)
 {
-  setWindowTitle(tr("About Dolphin"));
+  setWindowTitle(tr("About Riders Dolphin Ishiiruka"));
 
   QString branch_str = QString::fromStdString(Common::GetScmBranchStr());
-  const int commits_ahead = Common::GetScmCommitsAheadMaster();
-  if (commits_ahead > 0)
-  {
-    branch_str = tr("%1 (%2)").arg(
-        branch_str,
-        // i18n: A positive number of version control commits made compared to some named branch
-        tr("%1 commit(s) ahead of %2").arg(commits_ahead).arg(QStringLiteral("master")));
-  }
+  // const int commits_ahead = Common::GetScmCommitsAheadMaster();
+  // if (commits_ahead > 0)
+  // {
+  //   branch_str = tr("%1 (%2)").arg(
+  //       branch_str,
+  //       // i18n: A positive number of version control commits made compared to some named branch
+  //       tr("%1 commit(s) ahead of %2").arg(commits_ahead).arg(QStringLiteral("master")));
+  // }
 
   const QString text =
       QStringLiteral(R"(
-<p style='font-size:38pt; font-weight:400;'>Dolphin</p>
+<p style='font-size:38pt; font-weight:400;'>Riders Dolphin Ishiiruka</p>
 
 <p style='font-size:18pt;'>%VERSION_STRING%</p>
 
 <p style='font-size: small;'>
-%BRANCH%<br>
-%REVISION%<br><br>
+Built off of: Dolphin-2603a<br><br>
 %QT_VERSION%
 </p>
 
 <p>
-%CHECK_FOR_UPDATES%: <a href='https://dolphin-emu.org/download'>dolphin-emu.org/download</a>
+%CHECK_FOR_UPDATES%: <a href='https://github.com/E-10000F/RidersDolphinIshiiruka/releases'>github.com/E-10000F/RidersDolphinIshiiruka/releases</a>
 </p>
 
 <p>
-%ABOUT_DOLPHIN%
+Riders Dolphin Ishiiruka is a free and open-source GameCube and Wii emulator<br>
+optimized for the games and mods of Sonic Riders(2006) and Sonic Riders Zero Gravity.
 </p>
 
 <p>

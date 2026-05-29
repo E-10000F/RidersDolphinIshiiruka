@@ -70,8 +70,8 @@ private:
 #endif
 
   // Misc Settings
-  ConfigBool* m_audio_fill_gaps;
-  ConfigBool* m_audio_preserve_pitch;
+  // ConfigBool* m_audio_fill_gaps;
+  // ConfigBool* m_audio_preserve_pitch;
   ConfigBool* m_speed_up_mute_enable;
 
   // Wiimote Audio Routing

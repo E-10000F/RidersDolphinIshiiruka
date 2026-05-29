@@ -140,147 +140,147 @@ void AdvancedPane::CreateLayout()
 
   // Make all labels the same width, so that the sliders are aligned.
   const QFontMetrics font_metrics{font()};
-  const int label_width = font_metrics.boundingRect(QStringLiteral(" 500% (000.00 VPS)")).width();
+  // const int label_width = font_metrics.boundingRect(QStringLiteral(" 500% (000.00 VPS)")).width();
 
-  auto* clock_override = new QGroupBox(tr("Clock Override"));
-  auto* clock_override_layout = new QVBoxLayout();
-  clock_override->setLayout(clock_override_layout);
-  main_layout->addWidget(clock_override);
+  // auto* clock_override = new QGroupBox(tr("Clock Override"));
+  // auto* clock_override_layout = new QVBoxLayout();
+  // clock_override->setLayout(clock_override_layout);
+  // main_layout->addWidget(clock_override);
 
-  m_cpu_clock_override_checkbox =
-      new ConfigBool(tr("Enable Emulated CPU Clock Override"), Config::MAIN_OVERCLOCK_ENABLE);
-  clock_override_layout->addWidget(m_cpu_clock_override_checkbox);
-  connect(m_cpu_clock_override_checkbox, &QCheckBox::toggled, this, &AdvancedPane::Update);
+  // m_cpu_clock_override_checkbox =
+  //     new ConfigBool(tr("Enable Emulated CPU Clock Override"), Config::MAIN_OVERCLOCK_ENABLE);
+  // clock_override_layout->addWidget(m_cpu_clock_override_checkbox);
+  // connect(m_cpu_clock_override_checkbox, &QCheckBox::toggled, this, &AdvancedPane::Update);
 
-  auto* cpu_clock_override_slider_layout = new QHBoxLayout();
-  cpu_clock_override_slider_layout->setContentsMargins(0, 0, 0, 0);
-  clock_override_layout->addLayout(cpu_clock_override_slider_layout);
+  // auto* cpu_clock_override_slider_layout = new QHBoxLayout();
+  // cpu_clock_override_slider_layout->setContentsMargins(0, 0, 0, 0);
+  // clock_override_layout->addLayout(cpu_clock_override_slider_layout);
 
-  m_cpu_clock_override_slider = new ConfigFloatSlider(0.01f, 5.0f, Config::MAIN_OVERCLOCK, 0.01f);
-  cpu_clock_override_slider_layout->addWidget(m_cpu_clock_override_slider);
+  // m_cpu_clock_override_slider = new ConfigFloatSlider(0.01f, 5.0f, Config::MAIN_OVERCLOCK, 0.01f);
+  // cpu_clock_override_slider_layout->addWidget(m_cpu_clock_override_slider);
 
-  m_cpu_label = new QLabel();
-  m_cpu_label->setFixedWidth(label_width);
-  m_cpu_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-  cpu_clock_override_slider_layout->addWidget(m_cpu_label);
+  // m_cpu_label = new QLabel();
+  // m_cpu_label->setFixedWidth(label_width);
+  // m_cpu_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+  // cpu_clock_override_slider_layout->addWidget(m_cpu_label);
 
-  std::function<void()> cpu_text = [this]() {
-    const float multi = Config::Get(Config::MAIN_OVERCLOCK);
-    const int percent = static_cast<int>(std::round(multi * 100.f));
-    const int core_clock =
-        Core::System::GetInstance().GetSystemTimers().GetTicksPerSecond() / std::pow(10, 6);
-    const int clock = static_cast<int>(std::round(multi * core_clock));
-    m_cpu_label->setText(tr("%1% (%2 MHz)").arg(QString::number(percent), QString::number(clock)));
-  };
+  // std::function<void()> cpu_text = [this]() {
+  //   const float multi = Config::Get(Config::MAIN_OVERCLOCK);
+  //   const int percent = static_cast<int>(std::round(multi * 100.f));
+  //   const int core_clock =
+  //       Core::System::GetInstance().GetSystemTimers().GetTicksPerSecond() / std::pow(10, 6);
+  //   const int clock = static_cast<int>(std::round(multi * core_clock));
+  //   m_cpu_label->setText(tr("%1% (%2 MHz)").arg(QString::number(percent), QString::number(clock)));
+  // };
 
-  cpu_text();
-  connect(m_cpu_clock_override_slider, &QSlider::valueChanged, this, cpu_text);
+  // cpu_text();
+  // connect(m_cpu_clock_override_slider, &QSlider::valueChanged, this, cpu_text);
 
-  m_cpu_clock_override_checkbox->SetDescription(
-      tr("Adjusts the emulated CPU's clock rate.<br><br>"
-         "On games that have an unstable frame rate despite full emulation speed, "
-         "higher values can improve their performance, requiring a powerful device. "
-         "Lower values reduce the emulated console's performance, but improve the "
-         "emulation speed.<br><br>"
-         "WARNING: Changing this from the default (100%) can and will "
-         "break games and cause glitches. Do so at your own risk. "
-         "Please do not report bugs that occur with a non-default clock."
-         "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"));
+  // m_cpu_clock_override_checkbox->SetDescription(
+  //     tr("Adjusts the emulated CPU's clock rate.<br><br>"
+  //        "On games that have an unstable frame rate despite full emulation speed, "
+  //        "higher values can improve their performance, requiring a powerful device. "
+  //        "Lower values reduce the emulated console's performance, but improve the "
+  //        "emulation speed.<br><br>"
+  //        "WARNING: Changing this from the default (100%) can and will "
+  //        "break games and cause glitches. Do so at your own risk. "
+  //        "Please do not report bugs that occur with a non-default clock."
+  //        "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"));
 
-  auto* vi_rate_override = new QGroupBox(tr("VBI Frequency Override"));
-  auto* vi_rate_override_layout = new QVBoxLayout();
-  vi_rate_override->setLayout(vi_rate_override_layout);
-  main_layout->addWidget(vi_rate_override);
+  // auto* vi_rate_override = new QGroupBox(tr("VBI Frequency Override"));
+  // auto* vi_rate_override_layout = new QVBoxLayout();
+  // vi_rate_override->setLayout(vi_rate_override_layout);
+  // main_layout->addWidget(vi_rate_override);
+// 
+  // m_vi_rate_override_checkbox =
+  //     new ConfigBool(tr("Enable VBI Frequency Override"), Config::MAIN_VI_OVERCLOCK_ENABLE);
+  // vi_rate_override_layout->addWidget(m_vi_rate_override_checkbox);
+  // connect(m_vi_rate_override_checkbox, &QCheckBox::toggled, this, &AdvancedPane::Update);
+// 
+  // auto* vi_rate_override_slider_layout = new QHBoxLayout();
+  // vi_rate_override_slider_layout->setContentsMargins(0, 0, 0, 0);
+  // vi_rate_override_layout->addLayout(vi_rate_override_slider_layout);
+// 
+  // m_vi_rate_override_slider = new ConfigFloatSlider(0.01f, 5.0f, Config::MAIN_VI_OVERCLOCK, 0.01f);
+  // vi_rate_override_slider_layout->addWidget(m_vi_rate_override_slider);
+// 
+  // m_vi_label = new QLabel();
+  // m_vi_label->setFixedWidth(label_width);
+  // m_vi_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+  // vi_rate_override_slider_layout->addWidget(m_vi_label);
+  // std::function<void()> vi_text = [this]() {
+  //   const int percent =
+  //       static_cast<int>(std::round(Config::Get(Config::MAIN_VI_OVERCLOCK) * 100.f));
+  //   float vps =
+  //       static_cast<float>(Core::System::GetInstance().GetVideoInterface().GetTargetRefreshRate());
+  //   if (vps == 0.0f || !Config::Get(Config::MAIN_VI_OVERCLOCK_ENABLE))
+  //     vps = 59.94f * Config::Get(Config::MAIN_VI_OVERCLOCK);
+  //   m_vi_label->setText(
+  //       tr("%1% (%2 VPS)").arg(QString::number(percent), QString::number(vps, 'f', 2)));
+  // };
 
-  m_vi_rate_override_checkbox =
-      new ConfigBool(tr("Enable VBI Frequency Override"), Config::MAIN_VI_OVERCLOCK_ENABLE);
-  vi_rate_override_layout->addWidget(m_vi_rate_override_checkbox);
-  connect(m_vi_rate_override_checkbox, &QCheckBox::toggled, this, &AdvancedPane::Update);
+  // vi_text();
+  // connect(m_vi_rate_override_slider, &QSlider::valueChanged, this, vi_text);
 
-  auto* vi_rate_override_slider_layout = new QHBoxLayout();
-  vi_rate_override_slider_layout->setContentsMargins(0, 0, 0, 0);
-  vi_rate_override_layout->addLayout(vi_rate_override_slider_layout);
+  // m_vi_rate_override_checkbox->SetDescription(
+  //     tr("Adjusts the VBI frequency. Also adjusts the emulated CPU's "
+  //        "clock rate, to keep it relatively the same.<br><br>"
+  //        "Makes games run at a different frame rate, making the emulation less "
+  //        "demanding when lowered, or improving smoothness when increased. This may "
+  //        "affect gameplay speed, as it is often tied to the frame rate.<br><br>"
+  //        "WARNING: Changing this from the default (100%) can and will "
+  //        "break games and cause glitches. Do so at your own risk. "
+  //        "Please do not report bugs that occur with a non-default frequency."
+  //        "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"));
 
-  m_vi_rate_override_slider = new ConfigFloatSlider(0.01f, 5.0f, Config::MAIN_VI_OVERCLOCK, 0.01f);
-  vi_rate_override_slider_layout->addWidget(m_vi_rate_override_slider);
-
-  m_vi_label = new QLabel();
-  m_vi_label->setFixedWidth(label_width);
-  m_vi_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-  vi_rate_override_slider_layout->addWidget(m_vi_label);
-  std::function<void()> vi_text = [this]() {
-    const int percent =
-        static_cast<int>(std::round(Config::Get(Config::MAIN_VI_OVERCLOCK) * 100.f));
-    float vps =
-        static_cast<float>(Core::System::GetInstance().GetVideoInterface().GetTargetRefreshRate());
-    if (vps == 0.0f || !Config::Get(Config::MAIN_VI_OVERCLOCK_ENABLE))
-      vps = 59.94f * Config::Get(Config::MAIN_VI_OVERCLOCK);
-    m_vi_label->setText(
-        tr("%1% (%2 VPS)").arg(QString::number(percent), QString::number(vps, 'f', 2)));
-  };
-
-  vi_text();
-  connect(m_vi_rate_override_slider, &QSlider::valueChanged, this, vi_text);
-
-  m_vi_rate_override_checkbox->SetDescription(
-      tr("Adjusts the VBI frequency. Also adjusts the emulated CPU's "
-         "clock rate, to keep it relatively the same.<br><br>"
-         "Makes games run at a different frame rate, making the emulation less "
-         "demanding when lowered, or improving smoothness when increased. This may "
-         "affect gameplay speed, as it is often tied to the frame rate.<br><br>"
-         "WARNING: Changing this from the default (100%) can and will "
-         "break games and cause glitches. Do so at your own risk. "
-         "Please do not report bugs that occur with a non-default frequency."
-         "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"));
-
-  auto* ram_override = new QGroupBox(tr("Memory Override"));
-  auto* ram_override_layout = new QVBoxLayout();
-  ram_override->setLayout(ram_override_layout);
-  main_layout->addWidget(ram_override);
-
-  m_ram_override_checkbox =
-      new ConfigBool(tr("Enable Emulated Memory Size Override"), Config::MAIN_RAM_OVERRIDE_ENABLE);
-  ram_override_layout->addWidget(m_ram_override_checkbox);
-  connect(m_ram_override_checkbox, &QCheckBox::toggled, this, &AdvancedPane::Update);
-
-  auto* mem1_override_slider_layout = new QHBoxLayout();
-  mem1_override_slider_layout->setContentsMargins(0, 0, 0, 0);
-  ram_override_layout->addLayout(mem1_override_slider_layout);
-
-  m_mem1_override_slider = new ConfigSliderU32(24, 64, Config::MAIN_MEM1_SIZE, 0x100000);
-  mem1_override_slider_layout->addWidget(m_mem1_override_slider);
-
-  m_mem1_label =
-      new QLabel(tr("%1 MB (MEM1)").arg(QString::number(m_mem1_override_slider->value())));
-  m_mem1_label->setFixedWidth(label_width);
-  m_mem1_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-  mem1_override_slider_layout->addWidget(m_mem1_label);
-  connect(m_mem1_override_slider, &QSlider::valueChanged, this, [this](int value) {
-    m_mem1_label->setText(tr("%1 MB (MEM1)").arg(QString::number(value)));
-  });
-
-  auto* mem2_override_slider_layout = new QHBoxLayout();
-  mem2_override_slider_layout->setContentsMargins(0, 0, 0, 0);
-  ram_override_layout->addLayout(mem2_override_slider_layout);
-
-  m_mem2_override_slider = new ConfigSliderU32(64, 128, Config::MAIN_MEM2_SIZE, 0x100000);
-  mem2_override_slider_layout->addWidget(m_mem2_override_slider);
-
-  m_mem2_label =
-      new QLabel(tr("%1 MB (MEM2)").arg(QString::number(m_mem2_override_slider->value())));
-  m_mem2_label->setFixedWidth(label_width);
-  m_mem2_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-  mem2_override_slider_layout->addWidget(m_mem2_label);
-  connect(m_mem2_override_slider, &QSlider::valueChanged, this, [this](int value) {
-    m_mem2_label->setText(tr("%1 MB (MEM2)").arg(QString::number(value)));
-  });
-
-  m_ram_override_checkbox->SetDescription(
-      tr("Adjusts the amount of RAM in the emulated console.<br><br>"
-         "<b>WARNING</b>: Enabling this will completely break many games.<br>Only a small "
-         "number "
-         "of games can benefit from this."
-         "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"));
+  // auto* ram_override = new QGroupBox(tr("Memory Override"));
+  // auto* ram_override_layout = new QVBoxLayout();
+  // ram_override->setLayout(ram_override_layout);
+  // main_layout->addWidget(ram_override);
+// 
+  // m_ram_override_checkbox =
+  //     new ConfigBool(tr("Enable Emulated Memory Size Override"), Config::MAIN_RAM_OVERRIDE_ENABLE);
+  // ram_override_layout->addWidget(m_ram_override_checkbox);
+  // connect(m_ram_override_checkbox, &QCheckBox::toggled, this, &AdvancedPane::Update);
+// 
+  // auto* mem1_override_slider_layout = new QHBoxLayout();
+  // mem1_override_slider_layout->setContentsMargins(0, 0, 0, 0);
+  // ram_override_layout->addLayout(mem1_override_slider_layout);
+// 
+  // m_mem1_override_slider = new ConfigSliderU32(24, 64, Config::MAIN_MEM1_SIZE, 0x100000);
+  // mem1_override_slider_layout->addWidget(m_mem1_override_slider);
+// 
+  // m_mem1_label =
+  //     new QLabel(tr("%1 MB (MEM1)").arg(QString::number(m_mem1_override_slider->value())));
+  // m_mem1_label->setFixedWidth(label_width);
+  // m_mem1_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+  // mem1_override_slider_layout->addWidget(m_mem1_label);
+  // connect(m_mem1_override_slider, &QSlider::valueChanged, this, [this](int value) {
+  //   m_mem1_label->setText(tr("%1 MB (MEM1)").arg(QString::number(value)));
+  // });
+// 
+  // auto* mem2_override_slider_layout = new QHBoxLayout();
+  // mem2_override_slider_layout->setContentsMargins(0, 0, 0, 0);
+  // ram_override_layout->addLayout(mem2_override_slider_layout);
+// 
+  // m_mem2_override_slider = new ConfigSliderU32(64, 128, Config::MAIN_MEM2_SIZE, 0x100000);
+  // mem2_override_slider_layout->addWidget(m_mem2_override_slider);
+// 
+  // m_mem2_label =
+  //     new QLabel(tr("%1 MB (MEM2)").arg(QString::number(m_mem2_override_slider->value())));
+  // m_mem2_label->setFixedWidth(label_width);
+  // m_mem2_label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+  // mem2_override_slider_layout->addWidget(m_mem2_label);
+  // connect(m_mem2_override_slider, &QSlider::valueChanged, this, [this](int value) {
+  //   m_mem2_label->setText(tr("%1 MB (MEM2)").arg(QString::number(value)));
+  // });
+// 
+  // m_ram_override_checkbox->SetDescription(
+  //     tr("Adjusts the amount of RAM in the emulated console.<br><br>"
+  //        "<b>WARNING</b>: Enabling this will completely break many games.<br>Only a small "
+  //        "number "
+  //        "of games can benefit from this."
+  //        "<br><br><dolphin_emphasis>If unsure, leave this unchecked.</dolphin_emphasis>"));
 
   auto* rtc_options = new QGroupBox(tr("Custom RTC Options"));
   rtc_options->setLayout(new QVBoxLayout());
@@ -330,11 +330,11 @@ void AdvancedPane::CreateLayout()
 
 void AdvancedPane::ConnectLayout()
 {
-  m_ram_override_checkbox->setChecked(Config::Get(Config::MAIN_RAM_OVERRIDE_ENABLE));
-  connect(m_ram_override_checkbox, &QCheckBox::toggled, [this](bool enable_ram_override) {
-    Config::SetBaseOrCurrent(Config::MAIN_RAM_OVERRIDE_ENABLE, enable_ram_override);
-    Update();
-  });
+  // m_ram_override_checkbox->setChecked(Config::Get(Config::MAIN_RAM_OVERRIDE_ENABLE));
+  // connect(m_ram_override_checkbox, &QCheckBox::toggled, [this](bool enable_ram_override) {
+  //   Config::SetBaseOrCurrent(Config::MAIN_RAM_OVERRIDE_ENABLE, enable_ram_override);
+  //   Update();
+  // });
 
   connect(m_custom_rtc_datetime, &QDateTimeEdit::dateTimeChanged,
           [this](const QDateTime& date_time) {
@@ -347,46 +347,46 @@ void AdvancedPane::ConnectLayout()
 void AdvancedPane::Update()
 {
   const bool is_uninitialized = Core::IsUninitialized(Core::System::GetInstance());
-  const bool enable_cpu_clock_override_widgets = Config::Get(Config::MAIN_OVERCLOCK_ENABLE);
-  const bool enable_vi_rate_override_widgets = Config::Get(Config::MAIN_VI_OVERCLOCK_ENABLE);
-  const bool enable_ram_override_widgets = Config::Get(Config::MAIN_RAM_OVERRIDE_ENABLE);
+  // const bool enable_cpu_clock_override_widgets = Config::Get(Config::MAIN_OVERCLOCK_ENABLE);
+  // const bool enable_vi_rate_override_widgets = Config::Get(Config::MAIN_VI_OVERCLOCK_ENABLE);
+  // const bool enable_ram_override_widgets = Config::Get(Config::MAIN_RAM_OVERRIDE_ENABLE);
   const bool enable_custom_rtc_widgets =
       Config::Get(Config::MAIN_CUSTOM_RTC_ENABLE) && is_uninitialized;
-
-  m_cpu_emulation_engine_combobox->setEnabled(is_uninitialized);
-  m_enable_mmu_checkbox->setEnabled(is_uninitialized);
-  m_pause_on_panic_checkbox->setEnabled(is_uninitialized);
-
-  {
-    QFont bf = font();
-    bf.setBold(Config::GetActiveLayerForConfig(Config::MAIN_OVERCLOCK_ENABLE) !=
-               Config::LayerType::Base);
-
-    const QSignalBlocker blocker(m_cpu_clock_override_checkbox);
-    m_cpu_clock_override_checkbox->setFont(bf);
-    m_cpu_clock_override_checkbox->setChecked(enable_cpu_clock_override_widgets);
-  }
-
-  m_cpu_clock_override_slider->setEnabled(enable_cpu_clock_override_widgets);
-  m_cpu_label->setEnabled(enable_cpu_clock_override_widgets);
-
-  QFont vi_bf = font();
-  vi_bf.setBold(Config::GetActiveLayerForConfig(Config::MAIN_VI_OVERCLOCK_ENABLE) !=
-                Config::LayerType::Base);
-  m_vi_rate_override_checkbox->setFont(vi_bf);
-  m_vi_rate_override_checkbox->setChecked(enable_vi_rate_override_widgets);
-
-  m_vi_rate_override_slider->setEnabled(enable_vi_rate_override_widgets);
-  m_vi_label->setEnabled(enable_vi_rate_override_widgets);
-
-  m_ram_override_checkbox->setEnabled(is_uninitialized);
-  SignalBlocking(m_ram_override_checkbox)->setChecked(enable_ram_override_widgets);
-
-  m_mem1_override_slider->setEnabled(enable_ram_override_widgets && is_uninitialized);
-  m_mem1_label->setEnabled(enable_ram_override_widgets && is_uninitialized);
-
-  m_mem2_override_slider->setEnabled(enable_ram_override_widgets && is_uninitialized);
-  m_mem2_label->setEnabled(enable_ram_override_widgets && is_uninitialized);
+// 
+  // m_cpu_emulation_engine_combobox->setEnabled(is_uninitialized);
+  // m_enable_mmu_checkbox->setEnabled(is_uninitialized);
+  // m_pause_on_panic_checkbox->setEnabled(is_uninitialized);
+// 
+  // {
+  //   QFont bf = font();
+  //   bf.setBold(Config::GetActiveLayerForConfig(Config::MAIN_OVERCLOCK_ENABLE) !=
+  //              Config::LayerType::Base);
+// 
+  //   const QSignalBlocker blocker(m_cpu_clock_override_checkbox);
+  //   m_cpu_clock_override_checkbox->setFont(bf);
+  //   m_cpu_clock_override_checkbox->setChecked(enable_cpu_clock_override_widgets);
+  // }
+// 
+  // m_cpu_clock_override_slider->setEnabled(enable_cpu_clock_override_widgets);
+  // m_cpu_label->setEnabled(enable_cpu_clock_override_widgets);
+// 
+  // QFont vi_bf = font();
+  // vi_bf.setBold(Config::GetActiveLayerForConfig(Config::MAIN_VI_OVERCLOCK_ENABLE) !=
+  //               Config::LayerType::Base);
+  // m_vi_rate_override_checkbox->setFont(vi_bf);
+  // m_vi_rate_override_checkbox->setChecked(enable_vi_rate_override_widgets);
+// 
+  // m_vi_rate_override_slider->setEnabled(enable_vi_rate_override_widgets);
+  // m_vi_label->setEnabled(enable_vi_rate_override_widgets);
+// 
+  // m_ram_override_checkbox->setEnabled(is_uninitialized);
+  // SignalBlocking(m_ram_override_checkbox)->setChecked(enable_ram_override_widgets);
+// 
+  // m_mem1_override_slider->setEnabled(enable_ram_override_widgets && is_uninitialized);
+  // m_mem1_label->setEnabled(enable_ram_override_widgets && is_uninitialized);
+// 
+  // m_mem2_override_slider->setEnabled(enable_ram_override_widgets && is_uninitialized);
+  // m_mem2_label->setEnabled(enable_ram_override_widgets && is_uninitialized);
 
   m_custom_rtc_checkbox->setEnabled(is_uninitialized);
   SignalBlocking(m_custom_rtc_checkbox)->setChecked(Config::Get(Config::MAIN_CUSTOM_RTC_ENABLE));
@@ -418,7 +418,7 @@ void AdvancedPane::OnResetButtonClicked()
 
   emit Settings::Instance().ConfigChanged();
 
-#if defined(USE_ANALYTICS) && USE_ANALYTICS
-  ShowAnalyticsPrompt(this);
-#endif
+// #if defined(USE_ANALYTICS) && USE_ANALYTICS
+//   ShowAnalyticsPrompt(this);
+// #endif
 }

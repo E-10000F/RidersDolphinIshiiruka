@@ -41,15 +41,15 @@ private:
   QTabWidget* m_default_tab;
   QTabWidget* m_local_tab;
 
-  ConfigBool* m_enable_dual_core;
+  // ConfigBool* m_enable_dual_core;
   ConfigBool* m_enable_mmu;
   ConfigBool* m_enable_fprf;
-  ConfigBool* m_sync_gpu;
+  // ConfigBool* m_sync_gpu;
   ConfigBool* m_emulate_disc_speed;
   ConfigBool* m_use_dsp_hle;
   ConfigBool* m_use_monoscopic_shadows;
 
-  ConfigStringChoice* m_deterministic_dual_core;
+  // ConfigStringChoice* m_deterministic_dual_core;
   ConfigFloatSlider* m_depth_slider;
   ConfigFloatSlider* m_convergence_slider;
 

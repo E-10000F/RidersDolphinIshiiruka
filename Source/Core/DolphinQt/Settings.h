@@ -62,16 +62,15 @@ public:
 
   enum class StyleType : int
   {
-    System = 0,
-    Light = 1,
-    Dark = 2,
-    User = 3,
-    FusionLight = 4,
-    FusionDarkGray = 5,
-    FusionDark = 6,
+    Light = 0,
+    Dark = 1,
+    User = 2,
+    FusionLight = 3,
+    FusionDarkGray = 4,
+    FusionDark = 5,
 
     MinValue = 0,
-    MaxValue = 6,
+    MaxValue = 5,
   };
 
   void SetStyleType(StyleType type);

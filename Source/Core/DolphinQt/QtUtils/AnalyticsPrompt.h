@@ -5,4 +5,4 @@
 
 #include <QWidget>
 
-void ShowAnalyticsPrompt(QWidget* parent);
+// void ShowAnalyticsPrompt(QWidget* parent);

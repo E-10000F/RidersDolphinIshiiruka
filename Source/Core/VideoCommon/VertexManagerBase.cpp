@@ -883,21 +883,6 @@ void VertexManagerBase::UpdatePipelineObject()
 
   switch (g_ActiveConfig.iShaderCompilationMode)
   {
-  case ShaderCompilationMode::Synchronous:
-  {
-    // Ubershaders disabled? Block and compile the specialized shader.
-    m_current_pipeline_object = g_shader_cache->GetPipelineForUid(m_current_pipeline_config);
-  }
-  break;
-
-  case ShaderCompilationMode::SynchronousUberShaders:
-  {
-    // Exclusive ubershader mode, always use ubershaders.
-    m_current_pipeline_object =
-        g_shader_cache->GetUberPipelineForUid(m_current_uber_pipeline_config);
-  }
-  break;
-
   case ShaderCompilationMode::AsynchronousUberShaders:
   case ShaderCompilationMode::AsynchronousSkipRendering:
   {
@@ -1113,35 +1098,12 @@ const AbstractPipeline* VertexManagerBase::GetCustomPipeline(
       custom_shaders.pixel_contents = custom_pixel_shader_contents;
       switch (g_ActiveConfig.iShaderCompilationMode)
       {
-      case ShaderCompilationMode::Synchronous:
       case ShaderCompilationMode::AsynchronousSkipRendering:
       {
         if (auto pipeline = m_custom_shader_cache->GetPipelineAsync(
                 current_pipeline_config, custom_shaders, current_pipeline->m_config))
         {
           return *pipeline;
-        }
-      }
-      break;
-      case ShaderCompilationMode::SynchronousUberShaders:
-      {
-        // D3D has issues compiling large custom ubershaders
-        // use specialized shaders instead
-        if (g_backend_info.api_type == APIType::D3D)
-        {
-          if (auto pipeline = m_custom_shader_cache->GetPipelineAsync(
-                  current_pipeline_config, custom_shaders, current_pipeline->m_config))
-          {
-            return *pipeline;
-          }
-        }
-        else
-        {
-          if (auto pipeline = m_custom_shader_cache->GetPipelineAsync(
-                  current_uber_pipeline_config, custom_shaders, current_pipeline->m_config))
-          {
-            return *pipeline;
-          }
         }
       }
       break;

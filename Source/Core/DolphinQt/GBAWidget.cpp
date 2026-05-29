@@ -167,11 +167,11 @@ void GBAWidget::LoadROM()
   if (!CanControlCore())
     return;
 
-  std::string rom_path = GameCubePane::GetOpenGBARom("");
-  if (rom_path.empty())
-    return;
+  // std::string rom_path = GameCubePane::GetOpenGBARom("");
+  // if (rom_path.empty())
+  //   return;
 
-  RestartCore(m_core, rom_path);
+  // RestartCore(m_core, rom_path);
 }
 
 void GBAWidget::UnloadROM()

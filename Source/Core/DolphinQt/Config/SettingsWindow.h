@@ -49,7 +49,7 @@ enum class SettingsWindowPaneIndex : int
   Paths,
   GameCube,
   Wii,
-  Triforce,
+  // Triforce,
   Advanced,
 };
 

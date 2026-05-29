@@ -93,7 +93,7 @@ public:
   bool eventFilter(QObject* object, QEvent* event) override;
   QMenu* createPopupMenu() override;
 
-  void ShowTriforceWindow();
+  // void ShowTriforceWindow();
 
 signals:
   void ReadOnlyModeChanged(bool read_only);
@@ -177,21 +177,21 @@ private:
   void ShowHotkeyDialog();
   void ShowNetPlaySetupDialog();
   void ShowNetPlayBrowser();
-  void ShowFIFOPlayer();
-  void ShowSkylanderPortal();
-  void ShowInfinityBase();
-  void ShowWiiSpeakWindow();
-  void ShowLogitechMicWindow();
+  // void ShowFIFOPlayer();
+  // void ShowSkylanderPortal();
+  // void ShowInfinityBase();
+  // void ShowWiiSpeakWindow();
+  // void ShowLogitechMicWindow();
   void ShowMemcardManager();
-  void ShowResourcePackManager();
+  // void ShowResourcePackManager();
   void ShowCheatsManager();
   void ShowRiivolutionBootWidget(const UICommon::GameFile& game);
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  void ShowAchievementsWindow();
-  void ShowAchievementSettings();
-  void OnHardcoreChanged();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   void ShowAchievementsWindow();
+//   void ShowAchievementSettings();
+//   void OnHardcoreChanged();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   void NetPlayInit();
   bool NetPlayJoin();

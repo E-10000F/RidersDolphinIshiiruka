@@ -424,7 +424,11 @@ Settings::StyleType Settings::GetStyleType() const
 
   // if the style type is unset or invalid, try the old enabled flag instead
   const bool enabled = GetQSettings().value(QStringLiteral("userstyle/enabled"), false).toBool();
-  return enabled ? StyleType::User : StyleType::System;
+  #ifdef _WIN32
+    return enabled ? StyleType::User : StyleType::Light;
+  #else 
+    return enabled ? StyleType::User : StyleType::FusionLight;
+  #endif
 }
 
 void Settings::SetStyleType(StyleType type)

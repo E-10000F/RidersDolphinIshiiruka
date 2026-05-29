@@ -62,7 +62,7 @@ GameCubePane::GameCubePane(MainWindow* main_window)
   LoadSettings();
   ConnectWidgets();
 
-  connect(this, &GameCubePane::ShowTriforceWindow, main_window, &MainWindow::ShowTriforceWindow);
+  // connect(this, &GameCubePane::ShowTriforceWindow, main_window, &MainWindow::ShowTriforceWindow);
 }
 
 void GameCubePane::CreateWidgets()
@@ -155,7 +155,7 @@ void GameCubePane::CreateWidgets()
            EXIDeviceType::EthernetIPC,
 #endif
            EXIDeviceType::ModemTapServer,
-           EXIDeviceType::Baseboard,
+           // EXIDeviceType::Baseboard,
        })
   {
     m_slot_combos[ExpansionInterface::Slot::SP1]->addItem(tr(fmt::format("{:n}", device).c_str()),
@@ -197,51 +197,51 @@ void GameCubePane::CreateWidgets()
     device_layout->addWidget(m_slot_buttons[ExpansionInterface::Slot::SP1], row, 2);
   }
 
-#ifdef HAS_LIBMGBA
-  // GBA Settings
-  auto* gba_box = new QGroupBox(tr("GBA Settings"), this);
-  auto* gba_layout = new QGridLayout(gba_box);
-  gba_box->setLayout(gba_layout);
-  int gba_row = 0;
-
-  m_gba_bios_edit = new ConfigUserPath(F_GBABIOS_IDX, Config::MAIN_GBA_BIOS_PATH);
-  m_gba_browse_bios = new NonDefaultQPushButton(QStringLiteral("..."));
-  gba_layout->addWidget(new QLabel(tr("BIOS:")), gba_row, 0);
-  gba_layout->addWidget(m_gba_bios_edit, gba_row, 1);
-  gba_layout->addWidget(m_gba_browse_bios, gba_row, 2);
-  gba_row++;
-
-  for (size_t i = 0; i < m_gba_rom_edits.size(); ++i)
-  {
-    m_gba_rom_edits[i] = new ConfigText(Config::MAIN_GBA_ROM_PATHS[i]);
-    m_gba_browse_roms[i] = new NonDefaultQPushButton(QStringLiteral("..."));
-    auto* const label =
-        new QLabel((i == Config::GBPLAYER_GBA_INDEX) ? tr("Game Boy Player ROM:") :
-                                                       tr("Port %1 ROM:").arg(i + 1));
-    gba_layout->addWidget(label, gba_row, 0);
-    gba_layout->addWidget(m_gba_rom_edits[i], gba_row, 1);
-    gba_layout->addWidget(m_gba_browse_roms[i], gba_row, 2);
-    gba_row++;
-  }
-
-  m_gba_save_rom_path =
-      new ConfigBool(tr("Save in Same Directory as the ROM"), Config::MAIN_GBA_SAVES_IN_ROM_PATH);
-  gba_layout->addWidget(m_gba_save_rom_path, gba_row, 0, 1, -1);
-  gba_row++;
-
-  m_gba_saves_edit = new ConfigUserPath(D_GBASAVES_IDX, Config::MAIN_GBA_SAVES_PATH);
-  m_gba_browse_saves = new NonDefaultQPushButton(QStringLiteral("..."));
-  gba_layout->addWidget(new QLabel(tr("Saves:")), gba_row, 0);
-  gba_layout->addWidget(m_gba_saves_edit, gba_row, 1);
-  gba_layout->addWidget(m_gba_browse_saves, gba_row, 2);
-  gba_row++;
-#endif
+// #ifdef HAS_LIBMGBA
+//   // GBA Settings
+//   auto* gba_box = new QGroupBox(tr("GBA Settings"), this);
+//   auto* gba_layout = new QGridLayout(gba_box);
+//   gba_box->setLayout(gba_layout);
+//   int gba_row = 0;
+// 
+//   m_gba_bios_edit = new ConfigUserPath(F_GBABIOS_IDX, Config::MAIN_GBA_BIOS_PATH);
+//   m_gba_browse_bios = new NonDefaultQPushButton(QStringLiteral("..."));
+//   gba_layout->addWidget(new QLabel(tr("BIOS:")), gba_row, 0);
+//   gba_layout->addWidget(m_gba_bios_edit, gba_row, 1);
+//   gba_layout->addWidget(m_gba_browse_bios, gba_row, 2);
+//   gba_row++;
+// 
+//   for (size_t i = 0; i < m_gba_rom_edits.size(); ++i)
+//   {
+//     m_gba_rom_edits[i] = new ConfigText(Config::MAIN_GBA_ROM_PATHS[i]);
+//     m_gba_browse_roms[i] = new NonDefaultQPushButton(QStringLiteral("..."));
+//     auto* const label =
+//         new QLabel((i == Config::GBPLAYER_GBA_INDEX) ? tr("Game Boy Player ROM:") :
+//                                                        tr("Port %1 ROM:").arg(i + 1));
+//     gba_layout->addWidget(label, gba_row, 0);
+//     gba_layout->addWidget(m_gba_rom_edits[i], gba_row, 1);
+//     gba_layout->addWidget(m_gba_browse_roms[i], gba_row, 2);
+//     gba_row++;
+//   }
+// 
+//   m_gba_save_rom_path =
+//       new ConfigBool(tr("Save in Same Directory as the ROM"), Config::MAIN_GBA_SAVES_IN_ROM_PATH);
+//   gba_layout->addWidget(m_gba_save_rom_path, gba_row, 0, 1, -1);
+//   gba_row++;
+// 
+//   m_gba_saves_edit = new ConfigUserPath(D_GBASAVES_IDX, Config::MAIN_GBA_SAVES_PATH);
+//   m_gba_browse_saves = new NonDefaultQPushButton(QStringLiteral("..."));
+//   gba_layout->addWidget(new QLabel(tr("Saves:")), gba_row, 0);
+//   gba_layout->addWidget(m_gba_saves_edit, gba_row, 1);
+//   gba_layout->addWidget(m_gba_browse_saves, gba_row, 2);
+//   gba_row++;
+// #endif
 
   layout->addWidget(ipl_box);
   layout->addWidget(device_box);
-#ifdef HAS_LIBMGBA
-  layout->addWidget(gba_box);
-#endif
+// #ifdef HAS_LIBMGBA
+//   layout->addWidget(gba_box);
+// #endif
 
   layout->addStretch();
 
@@ -276,21 +276,21 @@ void GameCubePane::ConnectWidgets()
     });
   }
 
-#ifdef HAS_LIBMGBA
-  // GBA Settings
-  connect(m_gba_browse_bios, &QPushButton::clicked, this, &GameCubePane::BrowseGBABios);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
-  connect(m_gba_save_rom_path, &QCheckBox::checkStateChanged, this,
-          &GameCubePane::SaveRomPathChanged);
-#else
-  connect(m_gba_save_rom_path, &QCheckBox::stateChanged, this, &GameCubePane::SaveRomPathChanged);
-#endif
-  connect(m_gba_browse_saves, &QPushButton::clicked, this, &GameCubePane::BrowseGBASaves);
-  for (size_t i = 0; i < m_gba_browse_roms.size(); ++i)
-  {
-    connect(m_gba_browse_roms[i], &QPushButton::clicked, this, [this, i] { BrowseGBARom(i); });
-  }
-#endif
+// #ifdef HAS_LIBMGBA
+//   // GBA Settings
+//   connect(m_gba_browse_bios, &QPushButton::clicked, this, &GameCubePane::BrowseGBABios);
+// #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+//   connect(m_gba_save_rom_path, &QCheckBox::checkStateChanged, this,
+//           &GameCubePane::SaveRomPathChanged);
+// #else
+//   connect(m_gba_save_rom_path, &QCheckBox::stateChanged, this, &GameCubePane::SaveRomPathChanged);
+// #endif
+//   connect(m_gba_browse_saves, &QPushButton::clicked, this, &GameCubePane::BrowseGBASaves);
+//   for (size_t i = 0; i < m_gba_browse_roms.size(); ++i)
+//   {
+//     connect(m_gba_browse_roms[i], &QPushButton::clicked, this, [this, i] { BrowseGBARom(i); });
+//   }
+// #endif
 
   // Emulation State
   connect(&Settings::Instance(), &Settings::EmulationStateChanged, this,
@@ -300,19 +300,19 @@ void GameCubePane::ConnectWidgets()
 
 void GameCubePane::OnEmulationStateChanged()
 {
-#ifdef HAS_LIBMGBA
-  bool gba_enabled = !NetPlay::IsNetPlayRunning();
-  m_gba_bios_edit->setEnabled(gba_enabled);
-  m_gba_browse_bios->setEnabled(gba_enabled);
-  m_gba_save_rom_path->setEnabled(gba_enabled);
-  m_gba_saves_edit->setEnabled(gba_enabled);
-  m_gba_browse_saves->setEnabled(gba_enabled);
-  for (size_t i = 0; i < m_gba_browse_roms.size(); ++i)
-  {
-    m_gba_rom_edits[i]->setEnabled(gba_enabled);
-    m_gba_browse_roms[i]->setEnabled(gba_enabled);
-  }
-#endif
+// #ifdef HAS_LIBMGBA
+//   bool gba_enabled = !NetPlay::IsNetPlayRunning();
+//   m_gba_bios_edit->setEnabled(gba_enabled);
+//   m_gba_browse_bios->setEnabled(gba_enabled);
+//   m_gba_save_rom_path->setEnabled(gba_enabled);
+//   m_gba_saves_edit->setEnabled(gba_enabled);
+//   m_gba_browse_saves->setEnabled(gba_enabled);
+//   for (size_t i = 0; i < m_gba_browse_roms.size(); ++i)
+//   {
+//     m_gba_rom_edits[i]->setEnabled(gba_enabled);
+//     m_gba_browse_roms[i]->setEnabled(gba_enabled);
+//   }
+// #endif
 }
 
 void GameCubePane::UpdateButton(ExpansionInterface::Slot slot)
@@ -423,7 +423,7 @@ void GameCubePane::OnConfigPressed(ExpansionInterface::Slot slot)
   }
   case ExpansionInterface::EXIDeviceType::Baseboard:
   {
-    ShowTriforceWindow();
+    // ShowTriforceWindow();
     return;
   }
   default:
@@ -685,43 +685,43 @@ void GameCubePane::SetAGPRom(ExpansionInterface::Slot slot, const QString& filen
   LoadSettings();
 }
 
-#ifdef HAS_LIBMGBA
-
-void GameCubePane::BrowseGBABios()
-{
-  QString file = QDir::toNativeSeparators(DolphinFileDialog::getOpenFileName(
-      this, tr("Select GBA BIOS"), QString::fromStdString(Config::Get(Config::MAIN_GBA_BIOS_PATH)),
-      tr("All Files (*)")));
-  if (!file.isEmpty())
-    m_gba_bios_edit->SetTextAndUpdate(file);
-}
-
-void GameCubePane::BrowseGBARom(size_t index)
-{
-  QString file = QString::fromStdString(GetOpenGBARom({}));
-  if (!file.isEmpty())
-    m_gba_rom_edits[index]->SetTextAndUpdate(file);
-}
-
-void GameCubePane::SaveRomPathChanged()
-{
-  m_gba_saves_edit->setEnabled(!m_gba_save_rom_path->isChecked());
-  m_gba_browse_saves->setEnabled(!m_gba_save_rom_path->isChecked());
-}
-
-void GameCubePane::BrowseGBASaves()
-{
-  QString dir = QDir::toNativeSeparators(DolphinFileDialog::getExistingDirectory(
-      this, tr("Select GBA Saves Path"),
-      QString::fromStdString(Config::Get(Config::MAIN_GBA_SAVES_PATH))));
-  if (!dir.isEmpty())
-  {
-    m_gba_saves_edit->setText(dir);
-    SaveSettings();
-  }
-}
-
-#endif  // HAS_LIBMGBA
+// #ifdef HAS_LIBMGBA
+// 
+// void GameCubePane::BrowseGBABios()
+// {
+//   QString file = QDir::toNativeSeparators(DolphinFileDialog::getOpenFileName(
+//       this, tr("Select GBA BIOS"), QString::fromStdString(Config::Get(Config::MAIN_GBA_BIOS_PATH)),
+//       tr("All Files (*)")));
+//   if (!file.isEmpty())
+//     m_gba_bios_edit->SetTextAndUpdate(file);
+// }
+// 
+// void GameCubePane::BrowseGBARom(size_t index)
+// {
+//   QString file = QString::fromStdString(GetOpenGBARom({}));
+//   if (!file.isEmpty())
+//     m_gba_rom_edits[index]->SetTextAndUpdate(file);
+// }
+// 
+// void GameCubePane::SaveRomPathChanged()
+// {
+//   m_gba_saves_edit->setEnabled(!m_gba_save_rom_path->isChecked());
+//   m_gba_browse_saves->setEnabled(!m_gba_save_rom_path->isChecked());
+// }
+// 
+// void GameCubePane::BrowseGBASaves()
+// {
+//   QString dir = QDir::toNativeSeparators(DolphinFileDialog::getExistingDirectory(
+//       this, tr("Select GBA Saves Path"),
+//       QString::fromStdString(Config::Get(Config::MAIN_GBA_SAVES_PATH))));
+//   if (!dir.isEmpty())
+//   {
+//     m_gba_saves_edit->setText(dir);
+//     SaveSettings();
+//   }
+// }
+// 
+// #endif  // HAS_LIBMGBA
 
 void GameCubePane::LoadSettings()
 {
@@ -783,28 +783,28 @@ void GameCubePane::SaveSettings()
     Config::SetBaseOrCurrent(Config::GetInfoForEXIDevice(slot), dev);
   }
 
-#ifdef HAS_LIBMGBA
-  // GBA Settings
-  if (!NetPlay::IsNetPlayRunning())
-  {
-    auto server = Settings::Instance().GetNetPlayServer();
-    if (server)
-      server->SetGBAConfig(server->GetGBAConfig(), true);
-  }
-#endif
+// #ifdef HAS_LIBMGBA
+//   // GBA Settings
+//   if (!NetPlay::IsNetPlayRunning())
+//   {
+//     auto server = Settings::Instance().GetNetPlayServer();
+//     if (server)
+//       server->SetGBAConfig(server->GetGBAConfig(), true);
+//   }
+// #endif
 
   LoadSettings();
 }
 
-std::string GameCubePane::GetOpenGBARom(std::string_view title)
-{
-  QString caption = tr("Select GBA ROM");
-  if (!title.empty())
-    caption += QStringLiteral(": %1").arg(QString::fromStdString(std::string(title)));
-  return QDir::toNativeSeparators(
-             DolphinFileDialog::getOpenFileName(
-                 nullptr, caption, QString(),
-                 tr("Game Boy Advance ROMs (*.gba *.gbc *.gb *.7z *.zip *.agb *.mb *.rom *.bin);;"
-                    "All Files (*)")))
-      .toStdString();
-}
+// std::string GameCubePane::GetOpenGBARom(std::string_view title)
+// {
+//   QString caption = tr("Select GBA ROM");
+//   if (!title.empty())
+//     caption += QStringLiteral(": %1").arg(QString::fromStdString(std::string(title)));
+//   return QDir::toNativeSeparators(
+//              DolphinFileDialog::getOpenFileName(
+//                  nullptr, caption, QString(),
+//                  tr("Game Boy Advance ROMs (*.gba *.gbc *.gb *.7z *.zip *.agb *.mb *.rom *.bin);;"
+//                     "All Files (*)")))
+//       .toStdString();
+// }

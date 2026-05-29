@@ -42,8 +42,6 @@ enum class StereoMode : int
 
 enum class ShaderCompilationMode : int
 {
-  Synchronous,
-  SynchronousUberShaders,
   AsynchronousUberShaders,
   AsynchronousSkipRendering
 };

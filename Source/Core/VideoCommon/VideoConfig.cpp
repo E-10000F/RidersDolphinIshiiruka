@@ -238,8 +238,7 @@ void VideoConfig::Shutdown()
 
 bool VideoConfig::UsingUberShaders() const
 {
-  return iShaderCompilationMode == ShaderCompilationMode::SynchronousUberShaders ||
-         iShaderCompilationMode == ShaderCompilationMode::AsynchronousUberShaders;
+  return iShaderCompilationMode == ShaderCompilationMode::AsynchronousUberShaders;
 }
 
 static u32 GetNumAutoShaderCompilerThreads()

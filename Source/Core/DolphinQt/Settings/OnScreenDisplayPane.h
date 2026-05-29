@@ -30,7 +30,7 @@ private:
   ConfigBool* m_show_vtimes;
   ConfigBool* m_show_graph;
   ConfigBool* m_show_speed;
-  ConfigBool* m_speed_colors;
+  // ConfigBool* m_speed_colors;
   ConfigInteger* m_perf_sample_window;
 
   // Movie window

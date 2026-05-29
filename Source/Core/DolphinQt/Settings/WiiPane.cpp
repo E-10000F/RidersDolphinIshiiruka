@@ -73,9 +73,9 @@ constexpr std::array sd_size_combo_entries{
 WiiPane::WiiPane(QWidget* parent) : QWidget(parent)
 {
   CreateLayout();
-  PopulateUSBPassthroughListWidget();
+  // PopulateUSBPassthroughListWidget();
   ConnectLayout();
-  ValidateSelectionState();
+  // ValidateSelectionState();
   OnEmulationStateChanged(!Core::IsUninitialized(Core::System::GetInstance()));
 }
 
@@ -84,20 +84,20 @@ void WiiPane::CreateLayout()
   m_main_layout = new QVBoxLayout{this};
   CreateMisc();
   CreateSDCard();
-  CreateWhitelistedUSBPassthroughDevices();
+  // CreateWhitelistedUSBPassthroughDevices();
   CreateWiiRemoteSettings();
 }
 
 void WiiPane::ConnectLayout()
 {
   // Whitelisted USB Passthrough Devices
-  connect(&Settings::Instance(), &Settings::ConfigChanged, this,
-          &WiiPane::PopulateUSBPassthroughListWidget);
-  connect(m_whitelist_usb_list, &QListWidget::itemClicked, this, &WiiPane::ValidateSelectionState);
-  connect(m_whitelist_usb_add_button, &QPushButton::clicked, this,
-          &WiiPane::OnUSBWhitelistAddButton);
-  connect(m_whitelist_usb_remove_button, &QPushButton::clicked, this,
-          &WiiPane::OnUSBWhitelistRemoveButton);
+  // connect(&Settings::Instance(), &Settings::ConfigChanged, this,
+  //         &WiiPane::PopulateUSBPassthroughListWidget);
+  // connect(m_whitelist_usb_list, &QListWidget::itemClicked, this, &WiiPane::ValidateSelectionState);
+  // connect(m_whitelist_usb_add_button, &QPushButton::clicked, this,
+  //         &WiiPane::OnUSBWhitelistAddButton);
+  // connect(m_whitelist_usb_remove_button, &QPushButton::clicked, this,
+  //         &WiiPane::OnUSBWhitelistRemoveButton);
 
   // Emulation State
   connect(&Settings::Instance(), &Settings::EmulationStateChanged, this, [this](Core::State state) {
@@ -112,11 +112,11 @@ void WiiPane::CreateMisc()
   misc_settings_group->setLayout(misc_settings_group_layout);
   m_main_layout->addWidget(misc_settings_group);
   m_pal60_mode_checkbox = new ConfigBool(tr("Use PAL60 Mode (EuRGB60)"), Config::SYSCONF_PAL60);
-  m_screensaver_checkbox = new ConfigBool(tr("Enable Screen Saver"), Config::SYSCONF_SCREENSAVER);
-  m_wiilink_checkbox =
-      new ConfigBool(tr("Enable WiiConnect24 via WiiLink"), Config::MAIN_WII_WIILINK_ENABLE);
-  m_connect_keyboard_checkbox =
-      new ConfigBool(tr("Connect USB Keyboard"), Config::MAIN_WII_KEYBOARD);
+  // m_screensaver_checkbox = new ConfigBool(tr("Enable Screen Saver"), Config::SYSCONF_SCREENSAVER);
+  // m_wiilink_checkbox =
+  //     new ConfigBool(tr("Enable WiiConnect24 via WiiLink"), Config::MAIN_WII_WIILINK_ENABLE);
+  // m_connect_keyboard_checkbox =
+  //     new ConfigBool(tr("Connect USB Keyboard"), Config::MAIN_WII_KEYBOARD);
 
   m_aspect_ratio_choice_label = new QLabel(tr("Aspect Ratio:"));
   m_aspect_ratio_choice = new ConfigChoiceMap<bool>({{tr("4:3"), false}, {tr("16:9"), true}},
@@ -141,19 +141,19 @@ void WiiPane::CreateMisc()
   m_pal60_mode_checkbox->SetDescription(
       tr("Sets the Wii display mode to 60Hz (480i) instead of 50Hz "
          "(576i) for PAL games.\nMay not work for all games."));
-  m_screensaver_checkbox->SetDescription(tr("Dims the screen after five minutes of inactivity."));
-  m_wiilink_checkbox->SetDescription(tr(
-      "Enables the WiiLink service for WiiConnect24 channels.\nWiiLink is an alternate provider "
-      "for the discontinued WiiConnect24 Channels such as the Forecast and Nintendo Channels\nRead "
-      "the Terms of Service at: https://www.wiilink24.com/tos"));
+  // m_screensaver_checkbox->SetDescription(tr("Dims the screen after five minutes of inactivity."));
+  // m_wiilink_checkbox->SetDescription(tr(
+  //     "Enables the WiiLink service for WiiConnect24 channels.\nWiiLink is an alternate provider "
+  //     "for the discontinued WiiConnect24 Channels such as the Forecast and Nintendo Channels\nRead "
+  //     "the Terms of Service at: https://www.wiilink24.com/tos"));
   m_system_language_choice->SetDescription(tr("Sets the Wii system language."));
-  m_connect_keyboard_checkbox->SetDescription(
-      tr("May cause slow down in Wii Menu and some games."));
+  // m_connect_keyboard_checkbox->SetDescription(
+  //     tr("May cause slow down in Wii Menu and some games."));
 
   misc_settings_group_layout->addWidget(m_pal60_mode_checkbox, 0, 0, 1, 1);
-  misc_settings_group_layout->addWidget(m_connect_keyboard_checkbox, 0, 1, 1, 1);
-  misc_settings_group_layout->addWidget(m_screensaver_checkbox, 1, 0, 1, 1);
-  misc_settings_group_layout->addWidget(m_wiilink_checkbox, 1, 1, 1, 1);
+  // misc_settings_group_layout->addWidget(m_connect_keyboard_checkbox, 0, 1, 1, 1);
+  // misc_settings_group_layout->addWidget(m_screensaver_checkbox, 1, 0, 1, 1);
+  // misc_settings_group_layout->addWidget(m_wiilink_checkbox, 1, 1, 1, 1);
   misc_settings_group_layout->addWidget(m_aspect_ratio_choice_label, 2, 0, 1, 1);
   misc_settings_group_layout->addWidget(m_aspect_ratio_choice, 2, 1, 1, 1);
   misc_settings_group_layout->addWidget(m_system_language_choice_label, 3, 0, 1, 1);
@@ -276,28 +276,28 @@ void WiiPane::CreateSDCard()
   ++row;
 }
 
-void WiiPane::CreateWhitelistedUSBPassthroughDevices()
-{
-  m_whitelist_usb_list = new QtUtils::MinimumSizeHintWidget<QListWidget>;
-
-  m_whitelist_usb_add_button = new NonDefaultQPushButton(tr("Add..."));
-  m_whitelist_usb_remove_button = new NonDefaultQPushButton(tr("Remove"));
-
-  QHBoxLayout* hlayout = new QHBoxLayout;
-  hlayout->addStretch();
-  hlayout->addWidget(m_whitelist_usb_add_button);
-  hlayout->addWidget(m_whitelist_usb_remove_button);
-
-  QVBoxLayout* vlayout = new QVBoxLayout;
-  vlayout->addWidget(m_whitelist_usb_list);
-  vlayout->addLayout(hlayout);
-
-  auto* whitelisted_usb_passthrough_devices_group =
-      new QGroupBox(tr("Whitelisted USB Passthrough Devices"));
-  whitelisted_usb_passthrough_devices_group->setLayout(vlayout);
-
-  m_main_layout->addWidget(whitelisted_usb_passthrough_devices_group);
-}
+// void WiiPane::CreateWhitelistedUSBPassthroughDevices()
+// {
+//   m_whitelist_usb_list = new QtUtils::MinimumSizeHintWidget<QListWidget>;
+// 
+//   m_whitelist_usb_add_button = new NonDefaultQPushButton(tr("Add..."));
+//   m_whitelist_usb_remove_button = new NonDefaultQPushButton(tr("Remove"));
+// 
+//   QHBoxLayout* hlayout = new QHBoxLayout;
+//   hlayout->addStretch();
+//   hlayout->addWidget(m_whitelist_usb_add_button);
+//   hlayout->addWidget(m_whitelist_usb_remove_button);
+// 
+//   QVBoxLayout* vlayout = new QVBoxLayout;
+//   vlayout->addWidget(m_whitelist_usb_list);
+//   vlayout->addLayout(hlayout);
+// 
+//   auto* whitelisted_usb_passthrough_devices_group =
+//       new QGroupBox(tr("Whitelisted USB Passthrough Devices"));
+//   whitelisted_usb_passthrough_devices_group->setLayout(vlayout);
+// 
+//   m_main_layout->addWidget(whitelisted_usb_passthrough_devices_group);
+// }
 
 void WiiPane::CreateWiiRemoteSettings()
 {
@@ -332,7 +332,7 @@ void WiiPane::CreateWiiRemoteSettings()
 
 void WiiPane::OnEmulationStateChanged(bool running)
 {
-  m_screensaver_checkbox->setEnabled(!running);
+  // m_screensaver_checkbox->setEnabled(!running);
   m_pal60_mode_checkbox->setEnabled(!running);
   m_system_language_choice->setEnabled(!running);
   m_aspect_ratio_choice->setEnabled(!running);
@@ -343,63 +343,63 @@ void WiiPane::OnEmulationStateChanged(bool running)
   m_wiimote_speaker_volume->setEnabled(!running);
   m_wiimote_ir_sensitivity->setEnabled(!running);
   m_wiimote_ir_sensor_position->setEnabled(!running);
-  m_wiilink_checkbox->setEnabled(!running);
+  // m_wiilink_checkbox->setEnabled(!running);
 }
 
-void WiiPane::ValidateSelectionState()
-{
-  m_whitelist_usb_remove_button->setEnabled(m_whitelist_usb_list->currentIndex().isValid());
-}
-
-void WiiPane::OnUSBWhitelistAddButton()
-{
-  auto whitelist = Config::GetUSBDeviceWhitelist();
-
-  const std::optional<USBUtils::DeviceInfo> usb_device = USBDevicePicker::Run(
-      this, tr("Add New USB Device"),
-      [&whitelist](const USBUtils::DeviceInfo& device) { return !whitelist.contains(device); });
-  if (!usb_device)
-    return;
-
-  if (whitelist.contains(*usb_device))
-  {
-    ModalMessageBox::critical(this, tr("USB Whitelist Error"),
-                              tr("This USB device is already whitelisted."));
-    return;
-  }
-  whitelist.emplace(*usb_device);
-  Config::SetUSBDeviceWhitelist(whitelist);
-  PopulateUSBPassthroughListWidget();
-}
-
-void WiiPane::OnUSBWhitelistRemoveButton()
-{
-  auto* current_item = m_whitelist_usb_list->currentItem();
-  if (!current_item)
-    return;
-
-  QVariant item_data = current_item->data(Qt::UserRole);
-  USBUtils::DeviceInfo device = item_data.value<USBUtils::DeviceInfo>();
-
-  auto whitelist = Config::GetUSBDeviceWhitelist();
-  whitelist.erase(device);
-  Config::SetUSBDeviceWhitelist(whitelist);
-  PopulateUSBPassthroughListWidget();
-}
-
-void WiiPane::PopulateUSBPassthroughListWidget()
-{
-  m_whitelist_usb_list->clear();
-  auto whitelist = Config::GetUSBDeviceWhitelist();
-  for (auto& device : whitelist)
-  {
-    auto* item =
-        new QListWidgetItem(QString::fromStdString(device.ToDisplayString()), m_whitelist_usb_list);
-    QVariant device_data = QVariant::fromValue(device);
-    item->setData(Qt::UserRole, device_data);
-  }
-  ValidateSelectionState();
-}
+// void WiiPane::ValidateSelectionState()
+// {
+//   m_whitelist_usb_remove_button->setEnabled(m_whitelist_usb_list->currentIndex().isValid());
+// }
+// 
+// void WiiPane::OnUSBWhitelistAddButton()
+// {
+//   auto whitelist = Config::GetUSBDeviceWhitelist();
+// 
+//   const std::optional<USBUtils::DeviceInfo> usb_device = USBDevicePicker::Run(
+//       this, tr("Add New USB Device"),
+//       [&whitelist](const USBUtils::DeviceInfo& device) { return !whitelist.contains(device); });
+//   if (!usb_device)
+//     return;
+// 
+//   if (whitelist.contains(*usb_device))
+//   {
+//     ModalMessageBox::critical(this, tr("USB Whitelist Error"),
+//                               tr("This USB device is already whitelisted."));
+//     return;
+//   }
+//   whitelist.emplace(*usb_device);
+//   Config::SetUSBDeviceWhitelist(whitelist);
+//   PopulateUSBPassthroughListWidget();
+// }
+// 
+// void WiiPane::OnUSBWhitelistRemoveButton()
+// {
+//   auto* current_item = m_whitelist_usb_list->currentItem();
+//   if (!current_item)
+//     return;
+// 
+//   QVariant item_data = current_item->data(Qt::UserRole);
+//   USBUtils::DeviceInfo device = item_data.value<USBUtils::DeviceInfo>();
+// 
+//   auto whitelist = Config::GetUSBDeviceWhitelist();
+//   whitelist.erase(device);
+//   Config::SetUSBDeviceWhitelist(whitelist);
+//   PopulateUSBPassthroughListWidget();
+// }
+// 
+// void WiiPane::PopulateUSBPassthroughListWidget()
+// {
+//   m_whitelist_usb_list->clear();
+//   auto whitelist = Config::GetUSBDeviceWhitelist();
+//   for (auto& device : whitelist)
+//   {
+//     auto* item =
+//         new QListWidgetItem(QString::fromStdString(device.ToDisplayString()), m_whitelist_usb_list);
+//     QVariant device_data = QVariant::fromValue(device);
+//     item->setData(Qt::UserRole, device_data);
+//   }
+//   ValidateSelectionState();
+// }
 
 void WiiPane::BrowseSDRaw()
 {

@@ -93,19 +93,19 @@ signals:
   // Tools
   void ShowMemcardManager();
   void BootGameCubeIPL(DiscIO::Region region);
-  void ShowFIFOPlayer();
+  // void ShowFIFOPlayer();
   void ShowAboutDialog();
   void ShowCheatsManager();
-  void ShowResourcePackManager();
-  void ShowSkylanderPortal();
-  void ShowInfinityBase();
-  void ShowWiiSpeakWindow();
-  void ShowLogitechMicWindow();
+  // void ShowResourcePackManager();
+  // void ShowSkylanderPortal();
+  // void ShowInfinityBase();
+  // void ShowWiiSpeakWindow();
+  // void ShowLogitechMicWindow();
   void ConnectWiiRemote(int id);
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  void ShowAchievementsWindow();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   void ShowAchievementsWindow();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   // Options
   void Configure();
@@ -149,7 +149,7 @@ private:
   void AddStateSlotMenu(QMenu* emu_menu);
 
   void AddViewMenu();
-  void AddGameListTypeSection(QMenu* view_menu);
+  // void AddGameListTypeSection(QMenu* view_menu);
   void AddListColumnsMenu(QMenu* view_menu);
   void AddShowPlatformsMenu(QMenu* view_menu);
   void AddShowRegionsMenu(QMenu* view_menu);
