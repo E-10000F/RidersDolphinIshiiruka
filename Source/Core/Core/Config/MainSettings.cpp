@@ -396,18 +396,18 @@ void SetIsoPaths(std::span<const std::string> paths)
 
 // Main.GBA
 
-#ifdef HAS_LIBMGBA
-const Info<std::string> MAIN_GBA_BIOS_PATH{{System::Main, "GBA", "BIOS"}, ""};
-const std::array<Info<std::string>, 5> MAIN_GBA_ROM_PATHS{
-    Info<std::string>{{System::Main, "GBA", "Rom1"}, ""},
-    Info<std::string>{{System::Main, "GBA", "Rom2"}, ""},
-    Info<std::string>{{System::Main, "GBA", "Rom3"}, ""},
-    Info<std::string>{{System::Main, "GBA", "Rom4"}, ""},
-    Info<std::string>{{System::Main, "GBA", "GBPlayerRom"}, ""},
-};
-const Info<std::string> MAIN_GBA_SAVES_PATH{{System::Main, "GBA", "SavesPath"}, ""};
-const Info<bool> MAIN_GBA_SAVES_IN_ROM_PATH{{System::Main, "GBA", "SavesInRomPath"}, false};
-#endif
+// #ifdef HAS_LIBMGBA
+// const Info<std::string> MAIN_GBA_BIOS_PATH{{System::Main, "GBA", "BIOS"}, ""};
+// const std::array<Info<std::string>, 5> MAIN_GBA_ROM_PATHS{
+//     Info<std::string>{{System::Main, "GBA", "Rom1"}, ""},
+//     Info<std::string>{{System::Main, "GBA", "Rom2"}, ""},
+//     Info<std::string>{{System::Main, "GBA", "Rom3"}, ""},
+//     Info<std::string>{{System::Main, "GBA", "Rom4"}, ""},
+//     Info<std::string>{{System::Main, "GBA", "GBPlayerRom"}, ""},
+// };
+// const Info<std::string> MAIN_GBA_SAVES_PATH{{System::Main, "GBA", "SavesPath"}, ""};
+// const Info<bool> MAIN_GBA_SAVES_IN_ROM_PATH{{System::Main, "GBA", "SavesInRomPath"}, false};
+// #endif
 
 // Main.Network
 
@@ -913,8 +913,7 @@ bool AreCheatsEnabled()
 
 bool IsDebuggingEnabled()
 {
-  return Config::Get(::Config::MAIN_ENABLE_DEBUGGING) &&
-         !AchievementManager::GetInstance().IsHardcoreModeActive();
+  return Config::Get(::Config::MAIN_ENABLE_DEBUGGING);
 }
 
 }  // namespace Config

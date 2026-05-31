@@ -58,9 +58,9 @@ RiivolutionBootWidget::~RiivolutionBootWidget() = default;
 
 void RiivolutionBootWidget::CreateWidgets()
 {
-#ifdef USE_RETRO_ACHIEVEMENTS
-  m_hc_warning = new HardcoreWarningWidget(this);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   m_hc_warning = new HardcoreWarningWidget(this);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   auto* open_xml_button = new QPushButton(tr("Open Riivolution XML..."));
   auto* boot_game_button = new QPushButton(tr("Start"));
   boot_game_button->setDefault(true);
@@ -83,9 +83,9 @@ void RiivolutionBootWidget::CreateWidgets()
   button_layout->addWidget(boot_game_button, 0, Qt::AlignRight);
 
   auto* layout = new QVBoxLayout();
-#ifdef USE_RETRO_ACHIEVEMENTS
-  layout->addWidget(m_hc_warning);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   layout->addWidget(m_hc_warning);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   layout->addWidget(scroll_area);
   layout->addLayout(button_layout);
   setLayout(layout);
@@ -97,12 +97,12 @@ void RiivolutionBootWidget::CreateWidgets()
 
 void RiivolutionBootWidget::ConnectWidgets()
 {
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
-          &RiivolutionBootWidget::OpenAchievementSettings);
-  connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
-          &RiivolutionBootWidget::reject);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
+//           &RiivolutionBootWidget::OpenAchievementSettings);
+//   connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
+//           &RiivolutionBootWidget::reject);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 }
 
 void RiivolutionBootWidget::LoadMatchingXMLs()

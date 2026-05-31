@@ -120,7 +120,7 @@
 #include "DolphinQt/SearchBar.h"
 #include "DolphinQt/Settings.h"
 #include "DolphinQt/SkylanderPortal/SkylanderPortalWindow.h"
-#include "DolphinQt/TAS/GBATASInputWindow.h"
+// #include "DolphinQt/TAS/GBATASInputWindow.h"
 #include "DolphinQt/TAS/GCTASInputWindow.h"
 #include "DolphinQt/TAS/WiiTASInputWindow.h"
 #include "DolphinQt/ToolBar.h"
@@ -339,10 +339,10 @@ MainWindow::~MainWindow()
   Settings::Instance().ResetNetPlayClient();
   Settings::Instance().ResetNetPlayServer();
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  Config::RemoveConfigChangedCallback(m_config_changed_callback_id);
-  AchievementManager::GetInstance().Shutdown();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   Config::RemoveConfigChangedCallback(m_config_changed_callback_id);
+//   AchievementManager::GetInstance().Shutdown();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   delete m_render_widget;
   delete m_netplay_dialog;
@@ -350,7 +350,7 @@ MainWindow::~MainWindow()
   for (int i = 0; i < 4; i++)
   {
     delete m_gc_tas_input_windows[i];
-    delete m_gba_tas_input_windows[i];
+//     delete m_gba_tas_input_windows[i];
     delete m_wii_tas_input_windows[i];
   }
 
@@ -392,8 +392,8 @@ void MainWindow::InitControllers()
   Pad::LoadConfig();
   Pad::GetConfig()->SaveConfig();
 
-  Pad::LoadGBAConfig();
-  Pad::GetGBAConfig()->SaveConfig();
+//  Pad::LoadGBAConfig();
+//  Pad::GetGBAConfig()->SaveConfig();
 
   Keyboard::LoadConfig();
   Keyboard::GetConfig()->SaveConfig();
@@ -459,7 +459,7 @@ void MainWindow::CreateComponents()
   for (int i = 0; i < 4; i++)
   {
     m_gc_tas_input_windows[i] = new GCTASInputWindow(nullptr, i);
-    m_gba_tas_input_windows[i] = new GBATASInputWindow(nullptr, i);
+    // m_gba_tas_input_windows[i] = new GBATASInputWindow(nullptr, i);
     m_wii_tas_input_windows[i] = new WiiTASInputWindow(nullptr, i);
   }
 
@@ -975,7 +975,7 @@ bool MainWindow::RequestStop()
 
   bool confirm_on_stop = Config::Get(Config::MAIN_CONFIRM_ON_STOP);
 #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
-  confirm_on_stop = confirm_on_stop || AchievementManager::GetInstance().CheckForModifications();
+  confirm_on_stop = confirm_on_stop;
 #endif  // RC_CLIENT_SUPPORTS_RAINTEGRATION
   if (confirm_on_stop)
   {
@@ -1010,11 +1010,11 @@ bool MainWindow::RequestStop()
                    "before it completes. Force stop?");
     }
 #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
-    else if (AchievementManager::GetInstance().CheckForModifications())
-    {
-      message = tr(
-          "Do you want to stop the current emulation? Unsaved achievement modifications detected.");
-    }
+    // else if (AchievementManager::GetInstance().CheckForModifications())
+    // {
+    //   message = tr(
+    //       "Do you want to stop the current emulation? Unsaved achievement modifications detected.");
+    // }
 #endif  // RC_CLIENT_SUPPORTS_RAINTEGRATION
     else
     {
@@ -1926,13 +1926,13 @@ void MainWindow::OnImportNANDBackup()
 
 void MainWindow::OnPlayRecording()
 {
-  if (AchievementManager::GetInstance().IsHardcoreModeActive())
-  {
-    ModalMessageBox::critical(
-        this, tr("Error"),
-        tr("Playback of input recordings is disabled in RetroAchievements hardcore mode."));
-    return;
-  }
+  // if (AchievementManager::GetInstance().IsHardcoreModeActive())
+  // {
+  //   ModalMessageBox::critical(
+  //       this, tr("Error"),
+  //       tr("Playback of input recordings is disabled in RetroAchievements hardcore mode."));
+  //   return;
+  // }
 
   QString dtm_file = DolphinFileDialog::getOpenFileName(
       this, tr("Select the Recording File to Play"), QString(), tr("Dolphin TAS Movies (*.dtm)"));
@@ -2036,13 +2036,7 @@ void MainWindow::ShowTASInput()
   for (int i = 0; i < num_gc_controllers; i++)
   {
     const auto si_device = Config::Get(Config::GetInfoForSIDevice(i));
-    if (si_device == SerialInterface::SIDEVICE_GC_GBA_EMULATED)
-    {
-      m_gba_tas_input_windows[i]->show();
-      m_gba_tas_input_windows[i]->raise();
-      m_gba_tas_input_windows[i]->activateWindow();
-    }
-    else if (si_device != SerialInterface::SIDEVICE_NONE &&
+    if (si_device != SerialInterface::SIDEVICE_NONE &&
              si_device != SerialInterface::SIDEVICE_GC_GBA)
     {
       m_gc_tas_input_windows[i]->show();

@@ -75,4 +75,4 @@ bool Host_UpdateDiscordPresenceRaw(const std::string& details = {}, const std::s
                                    const int64_t end_timestamp = 0, const int party_size = 0,
                                    const int party_max = 0);
 
-std::unique_ptr<GBAHostInterface> Host_CreateGBAHost(std::weak_ptr<HW::GBA::Core> core);
+// std::unique_ptr<GBAHostInterface> Host_CreateGBAHost(std::weak_ptr<HW::GBA::Core> core);

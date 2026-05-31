@@ -32,17 +32,17 @@
 #include "Core/HW/EXI/EXI.h"
 #include "Core/HW/GCMemcard/GCMemcard.h"
 #include "DolphinQt/Config/SettingsWindow.h"
-#ifdef HAS_LIBMGBA
-#include "Core/NetPlayServer.h"
-#endif
+// #ifdef HAS_LIBMGBA
+// #include "Core/NetPlayServer.h"
+// #endif
 #include "Core/System.h"
 
 #include "DolphinQt/Config/ConfigControls/ConfigBool.h"
 #include "DolphinQt/Config/ConfigControls/ConfigChoice.h"
-#ifdef HAS_LIBMGBA
-#include "DolphinQt/Config/ConfigControls/ConfigText.h"
-#include "DolphinQt/Config/ConfigControls/ConfigUserPath.h"
-#endif
+// #ifdef HAS_LIBMGBA
+// #include "DolphinQt/Config/ConfigControls/ConfigText.h"
+// #include "DolphinQt/Config/ConfigControls/ConfigUserPath.h"
+// #endif
 #include "DolphinQt/Config/Mapping/MappingWindow.h"
 #include "DolphinQt/GCMemcardManager.h"
 #include "DolphinQt/QtUtils/DolphinFileDialog.h"

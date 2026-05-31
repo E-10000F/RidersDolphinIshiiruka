@@ -215,7 +215,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
   if (game_artwork.empty())
   {
     discord_presence.largeImageKey = "dolphin_logo_big_thin";
-    discord_presence.largeImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.largeImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
     discord_presence.details = "Not in-game";
   }
   else if (SConfig::GetInstance().GetGameID() == "GXEE8P") // Vanilla OG NTSC-U
@@ -224,7 +224,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders (U)";
     discord_presence.details = "Sonic Riders";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "GXEJ8P") // Vanilla OG NTSC-J
   {
@@ -232,7 +232,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders (J)";
     discord_presence.details = "Sonic Riders";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "GXEP8P") // Vanilla OG PAL
   {
@@ -240,7 +240,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders (E)";
     discord_presence.details = "Sonic Riders";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "RS9E8P") // Vanilla ZG NTSC-U
   {
@@ -248,7 +248,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders Zero Gravity (U)";
     discord_presence.details = "Sonic Riders Zero Gravity";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "RS9J8P") // Vanilla ZG NTSC-J
   {
@@ -256,7 +256,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders Zero Gravity (J)";
     discord_presence.details = "Sonic Riders Zero Gravity";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "RS9P8P") // Vanilla ZG PAL
   {
@@ -264,7 +264,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders Zero Gravity (E)";
     discord_presence.details = "Sonic Riders Zero Gravity";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "GXSRTE")
   {
@@ -272,7 +272,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders: Tournament Edition";
     discord_presence.details = "Sonic Riders: Tournament Edition";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "GXTE8P")
   {
@@ -280,7 +280,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders: Tournament Edition";
     discord_presence.details = "Sonic Riders: Tournament Edition";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "GDXE8P")
   {
@@ -288,7 +288,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders DX";
     discord_presence.details = "Sonic Riders DX";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "SRDX8P")
   {
@@ -296,7 +296,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders DX";
     discord_presence.details = "Sonic Riders DX";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "FUTURE")
   {
@@ -304,7 +304,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders Future";
     discord_presence.details = "Sonic Riders Future";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "GXEX8P")
   {
@@ -312,7 +312,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders Plus";
     discord_presence.details = "Sonic Riders Plus";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "ENHNCD")
   {
@@ -320,7 +320,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders Enhanced";
     discord_presence.details = "Sonic Riders Enhanced";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else if (SConfig::GetInstance().GetGameID() == "SRZE8P")
   {
@@ -328,7 +328,15 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = "Sonic Riders Regravitified";
     discord_presence.details = "Sonic Riders Regravitified";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "RS9X8P")
+  {
+    discord_presence.largeImageKey = "sonicriderszg_pal2";
+    discord_presence.largeImageText = "Sonic Riders Project-Z";
+    discord_presence.details = "Sonic Riders Project-Z";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   else
   {
@@ -336,7 +344,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
     discord_presence.largeImageText = title.c_str();
     discord_presence.details = title.c_str();
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
-    discord_presence.smallImageText = "Dolphin is an emulator for the GameCube and the Wii.";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
   // if (title.empty())
   //   discord_presence.details = "Not in-game";
@@ -350,9 +358,9 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
   }
   discord_presence.startTimestamp = s_start_timestamp;
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  std::string state_string;
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   std::string state_string;
+// #endif  // USE_RETRO_ACHIEVEMENTS
   if (party_size > 0)
   {
     if (party_size < 4)
@@ -369,19 +377,19 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
       // Note: joining still works without partyMax
     }
   }
-#ifdef USE_RETRO_ACHIEVEMENTS
-  else if (Config::Get(Config::RA_ENABLED) && Config::Get(Config::RA_DISCORD_PRESENCE_ENABLED))
-  {
-    state_string = AchievementManager::GetInstance().GetRichPresence().data();
-    if (state_string.length() >= 128)
-    {
-      // 124 characters + 3 dots + null terminator - thanks to Stenzek for format
-      state_string.resize(124);
-      state_string += "...";
-    }
-    discord_presence.state = state_string.c_str();
-  }
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   else if (Config::Get(Config::RA_ENABLED) && Config::Get(Config::RA_DISCORD_PRESENCE_ENABLED))
+//   {
+//     state_string = AchievementManager::GetInstance().GetRichPresence().data();
+//     if (state_string.length() >= 128)
+//     {
+//       // 124 characters + 3 dots + null terminator - thanks to Stenzek for format
+//       state_string.resize(124);
+//       state_string += "...";
+//     }
+//     discord_presence.state = state_string.c_str();
+//   }
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   std::string party_id;
   std::string secret_final;

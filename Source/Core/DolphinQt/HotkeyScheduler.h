@@ -53,9 +53,9 @@ signals:
   void ExportRecording();
   void ToggleReadOnlyMode();
   void ConnectWiiRemote(int id);
-#ifdef USE_RETRO_ACHIEVEMENTS
-  void OpenAchievements();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   void OpenAchievements();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   void Step();
   void StepOver();
@@ -74,7 +74,7 @@ signals:
 private:
   void Run();
   void CheckDebuggingHotkeys();
-  void CheckGBAHotkeys();
+  // void CheckGBAHotkeys();
 
   Common::Flag m_stop_requested;
   std::thread m_thread;

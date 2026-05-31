@@ -189,12 +189,12 @@ void VideoInterfaceManager::RefreshConfig()
 {
   m_config_vi_oc_factor =
       Config::Get(Config::MAIN_VI_OVERCLOCK_ENABLE) ? Config::Get(Config::MAIN_VI_OVERCLOCK) : 1.0f;
-  if (AchievementManager::GetInstance().IsHardcoreModeActive() && m_config_vi_oc_factor < 1.0f)
-  {
-    Config::SetCurrent(Config::MAIN_VI_OVERCLOCK, 1.0f);
-    m_config_vi_oc_factor = 1.0f;
-    OSD::AddMessage("Minimum VBI frequency is 100% in Hardcore Mode");
-  }
+  // if (AchievementManager::GetInstance().IsHardcoreModeActive() && m_config_vi_oc_factor < 1.0f)
+  // {
+  //   Config::SetCurrent(Config::MAIN_VI_OVERCLOCK, 1.0f);
+  //   m_config_vi_oc_factor = 1.0f;
+  //   OSD::AddMessage("Minimum VBI frequency is 100% in Hardcore Mode");
+  // }
   UpdateRefreshRate();
 }
 

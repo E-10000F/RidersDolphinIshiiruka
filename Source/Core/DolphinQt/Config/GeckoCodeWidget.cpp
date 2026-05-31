@@ -10,16 +10,16 @@
 #include <QFontDatabase>
 #include <QFormLayout>
 #include <QHBoxLayout>
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include <QIcon>
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include <QIcon>
+// #endif  // USE_RETRO_ACHIEVEMENTS
 #include <QLabel>
 #include <QListWidget>
 #include <QMenu>
 #include <QPushButton>
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include <QStyle>
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include <QStyle>
+// #endif  // USE_RETRO_ACHIEVEMENTS
 #include <QTextEdit>
 #include <QVBoxLayout>
 
@@ -38,9 +38,9 @@
 #include "DolphinQt/QtUtils/NonDefaultQPushButton.h"
 #include "DolphinQt/QtUtils/QtUtils.h"
 #include "DolphinQt/QtUtils/WrapInScrollArea.h"
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include "DolphinQt/Settings.h"
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include "DolphinQt/Settings.h"
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
 GeckoCodeWidget::GeckoCodeWidget(std::string game_id, std::string gametdb_id, u16 game_revision,
                                  bool restart_required)
@@ -81,9 +81,9 @@ GeckoCodeWidget::~GeckoCodeWidget() = default;
 void GeckoCodeWidget::CreateWidgets()
 {
   m_warning = new CheatWarningWidget(m_game_id, m_restart_required, this);
-#ifdef USE_RETRO_ACHIEVEMENTS
-  m_hc_warning = new HardcoreWarningWidget(this);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   m_hc_warning = new HardcoreWarningWidget(this);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   m_code_list = new QtUtils::MinimumSizeHintWidget<QListWidget>;
   m_name_label = new QLabel;
   m_creator_label = new QLabel;
@@ -116,9 +116,9 @@ void GeckoCodeWidget::CreateWidgets()
   auto* const layout = new QVBoxLayout{this};
 
   layout->addWidget(m_warning);
-#ifdef USE_RETRO_ACHIEVEMENTS
-  layout->addWidget(m_hc_warning);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   layout->addWidget(m_hc_warning);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   layout->addWidget(m_code_list);
 
   auto* info_layout = new QFormLayout;
@@ -165,12 +165,12 @@ void GeckoCodeWidget::ConnectWidgets()
   connect(m_download_codes, &QPushButton::clicked, this, &GeckoCodeWidget::DownloadCodes);
   connect(m_warning, &CheatWarningWidget::OpenCheatEnableSettings, this,
           &GeckoCodeWidget::OpenGeneralSettings);
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
-          &GeckoCodeWidget::OpenAchievementSettings);
-  connect(&Settings::Instance(), &Settings::EmulationStateChanged, this,
-          &GeckoCodeWidget::UpdateList);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
+//           &GeckoCodeWidget::OpenAchievementSettings);
+//   connect(&Settings::Instance(), &Settings::EmulationStateChanged, this,
+//           &GeckoCodeWidget::UpdateList);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 }
 
 void GeckoCodeWidget::OnSelectionChanged()
@@ -372,20 +372,20 @@ void GeckoCodeWidget::UpdateList()
     item->setCheckState(code.enabled ? Qt::Checked : Qt::Unchecked);
     item->setData(Qt::UserRole, static_cast<int>(i));
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-    const AchievementManager& achievement_manager = AchievementManager::GetInstance();
-
-    if (achievement_manager.IsHardcoreModeActive())
-    {
-      const QIcon approved_icon = style()->standardIcon(QStyle::SP_DialogYesButton);
-      const QIcon warning_icon = style()->standardIcon(QStyle::SP_MessageBoxWarning);
-
-      if (achievement_manager.IsApprovedGeckoCode(code, m_game_id, m_game_revision))
-        item->setIcon(approved_icon);
-      else
-        item->setIcon(warning_icon);
-    }
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//     const AchievementManager& achievement_manager = AchievementManager::GetInstance();
+// 
+//     if (achievement_manager.IsHardcoreModeActive())
+//     {
+//       const QIcon approved_icon = style()->standardIcon(QStyle::SP_DialogYesButton);
+//       const QIcon warning_icon = style()->standardIcon(QStyle::SP_MessageBoxWarning);
+// 
+//       if (achievement_manager.IsApprovedGeckoCode(code, m_game_id, m_game_revision))
+//         item->setIcon(approved_icon);
+//       else
+//         item->setIcon(warning_icon);
+//     }
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
     m_code_list->addItem(item);
   }

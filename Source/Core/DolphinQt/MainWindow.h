@@ -11,9 +11,9 @@
 #include <optional>
 #include <string>
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include "Common/Config/Config.h"
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include "Common/Config/Config.h"
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
 #include "Core/Boot/Boot.h"
 #include "DolphinQt/FIFO/FIFOPlayerWindow.h"
@@ -33,7 +33,7 @@ class DragEnterEvent;
 class FreeLookWindow;
 class GameCount;
 class GameList;
-class GBATASInputWindow;
+// class GBATASInputWindow;
 class GCTASInputWindow;
 class HotkeyScheduler;
 class InfinityBaseWindow;
@@ -270,15 +270,15 @@ private:
   NetPlaySetupDialog* m_netplay_setup_dialog;
   static constexpr int num_gc_controllers = 4;
   std::array<GCTASInputWindow*, num_gc_controllers> m_gc_tas_input_windows{};
-  std::array<GBATASInputWindow*, num_gc_controllers> m_gba_tas_input_windows{};
+//  std::array<GBATASInputWindow*, num_gc_controllers> m_gba_tas_input_windows{};
   static constexpr int num_wii_controllers = 4;
   std::array<WiiTASInputWindow*, num_wii_controllers> m_wii_tas_input_windows{};
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  AchievementsWindow* m_achievements_window = nullptr;
-  Config::ConfigChangedCallbackID m_config_changed_callback_id;
-  bool m_former_hardcore_setting = false;
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   AchievementsWindow* m_achievements_window = nullptr;
+//   Config::ConfigChangedCallbackID m_config_changed_callback_id;
+//   bool m_former_hardcore_setting = false;
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   AssemblerWidget* m_assembler_widget;
   BreakpointWidget* m_breakpoint_widget;

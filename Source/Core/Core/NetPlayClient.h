@@ -337,7 +337,7 @@ private:
   void OnSyncSaveDataRaw(sf::Packet& packet);
   void OnSyncSaveDataGCI(sf::Packet& packet);
   void OnSyncSaveDataWii(sf::Packet& packet);
-  void OnSyncSaveDataGBA(sf::Packet& packet);
+  // void OnSyncSaveDataGBA(sf::Packet& packet);
   void OnSyncCodes(sf::Packet& packet);
   void OnSyncCodesNotify();
   void OnSyncCodesNotifyGecko(sf::Packet& packet);

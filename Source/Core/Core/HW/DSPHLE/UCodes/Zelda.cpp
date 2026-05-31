@@ -537,11 +537,7 @@ void ZeldaUCode::RunPendingCommands()
     // * Pikmin/AC: GBA crypto.
     // * SMS and onwards: NOP.
     case 0x0C:
-      if (m_flags & SUPPORTS_GBA_CRYPTO)
-      {
-        ProcessGBACrypto(m_dsphle->GetSystem().GetMemory(), Read32());
-      }
-      else if (m_flags & WEIRD_CMD_0C)
+      if (m_flags & WEIRD_CMD_0C)
       {
         // TODO
         NOTICE_LOG_FMT(DSPHLE, "Received an unhandled 0C command, params: {:08x} {:08x}", Read32(),

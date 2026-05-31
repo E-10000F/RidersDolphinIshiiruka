@@ -705,8 +705,8 @@ bool Settings::GetCheatsEnabled() const
 
 void Settings::SetDebugModeEnabled(bool enabled)
 {
-  if (AchievementManager::GetInstance().IsHardcoreModeActive())
-    enabled = false;
+  // if (AchievementManager::GetInstance().IsHardcoreModeActive())
+  //   enabled = false;
   if (IsDebugModeEnabled() != enabled)
   {
     Config::SetBaseOrCurrent(Config::MAIN_ENABLE_DEBUGGING, enabled);

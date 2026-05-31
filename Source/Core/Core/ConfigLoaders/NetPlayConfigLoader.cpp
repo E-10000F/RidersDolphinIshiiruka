@@ -145,12 +145,12 @@ public:
       layer->Set(Config::SESSION_GCI_FOLDER_CURRENT_GAME_ONLY, true);
     }
 
-#ifdef HAS_LIBMGBA
-    for (size_t i = 0; i < m_settings.gba_rom_paths.size(); ++i)
-    {
-      layer->Set(Config::MAIN_GBA_ROM_PATHS[i], m_settings.gba_rom_paths[i]);
-    }
-#endif
+// #ifdef HAS_LIBMGBA
+//     for (size_t i = 0; i < m_settings.gba_rom_paths.size(); ++i)
+//     {
+//       layer->Set(Config::MAIN_GBA_ROM_PATHS[i], m_settings.gba_rom_paths[i]);
+//     }
+// #endif
 
     // Check To Override Client's Cheat Codes
     if (m_settings.sync_codes && !m_settings.is_hosting)

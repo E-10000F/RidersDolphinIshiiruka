@@ -7,9 +7,9 @@ add_subdirectory(UICommon)
 add_subdirectory(VideoCommon)
 add_subdirectory(VideoBackends)
 
-# if(ENABLE_NOGUI)
-#   add_subdirectory(DolphinNoGUI)
-# endif()
+if(ENABLE_NOGUI)
+  add_subdirectory(DolphinNoGUI)
+endif()
 
 if(ENABLE_CLI_TOOL)
   add_subdirectory(DolphinTool)

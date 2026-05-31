@@ -14,9 +14,9 @@
 #include "Common/Swap.h"
 #include "Core/HW/SI/SI_DeviceDanceMat.h"
 #include "Core/HW/SI/SI_DeviceGBA.h"
-#ifdef HAS_LIBMGBA
-#include "Core/HW/SI/SI_DeviceGBAEmu.h"
-#endif
+// #ifdef HAS_LIBMGBA
+// #include "Core/HW/SI/SI_DeviceGBAEmu.h"
+// #endif
 #include "Core/HW/SI/SI_DeviceAMBaseboard.h"
 #include "Core/HW/SI/SI_DeviceGCAdapter.h"
 #include "Core/HW/SI/SI_DeviceGCController.h"
@@ -178,16 +178,16 @@ std::unique_ptr<ISIDevice> SIDevice_Create(Core::System& system, const SIDevices
   case SIDEVICE_GC_TARUKONGA:
     return std::make_unique<CSIDevice_TaruKonga>(system, device, port_number);
 
-  case SIDEVICE_GC_GBA:
-    return std::make_unique<CSIDevice_GBA>(system, device, port_number);
+  // case SIDEVICE_GC_GBA:
+  //   return std::make_unique<CSIDevice_GBA>(system, device, port_number);
 
-  case SIDEVICE_GC_GBA_EMULATED:
-#ifdef HAS_LIBMGBA
-    return std::make_unique<CSIDevice_GBAEmu>(system, device, port_number);
-#else
-    PanicAlertFmtT("Error: This build does not support emulated GBA controllers");
-    return std::make_unique<CSIDevice_Null>(system, device, port_number);
-#endif
+//   case SIDEVICE_GC_GBA_EMULATED:
+// #ifdef HAS_LIBMGBA
+//     return std::make_unique<CSIDevice_GBAEmu>(system, device, port_number);
+// #else
+//     PanicAlertFmtT("Error: This build does not support emulated GBA controllers");
+//     return std::make_unique<CSIDevice_Null>(system, device, port_number);
+// #endif
 
   case SIDEVICE_GC_KEYBOARD:
     return std::make_unique<CSIDevice_Keyboard>(system, device, port_number);

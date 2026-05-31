@@ -146,10 +146,10 @@ bool Host_UpdateDiscordPresenceRaw(const std::string& details, const std::string
 #endif
 }
 
-std::unique_ptr<GBAHostInterface> Host_CreateGBAHost(std::weak_ptr<HW::GBA::Core> core)
-{
-  return nullptr;
-}
+// std::unique_ptr<GBAHostInterface> Host_CreateGBAHost(std::weak_ptr<HW::GBA::Core> core)
+// {
+//   return nullptr;
+// }
 
 static std::unique_ptr<Platform> GetPlatform(const optparse::Values& options)
 {

@@ -591,10 +591,10 @@ void GameList::OpenProperties()
   connect(properties, &PropertiesDialog::finished, this,
           [properties] { properties->deleteLater(); });
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(properties, &PropertiesDialog::OpenAchievementSettings, this,
-          &GameList::OpenAchievementSettings);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(properties, &PropertiesDialog::OpenAchievementSettings, this,
+//           &GameList::OpenAchievementSettings);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   properties->show();
 }

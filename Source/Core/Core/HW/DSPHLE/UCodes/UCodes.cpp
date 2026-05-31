@@ -147,9 +147,9 @@ std::unique_ptr<UCodeInterface> UCodeFactory(u32 crc, DSPHLE* dsphle, bool wii)
     INFO_LOG_FMT(DSPHLE, "Switching to CARD ucode");
     return std::make_unique<CARDUCode>(dsphle, crc);
 
-  case 0xdd7e72d5:
-    INFO_LOG_FMT(DSPHLE, "Switching to GBA ucode");
-    return std::make_unique<GBAUCode>(dsphle, crc);
+  // case 0xdd7e72d5:
+  //   INFO_LOG_FMT(DSPHLE, "Switching to GBA ucode");
+  //   return std::make_unique<GBAUCode>(dsphle, crc);
 
   case 0x3ad3b7ac:  // Naruto 3, Paper Mario - The Thousand Year Door
   case 0x3daf59b9:  // Alien Hominid

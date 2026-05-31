@@ -30,10 +30,10 @@
 #include "Core/System.h"
 #include "Core/WiiUtils.h"
 
-#ifdef HAS_LIBMGBA
-#include "DolphinQt/GBAWidget.h"
-#include "DolphinQt/QtUtils/QueueOnObject.h"
-#endif
+// #ifdef HAS_LIBMGBA
+// #include "DolphinQt/GBAWidget.h"
+// #include "DolphinQt/QtUtils/QueueOnObject.h"
+// #endif
 #include "DolphinQt/Settings.h"
 
 #include "InputCommon/ControlReference/ControlReference.h"
@@ -187,10 +187,10 @@ void HotkeyScheduler::Run()
       if (IsHotkey(HK_EXIT))
         emit ExitHotkey();
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-      if (IsHotkey(HK_OPEN_ACHIEVEMENTS))
-        emit OpenAchievements();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//       if (IsHotkey(HK_OPEN_ACHIEVEMENTS))
+//         emit OpenAchievements();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
       if (Core::IsUninitialized(system))
       {
@@ -501,8 +501,7 @@ void HotkeyScheduler::Run()
 
       auto ShowEmulationSpeed = [] {
         const float emulation_speed = Config::Get(Config::MAIN_EMULATION_SPEED);
-        if (!AchievementManager::GetInstance().IsHardcoreModeActive() ||
-            Config::Get(Config::MAIN_EMULATION_SPEED) >= 1.0f ||
+        if (Config::Get(Config::MAIN_EMULATION_SPEED) >= 1.0f ||
             Config::Get(Config::MAIN_EMULATION_SPEED) <= 0.0f)
         {
           OSD::AddMessage(emulation_speed <= 0 ? "Speed Limit: Unlimited" :
@@ -597,7 +596,7 @@ void HotkeyScheduler::Run()
         }
       }
 
-      CheckGBAHotkeys();
+      // CheckGBAHotkeys();
     }
 
     const auto stereo_depth = Config::Get(Config::GFX_STEREO_DEPTH);
@@ -624,10 +623,10 @@ void HotkeyScheduler::Run()
       const bool new_value = !Config::Get(Config::FREE_LOOK_ENABLED);
       Config::SetCurrent(Config::FREE_LOOK_ENABLED, new_value);
 
-      const bool hardcore = AchievementManager::GetInstance().IsHardcoreModeActive();
-      if (hardcore)
-        OSD::AddMessage("Free Look is Disabled in Hardcore Mode");
-      else
+      // const bool hardcore = AchievementManager::GetInstance().IsHardcoreModeActive();
+      // if (hardcore)
+      //   OSD::AddMessage("Free Look is Disabled in Hardcore Mode");
+      // else
         OSD::AddMessage(fmt::format("Free Look: {}", new_value ? "Enabled" : "Disabled"));
     }
 
@@ -691,41 +690,41 @@ void HotkeyScheduler::CheckDebuggingHotkeys()
     emit AddBreakpoint();
 }
 
-void HotkeyScheduler::CheckGBAHotkeys()
-{
-#ifdef HAS_LIBMGBA
-  GBAWidget* gba_widget = qobject_cast<GBAWidget*>(QApplication::activeWindow());
-  if (!gba_widget)
-    return;
-
-  if (IsHotkey(HK_GBA_LOAD))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->LoadROM(); });
-
-  if (IsHotkey(HK_GBA_UNLOAD))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->UnloadROM(); });
-
-  if (IsHotkey(HK_GBA_RESET))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->ResetCore(); });
-
-  if (IsHotkey(HK_GBA_VOLUME_DOWN))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->VolumeDown(); });
-
-  if (IsHotkey(HK_GBA_VOLUME_UP))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->VolumeUp(); });
-
-  if (IsHotkey(HK_GBA_TOGGLE_MUTE))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->ToggleMute(); });
-
-  if (IsHotkey(HK_GBA_1X))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(1); });
-
-  if (IsHotkey(HK_GBA_2X))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(2); });
-
-  if (IsHotkey(HK_GBA_3X))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(3); });
-
-  if (IsHotkey(HK_GBA_4X))
-    QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(4); });
-#endif
-}
+// void HotkeyScheduler::CheckGBAHotkeys()
+// {
+// #ifdef HAS_LIBMGBA
+//   GBAWidget* gba_widget = qobject_cast<GBAWidget*>(QApplication::activeWindow());
+//   if (!gba_widget)
+//     return;
+// 
+//   if (IsHotkey(HK_GBA_LOAD))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->LoadROM(); });
+// 
+//   if (IsHotkey(HK_GBA_UNLOAD))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->UnloadROM(); });
+// 
+//   if (IsHotkey(HK_GBA_RESET))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->ResetCore(); });
+// 
+//   if (IsHotkey(HK_GBA_VOLUME_DOWN))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->VolumeDown(); });
+// 
+//   if (IsHotkey(HK_GBA_VOLUME_UP))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->VolumeUp(); });
+// 
+//   if (IsHotkey(HK_GBA_TOGGLE_MUTE))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->ToggleMute(); });
+// 
+//   if (IsHotkey(HK_GBA_1X))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(1); });
+// 
+//   if (IsHotkey(HK_GBA_2X))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(2); });
+// 
+//   if (IsHotkey(HK_GBA_3X))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(3); });
+// 
+//   if (IsHotkey(HK_GBA_4X))
+//     QueueOnObject(gba_widget, [gba_widget] { gba_widget->Resize(4); });
+// #endif
+// }

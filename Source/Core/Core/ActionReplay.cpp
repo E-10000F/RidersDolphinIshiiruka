@@ -123,7 +123,7 @@ void ApplyCodes(std::span<const ARCode> codes, const std::string& game_id, u16 r
   s_active_codes.clear();
 
   const auto should_be_activated = [&game_id, &revision](const ARCode& code) {
-    return AchievementManager::GetInstance().ShouldARCodeBeActivated(code, game_id, revision);
+    return code.enabled;
   };
   std::copy_if(codes.begin(), codes.end(), std::back_inserter(s_active_codes), should_be_activated);
   s_active_codes.shrink_to_fit();

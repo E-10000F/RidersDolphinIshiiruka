@@ -194,9 +194,9 @@ static void DoState(Core::System& system, PointerWrap& p)
   Gecko::DoState(p);
   p.DoMarker("Gecko");
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-  AchievementManager::GetInstance().DoState(p);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   AchievementManager::GetInstance().DoState(p);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 }
 
 static bool CheckIfStateLoadIsAllowed(Core::System& system)
@@ -210,11 +210,11 @@ static bool CheckIfStateLoadIsAllowed(Core::System& system)
     return false;
   }
 
-  if (AchievementManager::GetInstance().IsHardcoreModeActive())
-  {
-    OSD::AddMessage("Loading savestates is disabled in RetroAchievements hardcore mode");
-    return false;
-  }
+  // if (AchievementManager::GetInstance().IsHardcoreModeActive())
+  // {
+  //   OSD::AddMessage("Loading savestates is disabled in RetroAchievements hardcore mode");
+  //   return false;
+  // }
 
   return true;
 }

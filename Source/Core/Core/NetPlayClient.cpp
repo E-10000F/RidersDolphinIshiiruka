@@ -47,9 +47,9 @@
 #include "Core/GeckoCode.h"
 #include "Core/HW/EXI/EXI.h"
 #include "Core/HW/EXI/EXI_DeviceIPL.h"
-#ifdef HAS_LIBMGBA
-#include "Core/HW/GBACore.h"
-#endif
+// #ifdef HAS_LIBMGBA
+// #include "Core/HW/GBACore.h"
+// #endif
 #include "Core/HW/GBAPad.h"
 #include "Core/HW/GCMemcard/GCMemcard.h"
 #include "Core/HW/GCPad.h"
@@ -1085,9 +1085,9 @@ void NetPlayClient::OnSyncSaveData(sf::Packet& packet)
     OnSyncSaveDataWii(packet);
     break;
 
-  case SyncSaveDataID::GBAData:
-    OnSyncSaveDataGBA(packet);
-    break;
+  // case SyncSaveDataID::GBAData:
+  //   OnSyncSaveDataGBA(packet);
+  //   break;
 
   default:
     PanicAlertFmtT("Unknown SYNC_SAVE_DATA message received with id: {0}", static_cast<u8>(sub_id));
@@ -1336,26 +1336,26 @@ void NetPlayClient::OnSyncSaveDataWii(sf::Packet& packet)
   SyncSaveDataResponse(true);
 }
 
-void NetPlayClient::OnSyncSaveDataGBA(sf::Packet& packet)
-{
-  u8 slot;
-  packet >> slot;
-
-  INFO_LOG_FMT(NETPLAY, "Received GBA save for slot {}.", slot);
-
-  const std::string path =
-      fmt::format("{}{}{}.sav", File::GetUserPath(D_GBAUSER_IDX), GBA_SAVE_NETPLAY, slot + 1);
-  if (File::Exists(path) && !File::Delete(path))
-  {
-    PanicAlertFmtT("Failed to delete NetPlay GBA{0} save file. Verify your write permissions.",
-                   slot + 1);
-    SyncSaveDataResponse(false);
-    return;
-  }
-
-  const bool success = DecompressPacketIntoFile(packet, path);
-  SyncSaveDataResponse(success);
-}
+// void NetPlayClient::OnSyncSaveDataGBA(sf::Packet& packet)
+// {
+//   u8 slot;
+//   packet >> slot;
+// 
+//   INFO_LOG_FMT(NETPLAY, "Received GBA save for slot {}.", slot);
+// 
+//   const std::string path =
+//       fmt::format("{}{}{}.sav", File::GetUserPath(D_GBAUSER_IDX), GBA_SAVE_NETPLAY, slot + 1);
+//   if (File::Exists(path) && !File::Delete(path))
+//   {
+//     PanicAlertFmtT("Failed to delete NetPlay GBA{0} save file. Verify your write permissions.",
+//                    slot + 1);
+//     SyncSaveDataResponse(false);
+//     return;
+//   }
+// 
+//   const bool success = DecompressPacketIntoFile(packet, path);
+//   SyncSaveDataResponse(success);
+// }
 
 void NetPlayClient::OnSyncCodes(sf::Packet& packet)
 {
@@ -2235,11 +2235,7 @@ bool NetPlayClient::PollLocalPad(const int local_pad, sf::Packet& packet)
   bool data_added = false;
   GCPadStatus pad_status;
 
-  if (m_gba_config[ingame_pad].enabled)
-  {
-    pad_status = Pad::GetGBAStatus(local_pad);
-  }
-  else if (Config::Get(Config::GetInfoForSIDevice(local_pad)) ==
+  if (Config::Get(Config::GetInfoForSIDevice(local_pad)) ==
            SerialInterface::SIDEVICE_WIIU_ADAPTER)
   {
     pad_status = GCAdapter::Input(local_pad);
@@ -2738,25 +2734,25 @@ void SendPowerButtonEvent()
   netplay_client->SendPowerButtonEvent();
 }
 
-std::string GetGBASavePath(int pad_num)
-{
-  std::lock_guard lk(crit_netplay_client);
-
-  if (!netplay_client || netplay_client->GetNetSettings().is_hosting)
-  {
-#ifdef HAS_LIBMGBA
-    std::string rom_path = Config::Get(Config::MAIN_GBA_ROM_PATHS[pad_num]);
-    return HW::GBA::Core::GetSavePath(rom_path, pad_num);
-#else
-    return {};
-#endif
-  }
-
-  if (!netplay_client->GetNetSettings().savedata_load)
-    return {};
-
-  return fmt::format("{}{}{}.sav", File::GetUserPath(D_GBAUSER_IDX), GBA_SAVE_NETPLAY, pad_num + 1);
-}
+// std::string GetGBASavePath(int pad_num)
+// {
+//   std::lock_guard lk(crit_netplay_client);
+// 
+//   if (!netplay_client || netplay_client->GetNetSettings().is_hosting)
+//   {
+// #ifdef HAS_LIBMGBA
+//     std::string rom_path = Config::Get(Config::MAIN_GBA_ROM_PATHS[pad_num]);
+//     return HW::GBA::Core::GetSavePath(rom_path, pad_num);
+// #else
+//     return {};
+// #endif
+//   }
+// 
+//   if (!netplay_client->GetNetSettings().savedata_load)
+//     return {};
+// 
+//   return fmt::format("{}{}{}.sav", File::GetUserPath(D_GBAUSER_IDX), GBA_SAVE_NETPLAY, pad_num + 1);
+// }
 
 PadDetails GetPadDetails(int pad_num)
 {

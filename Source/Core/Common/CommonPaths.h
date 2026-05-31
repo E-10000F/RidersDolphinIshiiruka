@@ -45,9 +45,9 @@
 
 // Subdirs in the User dir returned by GetUserPath(D_USER_IDX)
 #define GC_USER_DIR "GC"
-#define GBA_USER_DIR "GBA"
+// #define GBA_USER_DIR "GBA"
 #define WII_USER_DIR "Wii"
-#define TRI_USER_DIR "Triforce"
+// #define TRI_USER_DIR "Triforce"
 #define CONFIG_DIR "Config"
 #define GAMESETTINGS_DIR "GameSettings"
 #define MAPS_DIR "Maps"
@@ -78,7 +78,7 @@
 #define RESOURCES_DIR "Resources"
 #define THEMES_DIR "Themes"
 #define STYLES_DIR "Styles"
-#define GBASAVES_DIR "Saves"
+// #define GBASAVES_DIR "Saves"
 #define ANAGLYPH_DIR "Anaglyph"
 #define PASSIVE_DIR "Passive"
 #define PIPES_DIR "Pipes"
@@ -142,8 +142,8 @@
 #define GC_MEMCARDB "MemoryCardB"
 #define GC_MEMCARD_NETPLAY "NetPlayTemp"
 
-#define GBA_BIOS "gba_bios.bin"
-#define GBA_SAVE_NETPLAY "NetPlayTemp"
+// #define GBA_BIOS "gba_bios.bin"
+// #define GBA_SAVE_NETPLAY "NetPlayTemp"
 
 #define WII_STATE "state.dat"
 
@@ -157,7 +157,7 @@
 // Subdirs in Sys
 #define GC_SYS_DIR "GC"
 #define WII_SYS_DIR "Wii"
-#define TRI_SYS_DIR "Triforce"
+// #define TRI_SYS_DIR "Triforce"
 
 // Subdirs in Config
 #define GRAPHICSMOD_CONFIG_DIR "GraphicMods"

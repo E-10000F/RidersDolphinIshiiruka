@@ -3,27 +3,27 @@
 
 #pragma once
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include <QWidget>
-
-class QLabel;
-class QPushButton;
-
-class HardcoreWarningWidget : public QWidget
-{
-  Q_OBJECT
-public:
-  explicit HardcoreWarningWidget(QWidget* parent);
-
-signals:
-  void OpenAchievementSettings();
-
-private:
-  void CreateWidgets();
-  void ConnectWidgets();
-
-  void Update();
-
-  QPushButton* m_settings_button;
-};
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include <QWidget>
+// 
+// class QLabel;
+// class QPushButton;
+// 
+// class HardcoreWarningWidget : public QWidget
+// {
+//   Q_OBJECT
+// public:
+//   explicit HardcoreWarningWidget(QWidget* parent);
+// 
+// signals:
+//   void OpenAchievementSettings();
+// 
+// private:
+//   void CreateWidgets();
+//   void ConnectWidgets();
+// 
+//   void Update();
+// 
+//   QPushButton* m_settings_button;
+// };
+// #endif  // USE_RETRO_ACHIEVEMENTS

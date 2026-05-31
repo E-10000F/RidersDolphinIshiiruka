@@ -22,9 +22,9 @@ public:
 signals:
   void OpenGeneralSettings();
   void OpenGraphicsSettings();
-#ifdef USE_RETRO_ACHIEVEMENTS
-  void OpenAchievementSettings();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   void OpenAchievementSettings();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
 private:
   const std::string m_filepath;

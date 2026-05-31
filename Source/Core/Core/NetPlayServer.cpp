@@ -46,9 +46,9 @@
 #include "Core/GeckoCodeConfig.h"
 #include "Core/HW/EXI/EXI.h"
 #include "Core/HW/EXI/EXI_Device.h"
-#ifdef HAS_LIBMGBA
-#include "Core/HW/GBACore.h"
-#endif
+// #ifdef HAS_LIBMGBA
+// #include "Core/HW/GBACore.h"
+// #endif
 #include "Core/HW/GCMemcard/GCMemcard.h"
 #include "Core/HW/GCMemcard/GCMemcardDirectory.h"
 #include "Core/HW/GCMemcard/GCMemcardRaw.h"
@@ -134,7 +134,7 @@ NetPlayServer::NetPlayServer(const u16 port, const bool forward_port, NetPlayUI*
   }
 
   m_pad_map.fill(0);
-  m_gba_config.fill({});
+  // m_gba_config.fill({});
   m_wiimote_map.fill(0);
 
   if (traversal_config.use_traversal)
@@ -514,7 +514,7 @@ ConnectionError NetPlayServer::OnConnect(ENetPeer* incoming_connection, sf::Pack
     m_players.emplace(*PeerPlayerId(new_player.socket), std::move(new_player));
     // sync pad mappings with everyone
     UpdatePadMapping();
-    UpdateGBAConfig();
+    // UpdateGBAConfig();
     UpdateWiimoteMapping();
   }
 
@@ -570,9 +570,9 @@ unsigned int NetPlayServer::OnDisconnect(const Client& player)
     if (m_pad_map[i] == pid)
     {
       m_pad_map[i] = 0;
-      m_gba_config[i].enabled = false;
+      // m_gba_config[i].enabled = false;
       UpdatePadMapping();
-      UpdateGBAConfig();
+      // UpdateGBAConfig();
     }
   }
 
@@ -594,10 +594,10 @@ PadMappingArray NetPlayServer::GetPadMapping() const
   return m_pad_map;
 }
 
-GBAConfigArray NetPlayServer::GetGBAConfig() const
-{
-  return m_gba_config;
-}
+// GBAConfigArray NetPlayServer::GetGBAConfig() const
+// {
+//   return m_gba_config;
+// }
 
 PadMappingArray NetPlayServer::GetWiimoteMapping() const
 {
@@ -612,24 +612,24 @@ void NetPlayServer::SetPadMapping(const PadMappingArray& mappings)
 }
 
 // called from ---GUI--- thread
-void NetPlayServer::SetGBAConfig(const GBAConfigArray& mappings, bool update_rom)
-{
-#ifdef HAS_LIBMGBA
-  m_gba_config = mappings;
-  if (update_rom)
-  {
-    for (size_t i = 0; i < m_gba_config.size(); ++i)
-    {
-      auto& config = m_gba_config[i];
-      if (!config.enabled)
-        continue;
-      std::string rom_path = Config::Get(Config::MAIN_GBA_ROM_PATHS[i]);
-      config.has_rom = HW::GBA::Core::GetRomInfo(rom_path.c_str(), config.hash, config.title);
-    }
-  }
-#endif
-  UpdateGBAConfig();
-}
+// void NetPlayServer::SetGBAConfig(const GBAConfigArray& mappings, bool update_rom)
+// {
+// #ifdef HAS_LIBMGBA
+//   m_gba_config = mappings;
+//   if (update_rom)
+//   {
+//     for (size_t i = 0; i < m_gba_config.size(); ++i)
+//     {
+//       auto& config = m_gba_config[i];
+//       if (!config.enabled)
+//         continue;
+//       std::string rom_path = Config::Get(Config::MAIN_GBA_ROM_PATHS[i]);
+//       config.has_rom = HW::GBA::Core::GetRomInfo(rom_path.c_str(), config.hash, config.title);
+//     }
+//   }
+// #endif
+//   UpdateGBAConfig();
+// }
 
 // called from ---GUI--- thread
 void NetPlayServer::SetWiimoteMapping(const PadMappingArray& mappings)
@@ -651,18 +651,18 @@ void NetPlayServer::UpdatePadMapping()
 }
 
 // called from ---GUI--- thread and ---NETPLAY--- thread
-void NetPlayServer::UpdateGBAConfig()
-{
-  sf::Packet spac;
-  spac << MessageID::GBAConfig;
-  for (const auto& config : m_gba_config)
-  {
-    spac << config.enabled << config.has_rom << config.title;
-    for (auto& data : config.hash)
-      spac << data;
-  }
-  SendToClients(spac);
-}
+// void NetPlayServer::UpdateGBAConfig()
+// {
+//   sf::Packet spac;
+//   spac << MessageID::GBAConfig;
+//   for (const auto& config : m_gba_config)
+//   {
+//     spac << config.enabled << config.has_rom << config.title;
+//     for (auto& data : config.hash)
+//       spac << data;
+//   }
+//   SendToClients(spac);
+// }
 
 // called from ---NETPLAY--- thread
 void NetPlayServer::UpdateWiimoteMapping()
@@ -1429,7 +1429,7 @@ bool NetPlayServer::SetupNetSettings()
   settings.cpu_thread = Config::Get(Config::MAIN_CPU_THREAD);
   settings.cpu_core = Config::Get(Config::MAIN_CPU_CORE);
   settings.enable_cheats = Config::AreCheatsEnabled();
-  settings.enable_hardcore = AchievementManager::GetInstance().IsHardcoreModeActive();
+  // settings.enable_hardcore = AchievementManager::GetInstance().IsHardcoreModeActive();
   settings.selected_language = Config::Get(Config::MAIN_GC_LANGUAGE);
   settings.override_region_settings = Config::Get(Config::MAIN_OVERRIDE_REGION_SETTINGS);
   settings.dsp_hle = Config::Get(Config::MAIN_DSP_HLE);
@@ -1853,15 +1853,15 @@ std::optional<SaveSyncInfo> NetPlayServer::CollectSaveSyncInfo()
     }
   }
 
-  for (size_t i = 0; i < m_gba_config.size(); ++i)
-  {
-    const auto& config = m_gba_config[i];
-    if (config.enabled && config.has_rom)
-    {
-      INFO_LOG_FMT(NETPLAY, "Adding GBA save in slot {}.", i);
-      ++sync_info.save_count;
-    }
-  }
+  // for (size_t i = 0; i < m_gba_config.size(); ++i)
+  // {
+  //   const auto& config = m_gba_config[i];
+  //   if (config.enabled && config.has_rom)
+  //   {
+  //     INFO_LOG_FMT(NETPLAY, "Adding GBA save in slot {}.", i);
+  //     ++sync_info.save_count;
+  //   }
+  // }
 
   return sync_info;
 }
@@ -2072,37 +2072,37 @@ bool NetPlayServer::SyncSaveData(const SaveSyncInfo& sync_info)
     SendChunkedToClients(std::move(pac), 1, "Wii Save Synchronization");
   }
 
-  for (size_t i = 0; i < m_gba_config.size(); ++i)
-  {
-    if (m_gba_config[i].enabled && m_gba_config[i].has_rom)
-    {
-      sf::Packet pac;
-      pac << MessageID::SyncSaveData;
-      pac << SyncSaveDataID::GBAData;
-      pac << static_cast<u8>(i);
-
-      std::string path;
-#ifdef HAS_LIBMGBA
-      path = HW::GBA::Core::GetSavePath(Config::Get(Config::MAIN_GBA_ROM_PATHS[i]),
-                                        static_cast<int>(i));
-#endif
-      if (File::Exists(path))
-      {
-        INFO_LOG_FMT(NETPLAY, "Sending data of GBA save at {} for slot {}.", path, i);
-        if (!CompressFileIntoPacket(path, pac))
-          return false;
-      }
-      else
-      {
-        // No file, so we'll say the size is 0
-        INFO_LOG_FMT(NETPLAY, "Sending empty marker for GBA save at {} for slot {}.", path, i);
-        pac << u64{0};
-      }
-
-      SendChunkedToClients(std::move(pac), 1,
-                           fmt::format("GBA{} Save File Synchronization", i + 1));
-    }
-  }
+//   for (size_t i = 0; i < m_gba_config.size(); ++i)
+//   {
+//     if (m_gba_config[i].enabled && m_gba_config[i].has_rom)
+//     {
+//       sf::Packet pac;
+//       pac << MessageID::SyncSaveData;
+//       pac << SyncSaveDataID::GBAData;
+//       pac << static_cast<u8>(i);
+// 
+//       std::string path;
+// #ifdef HAS_LIBMGBA
+//       path = HW::GBA::Core::GetSavePath(Config::Get(Config::MAIN_GBA_ROM_PATHS[i]),
+//                                         static_cast<int>(i));
+// #endif
+//       if (File::Exists(path))
+//       {
+//         INFO_LOG_FMT(NETPLAY, "Sending data of GBA save at {} for slot {}.", path, i);
+//         if (!CompressFileIntoPacket(path, pac))
+//           return false;
+//       }
+//       else
+//       {
+//         // No file, so we'll say the size is 0
+//         INFO_LOG_FMT(NETPLAY, "Sending empty marker for GBA save at {} for slot {}.", path, i);
+//         pac << u64{0};
+//       }
+// 
+//       SendChunkedToClients(std::move(pac), 1,
+//                            fmt::format("GBA{} Save File Synchronization", i + 1));
+//     }
+//   }
 
   return true;
 }
@@ -2146,9 +2146,9 @@ bool NetPlayServer::SyncCodes()
   {
     std::vector<Gecko::GeckoCode> codes = Gecko::LoadCodes(globalIni, localIni);
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-    AchievementManager::GetInstance().FilterApprovedGeckoCodes(codes, game_id, revision);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//     AchievementManager::GetInstance().FilterApprovedGeckoCodes(codes, game_id, revision);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
     // Create a Gecko Code Vector with just the active codes
     std::vector<Gecko::GeckoCode> active_codes = Gecko::SetAndReturnActiveCodes(codes);
@@ -2200,9 +2200,9 @@ bool NetPlayServer::SyncCodes()
   // Sync AR Codes
   {
     std::vector<ActionReplay::ARCode> codes = ActionReplay::LoadCodes(globalIni, localIni);
-#ifdef USE_RETRO_ACHIEVEMENTS
-    AchievementManager::GetInstance().FilterApprovedARCodes(codes, game_id, revision);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//     AchievementManager::GetInstance().FilterApprovedARCodes(codes, game_id, revision);
+// #endif  // USE_RETRO_ACHIEVEMENTS
     // Create an AR Code Vector with just the active codes
     std::vector<ActionReplay::ARCode> active_codes = ActionReplay::ApplyAndReturnCodes(codes);
 

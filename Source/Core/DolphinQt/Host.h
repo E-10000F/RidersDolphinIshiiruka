@@ -24,7 +24,7 @@ public:
   bool GetRenderFocus();
   bool GetRenderFullFocus();
   bool GetRenderFullscreen();
-  bool GetGBAFocus();
+  // bool GetGBAFocus();
   bool GetTASInputFocus() const;
 
   void SetMainWindowHandle(void* handle);

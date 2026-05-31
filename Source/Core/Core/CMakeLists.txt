@@ -1,7 +1,7 @@
 add_library(core
-  AchievementApprovedHash.h
-  AchievementManager.cpp
-  AchievementManager.h
+#  AchievementApprovedHash.h
+#  AchievementManager.cpp
+#  AchievementManager.h
   ActionReplay.cpp
   ActionReplay.h
   ARDecrypt.cpp
@@ -24,8 +24,8 @@ add_library(core
   CheatSearch.cpp
   CheatSearch.h
   CommonTitles.h
-  Config/AchievementSettings.cpp
-  Config/AchievementSettings.h
+#  Config/AchievementSettings.cpp
+#  Config/AchievementSettings.h
   Config/DefaultLocale.cpp
   Config/DefaultLocale.h
   Config/FreeLookSettings.cpp
@@ -165,8 +165,8 @@ add_library(core
   HW/DSPHLE/UCodes/AXWii.h
   HW/DSPHLE/UCodes/CARD.cpp
   HW/DSPHLE/UCodes/CARD.h
-  HW/DSPHLE/UCodes/GBA.cpp
-  HW/DSPHLE/UCodes/GBA.h
+#  HW/DSPHLE/UCodes/GBA.cpp
+#  HW/DSPHLE/UCodes/GBA.h
   HW/DSPHLE/UCodes/INIT.cpp
   HW/DSPHLE/UCodes/INIT.h
   HW/DSPHLE/UCodes/ROM.cpp
@@ -220,10 +220,10 @@ add_library(core
   HW/EXI/EXI_DeviceModem.h
   HW/EXI/EXI.cpp
   HW/EXI/EXI.h
-  HW/GBAPad.cpp
-  HW/GBAPad.h
-  HW/GBAPadEmu.cpp
-  HW/GBAPadEmu.h
+#  HW/GBAPad.cpp
+#  HW/GBAPad.h
+#  HW/GBAPadEmu.cpp
+#  HW/GBAPadEmu.h
   HW/GCKeyboard.cpp
   HW/GCKeyboard.h
   HW/GCKeyboardEmu.cpp
@@ -275,8 +275,8 @@ add_library(core
   HW/SI/SI_Device.h
   HW/SI/SI_DeviceDanceMat.cpp
   HW/SI/SI_DeviceDanceMat.h
-  HW/SI/SI_DeviceGBA.cpp
-  HW/SI/SI_DeviceGBA.h
+#  HW/SI/SI_DeviceGBA.cpp
+#  HW/SI/SI_DeviceGBA.h
   HW/SI/SI_DeviceGCAdapter.cpp
   HW/SI/SI_DeviceGCAdapter.h
   HW/SI/SI_DeviceGCController.cpp
@@ -742,16 +742,16 @@ if(APPLE)
   target_link_libraries(core PUBLIC videometal)
 endif()
 
-if(USE_MGBA)
-  target_sources(core PRIVATE
-    HW/GBACore.cpp
-    HW/GBACore.h
-    HW/SI/SI_DeviceGBAEmu.cpp
-    HW/SI/SI_DeviceGBAEmu.h
-  )
-  target_link_libraries(core PUBLIC mGBA::mgba)
-  target_compile_definitions(core PUBLIC -DHAS_LIBMGBA)
-endif()
+# if(USE_MGBA)
+#   target_sources(core PRIVATE
+#     HW/GBACore.cpp
+#     HW/GBACore.h
+#     HW/SI/SI_DeviceGBAEmu.cpp
+#     HW/SI/SI_DeviceGBAEmu.h
+#   )
+#   target_link_libraries(core PUBLIC mGBA::mgba)
+#   target_compile_definitions(core PUBLIC -DHAS_LIBMGBA)
+# endif()
 
 if(WIN32)
   target_sources(core PRIVATE
@@ -837,11 +837,11 @@ if(MSVC)
   target_link_libraries(core PRIVATE use_pch)
 endif()
 
-if(USE_RETRO_ACHIEVEMENTS)
-  target_link_libraries(core PUBLIC rcheevos)
-  target_compile_definitions(core PUBLIC -DUSE_RETRO_ACHIEVEMENTS)
-  target_compile_definitions(core PUBLIC -DRC_CLIENT_SUPPORTS_HASH)
-  if(RC_CLIENT_SUPPORTS_RAINTEGRATION)
-    target_compile_definitions(core PUBLIC -DRC_CLIENT_SUPPORTS_RAINTEGRATION)
-  endif()
-endif()
+# if(USE_RETRO_ACHIEVEMENTS)
+#   target_link_libraries(core PUBLIC rcheevos)
+#   target_compile_definitions(core PUBLIC -DUSE_RETRO_ACHIEVEMENTS)
+#   target_compile_definitions(core PUBLIC -DRC_CLIENT_SUPPORTS_HASH)
+#   if(RC_CLIENT_SUPPORTS_RAINTEGRATION)
+#     target_compile_definitions(core PUBLIC -DRC_CLIENT_SUPPORTS_RAINTEGRATION)
+#   endif()
+# endif()

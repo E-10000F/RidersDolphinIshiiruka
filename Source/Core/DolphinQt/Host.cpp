@@ -25,9 +25,9 @@
 #include "Core/State.h"
 #include "Core/System.h"
 
-#ifdef HAS_LIBMGBA
-#include "DolphinQt/GBAWidget.h"
-#endif
+// #ifdef HAS_LIBMGBA
+// #include "DolphinQt/GBAWidget.h"
+// #endif
 #include "DolphinQt/QtUtils/QueueOnObject.h"
 #include "DolphinQt/Settings.h"
 
@@ -151,14 +151,14 @@ void Host::SetRenderFullFocus(bool focus)
   m_render_full_focus = focus;
 }
 
-bool Host::GetGBAFocus()
-{
-#ifdef HAS_LIBMGBA
-  return qobject_cast<GBAWidget*>(QApplication::activeWindow()) != nullptr;
-#else
-  return false;
-#endif
-}
+// bool Host::GetGBAFocus()
+// {
+// #ifdef HAS_LIBMGBA
+//   return qobject_cast<GBAWidget*>(QApplication::activeWindow()) != nullptr;
+// #else
+//   return false;
+// #endif
+// }
 
 bool Host::GetTASInputFocus() const
 {
@@ -223,7 +223,7 @@ void Host_UpdateTitle(const std::string& title)
 
 bool Host_RendererHasFocus()
 {
-  return Host::GetInstance()->GetRenderFocus() || Host::GetInstance()->GetGBAFocus();
+  return Host::GetInstance()->GetRenderFocus();
 }
 
 bool Host_RendererHasFullFocus()
@@ -321,9 +321,9 @@ bool Host_UpdateDiscordPresenceRaw(const std::string& details, const std::string
 #endif
 }
 
-#ifndef HAS_LIBMGBA
-std::unique_ptr<GBAHostInterface> Host_CreateGBAHost(std::weak_ptr<HW::GBA::Core> core)
-{
-  return nullptr;
-}
-#endif
+// #ifndef HAS_LIBMGBA
+// std::unique_ptr<GBAHostInterface> Host_CreateGBAHost(std::weak_ptr<HW::GBA::Core> core)
+// {
+//   return nullptr;
+// }
+// #endif

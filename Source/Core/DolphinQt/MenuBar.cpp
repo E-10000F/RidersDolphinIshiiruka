@@ -129,9 +129,9 @@ void MenuBar::OnEmulationStateChanged(Core::State state)
   m_screenshot_action->setEnabled(running);
   m_state_save_menu->setEnabled(running);
 
-  const bool hardcore = AchievementManager::GetInstance().IsHardcoreModeActive();
-  m_state_load_menu->setEnabled(running && !hardcore);
-  m_frame_advance_action->setEnabled(running && !hardcore);
+  // const bool hardcore = AchievementManager::GetInstance().IsHardcoreModeActive();
+  m_state_load_menu->setEnabled(running);
+  m_frame_advance_action->setEnabled(running);
 
   // Movie
   m_recording_read_only->setEnabled(running);
@@ -143,7 +143,7 @@ void MenuBar::OnEmulationStateChanged(Core::State state)
   const bool can_start_from_boot = m_game_selected && state == Core::State::Uninitialized;
   const bool can_start_from_savestate =
       state == Core::State::Running || state == Core::State::Paused;
-  m_recording_play->setEnabled(can_start_from_boot && !hardcore);
+  m_recording_play->setEnabled(can_start_from_boot);
   m_recording_start->setEnabled((can_start_from_boot || can_start_from_savestate) &&
                                 !Core::System::GetInstance().GetMovie().IsPlayingInput());
 
@@ -1154,32 +1154,32 @@ void MenuBar::UpdateToolsMenu(const Core::State state)
 #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
 void MenuBar::UpdateAchievementDevelopmentMenu()
 {
-  auto* dev_menu = AchievementManager::GetInstance().GetDevelopmentMenu();
-  if (dev_menu)
-  {
-    m_achievements_dev_menu->menuAction()->setVisible(true);
-    m_achievements_dev_menu->clear();
-    for (u32 i = 0; i < dev_menu->num_items; i++)
-    {
-      const auto& menu_item = dev_menu->items[i];
-      if (menu_item.label == nullptr)
-      {
-        m_achievements_dev_menu->addSeparator();
-        continue;
-      }
-      auto* ra_dev_menu_item = m_achievements_dev_menu->addAction(
-          QString::fromStdString(menu_item.label), this,
-          [menu_item] { AchievementManager::GetInstance().ActivateDevMenuItem(menu_item.id); });
-      ra_dev_menu_item->setEnabled(menu_item.enabled);
-      // Recommended hardcode by RAIntegration.dll developer Jamiras
-      ra_dev_menu_item->setCheckable(i < 2);
-      ra_dev_menu_item->setChecked(menu_item.checked);
-    }
-  }
-  else
-  {
-    m_achievements_dev_menu->menuAction()->setVisible(false);
-  }
+  // auto* dev_menu = AchievementManager::GetInstance().GetDevelopmentMenu();
+  // if (dev_menu)
+  // {
+  //   m_achievements_dev_menu->menuAction()->setVisible(true);
+  //   m_achievements_dev_menu->clear();
+  //   for (u32 i = 0; i < dev_menu->num_items; i++)
+  //   {
+  //     const auto& menu_item = dev_menu->items[i];
+  //     if (menu_item.label == nullptr)
+  //     {
+  //       m_achievements_dev_menu->addSeparator();
+  //       continue;
+  //     }
+  //     auto* ra_dev_menu_item = m_achievements_dev_menu->addAction(
+  //         QString::fromStdString(menu_item.label), this,
+  //         [menu_item] { AchievementManager::GetInstance().ActivateDevMenuItem(menu_item.id); });
+  //     ra_dev_menu_item->setEnabled(menu_item.enabled);
+  //     // Recommended hardcode by RAIntegration.dll developer Jamiras
+  //     ra_dev_menu_item->setCheckable(i < 2);
+  //     ra_dev_menu_item->setChecked(menu_item.checked);
+  //   }
+  // }
+  // else
+  // {
+  //   m_achievements_dev_menu->menuAction()->setVisible(false);
+  // }
 }
 #endif  // RC_CLIENT_SUPPORTS_RAINTEGRATION
 

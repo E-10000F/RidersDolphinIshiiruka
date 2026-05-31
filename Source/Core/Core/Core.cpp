@@ -276,7 +276,7 @@ void Stop(Core::System& system)  // - Hammertime!
 
   NotifyStateChanged(State::Stopping);
 
-  AchievementManager::GetInstance().CloseGame();
+  // AchievementManager::GetInstance().CloseGame();
 
   // Dump left over jobs
   HostDispatchJobs(system);
@@ -362,7 +362,7 @@ static void CpuThread(Core::System& system, const std::optional<std::string>& sa
   {
 #ifndef _WIN32
     std::string gdb_socket = Config::Get(Config::MAIN_GDB_SOCKET);
-    if (!gdb_socket.empty() && !AchievementManager::GetInstance().IsHardcoreModeActive())
+    if (!gdb_socket.empty())
     {
       GDBStub::InitLocal(gdb_socket.data());
       CPUSetInitialExecutionState(system, true);
@@ -371,7 +371,7 @@ static void CpuThread(Core::System& system, const std::optional<std::string>& sa
 #endif
     {
       int gdb_port = Config::Get(Config::MAIN_GDB_PORT);
-      if (gdb_port > 0 && !AchievementManager::GetInstance().IsHardcoreModeActive())
+      if (gdb_port > 0)
       {
         GDBStub::Init(gdb_port);
         CPUSetInitialExecutionState(system, true);
@@ -540,7 +540,7 @@ static void EmuThread(Core::System& system, std::unique_ptr<BootParameters> boot
   g_controller_interface.ChangeWindow(wsi.render_window);
 
   Pad::LoadConfig();
-  Pad::LoadGBAConfig();
+  // Pad::LoadGBAConfig();
   Keyboard::LoadConfig();
 
   BootSessionData boot_session_data = std::move(boot->boot_session_data);
@@ -692,18 +692,18 @@ void SetState(Core::System& system, State state, bool report_state_change,
     switch (state)
     {
     case State::Paused:
-#ifdef USE_RETRO_ACHIEVEMENTS
-      if (!override_achievement_restrictions && !AchievementManager::GetInstance().CanPause())
-        return;
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//       if (!override_achievement_restrictions && !AchievementManager::GetInstance().CanPause())
+//         return;
+// #endif  // USE_RETRO_ACHIEVEMENTS
       // NOTE: GetState() will return State::Paused immediately, even before anything has
       //   stopped (including the CPU).
       system.GetCPU().SetStepping(true);  // Break
       Wiimote::Pause();
       ResetRumble();
-#ifdef USE_RETRO_ACHIEVEMENTS
-      AchievementManager::GetInstance().DoIdle();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//       AchievementManager::GetInstance().DoIdle();
+// #endif  // USE_RETRO_ACHIEVEMENTS
       break;
     case State::Running:
     {
@@ -889,7 +889,7 @@ void Callback_NewField(Core::System& system)
     }
   }
 
-  AchievementManager::GetInstance().DoFrame();
+  // AchievementManager::GetInstance().DoFrame();
 }
 
 void UpdateTitle(Core::System& system)
@@ -1003,11 +1003,11 @@ void HostDispatchJobs(Core::System& system)
 // NOTE: Host Thread
 void DoFrameStep(Core::System& system)
 {
-  if (AchievementManager::GetInstance().IsHardcoreModeActive())
-  {
-    OSD::AddMessage("Frame stepping is disabled in RetroAchievements hardcore mode");
-    return;
-  }
+  // if (AchievementManager::GetInstance().IsHardcoreModeActive())
+  // {
+  //   OSD::AddMessage("Frame stepping is disabled in RetroAchievements hardcore mode");
+  //   return;
+  // }
 
   std::lock_guard lock(s_core_mutex);
 

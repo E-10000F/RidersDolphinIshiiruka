@@ -156,13 +156,13 @@ void CoreTimingManager::RefreshConfig()
 
   m_correct_time_drift = Config::Get(Config::MAIN_CORRECT_TIME_DRIFT);
 
-  if (AchievementManager::GetInstance().IsHardcoreModeActive() &&
-      Config::Get(Config::MAIN_EMULATION_SPEED) < 1.0f &&
-      Config::Get(Config::MAIN_EMULATION_SPEED) > 0.0f)
-  {
-    Config::SetCurrent(Config::MAIN_EMULATION_SPEED, 1.0f);
-    OSD::AddMessage("Minimum speed is 100% in Hardcore Mode");
-  }
+  // if (AchievementManager::GetInstance().IsHardcoreModeActive() &&
+  //     Config::Get(Config::MAIN_EMULATION_SPEED) < 1.0f &&
+  //     Config::Get(Config::MAIN_EMULATION_SPEED) > 0.0f)
+  // {
+  //   Config::SetCurrent(Config::MAIN_EMULATION_SPEED, 1.0f);
+  //   OSD::AddMessage("Minimum speed is 100% in Hardcore Mode");
+  // }
 
   UpdateSpeedLimit(GetTicks(), Config::Get(Config::MAIN_EMULATION_SPEED));
 

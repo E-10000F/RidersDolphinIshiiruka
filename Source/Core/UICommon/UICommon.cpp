@@ -110,11 +110,11 @@ static void InitCustomPaths()
   File::SetUserPath(D_WIISDCARDSYNCFOLDER_IDX,
                     Config::Get(Config::MAIN_WII_SD_CARD_SYNC_FOLDER_PATH));
   File::CreateFullPath(File::GetUserPath(D_WIISDCARDSYNCFOLDER_IDX));
-#ifdef HAS_LIBMGBA
-  File::SetUserPath(F_GBABIOS_IDX, Config::Get(Config::MAIN_GBA_BIOS_PATH));
-  File::SetUserPath(D_GBASAVES_IDX, Config::Get(Config::MAIN_GBA_SAVES_PATH));
-  File::CreateFullPath(File::GetUserPath(D_GBASAVES_IDX));
-#endif
+// #ifdef HAS_LIBMGBA
+//   File::SetUserPath(F_GBABIOS_IDX, Config::Get(Config::MAIN_GBA_BIOS_PATH));
+//   File::SetUserPath(D_GBASAVES_IDX, Config::Get(Config::MAIN_GBA_SAVES_PATH));
+//   File::CreateFullPath(File::GetUserPath(D_GBASAVES_IDX));
+// #endif
 }
 
 static void RefreshConfig()
@@ -185,7 +185,7 @@ void InitControllers(const WindowSystemInfo& wsi)
 
   GCAdapter::Init();
   Pad::Initialize();
-  Pad::InitializeGBA();
+//  Pad::InitializeGBA();
   Keyboard::Initialize();
   Wiimote::Initialize(Wiimote::InitializeMode::DO_NOT_WAIT_FOR_WIIMOTES);
   HotkeyManagerEmu::Initialize();
@@ -195,7 +195,7 @@ void InitControllers(const WindowSystemInfo& wsi)
 void ShutdownControllers()
 {
   Pad::Shutdown();
-  Pad::ShutdownGBA();
+//  Pad::ShutdownGBA();
   Keyboard::Shutdown();
   Wiimote::Shutdown();
   HotkeyManagerEmu::Shutdown();

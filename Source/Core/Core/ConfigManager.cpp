@@ -237,7 +237,7 @@ void SConfig::SetRunningGameMetadata(const std::string& game_id, const std::stri
     return;
   }
 
-  AchievementManager::GetInstance().CloseGame();
+  // AchievementManager::GetInstance().CloseGame();
 
   const Core::TitleDatabase title_database;
   auto& system = Core::System::GetInstance();

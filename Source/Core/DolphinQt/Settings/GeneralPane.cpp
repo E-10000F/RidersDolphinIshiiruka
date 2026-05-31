@@ -471,7 +471,7 @@ void GeneralPane::AddDescriptions()
 
 void GeneralPane::UpdateDescriptionsUsingHardcoreStatus()
 {
-  const bool hardcore_enabled = AchievementManager::GetInstance().IsHardcoreModeActive();
+  // const bool hardcore_enabled = AchievementManager::GetInstance().IsHardcoreModeActive();
 
   static constexpr char TR_SPEEDLIMIT_DESCRIPTION[] =
       QT_TR_NOOP("Controls how fast emulation runs relative to the original hardware."
@@ -483,15 +483,15 @@ void GeneralPane::UpdateDescriptionsUsingHardcoreStatus()
       QT_TR_NOOP("<dolphin_emphasis>When Hardcore Mode is enabled, Speed Limit values less than "
                  "100% will be treated as 100%.</dolphin_emphasis>");
 
-  if (hardcore_enabled)
-  {
-    m_combobox_speedlimit->SetDescription(
-        tr("%1<br><br>%2")
-            .arg(tr(TR_SPEEDLIMIT_DESCRIPTION))
-            .arg(tr(TR_SPEEDLIMIT_RESTRICTION_IN_HARDCORE_DESCRIPTION)));
-  }
-  else
-  {
+  // if (hardcore_enabled)
+  // {
+  //   m_combobox_speedlimit->SetDescription(
+  //       tr("%1<br><br>%2")
+  //           .arg(tr(TR_SPEEDLIMIT_DESCRIPTION))
+  //           .arg(tr(TR_SPEEDLIMIT_RESTRICTION_IN_HARDCORE_DESCRIPTION)));
+  // }
+  // else
+  // {
     m_combobox_speedlimit->SetDescription(tr(TR_SPEEDLIMIT_DESCRIPTION));
-  }
+  // }
 }

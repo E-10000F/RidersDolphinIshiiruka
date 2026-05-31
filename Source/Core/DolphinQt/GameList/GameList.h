@@ -59,9 +59,9 @@ signals:
   void SelectionChanged(const std::shared_ptr<const UICommon::GameFile>& game_file);
   void OpenGeneralSettings();
   void OpenGraphicsSettings();
-#ifdef USE_RETRO_ACHIEVEMENTS
-  void OpenAchievementSettings();
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   void OpenAchievementSettings();
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
 private:
   void ShowHeaderContextMenu(const QPoint& pos);

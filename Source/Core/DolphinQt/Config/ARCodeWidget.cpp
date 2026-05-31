@@ -8,15 +8,15 @@
 
 #include <QCursor>
 #include <QHBoxLayout>
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include <QIcon>
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include <QIcon>
+// #endif  // USE_RETRO_ACHIEVEMENTS
 #include <QListWidget>
 #include <QMenu>
 #include <QPushButton>
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include <QStyle>
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include <QStyle>
+// #endif  // USE_RETRO_ACHIEVEMENTS
 #include <QVBoxLayout>
 
 #include "Common/FileUtil.h"
@@ -30,9 +30,9 @@
 #include "DolphinQt/Config/CheatWarningWidget.h"
 #include "DolphinQt/Config/HardcoreWarningWidget.h"
 #include "DolphinQt/QtUtils/NonDefaultQPushButton.h"
-#ifdef USE_RETRO_ACHIEVEMENTS
-#include "DolphinQt/Settings.h"
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+// #include "DolphinQt/Settings.h"
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
 ARCodeWidget::ARCodeWidget(std::string game_id, u16 game_revision, bool restart_required)
     : m_game_id(std::move(game_id)), m_game_revision(game_revision),
@@ -65,9 +65,9 @@ void ARCodeWidget::ChangeGame(std::string game_id, const u16 game_revision)
 void ARCodeWidget::CreateWidgets()
 {
   m_warning = new CheatWarningWidget(m_game_id, m_restart_required, this);
-#ifdef USE_RETRO_ACHIEVEMENTS
-  m_hc_warning = new HardcoreWarningWidget(this);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   m_hc_warning = new HardcoreWarningWidget(this);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   m_code_list = new QListWidget;
   m_code_add = new NonDefaultQPushButton(tr("&Add New Code..."));
   m_code_edit = new NonDefaultQPushButton(tr("&Edit Code..."));
@@ -86,9 +86,9 @@ void ARCodeWidget::CreateWidgets()
   auto* const layout = new QVBoxLayout{this};
 
   layout->addWidget(m_warning);
-#ifdef USE_RETRO_ACHIEVEMENTS
-  layout->addWidget(m_hc_warning);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   layout->addWidget(m_hc_warning);
+// #endif  // USE_RETRO_ACHIEVEMENTS
   layout->addWidget(m_code_list);
   layout->addLayout(button_layout);
 }
@@ -97,11 +97,11 @@ void ARCodeWidget::ConnectWidgets()
 {
   connect(m_warning, &CheatWarningWidget::OpenCheatEnableSettings, this,
           &ARCodeWidget::OpenGeneralSettings);
-#ifdef USE_RETRO_ACHIEVEMENTS
-  connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
-          &ARCodeWidget::OpenAchievementSettings);
-  connect(&Settings::Instance(), &Settings::EmulationStateChanged, this, &ARCodeWidget::UpdateList);
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//   connect(m_hc_warning, &HardcoreWarningWidget::OpenAchievementSettings, this,
+//           &ARCodeWidget::OpenAchievementSettings);
+//   connect(&Settings::Instance(), &Settings::EmulationStateChanged, this, &ARCodeWidget::UpdateList);
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
   connect(m_code_list, &QListWidget::itemChanged, this, &ARCodeWidget::OnItemChanged);
   connect(m_code_list, &QListWidget::itemSelectionChanged, this, &ARCodeWidget::OnSelectionChanged);
@@ -210,20 +210,20 @@ void ARCodeWidget::UpdateList()
     item->setCheckState(ar.enabled ? Qt::Checked : Qt::Unchecked);
     item->setData(Qt::UserRole, static_cast<int>(i));
 
-#ifdef USE_RETRO_ACHIEVEMENTS
-    const AchievementManager& achievement_manager = AchievementManager::GetInstance();
-
-    if (achievement_manager.IsHardcoreModeActive())
-    {
-      const QIcon approved_icon = style()->standardIcon(QStyle::SP_DialogYesButton);
-      const QIcon warning_icon = style()->standardIcon(QStyle::SP_MessageBoxWarning);
-
-      if (achievement_manager.IsApprovedARCode(ar, m_game_id, m_game_revision))
-        item->setIcon(approved_icon);
-      else
-        item->setIcon(warning_icon);
-    }
-#endif  // USE_RETRO_ACHIEVEMENTS
+// #ifdef USE_RETRO_ACHIEVEMENTS
+//     const AchievementManager& achievement_manager = AchievementManager::GetInstance();
+// 
+//     if (achievement_manager.IsHardcoreModeActive())
+//     {
+//       const QIcon approved_icon = style()->standardIcon(QStyle::SP_DialogYesButton);
+//       const QIcon warning_icon = style()->standardIcon(QStyle::SP_MessageBoxWarning);
+// 
+//       if (achievement_manager.IsApprovedARCode(ar, m_game_id, m_game_revision))
+//         item->setIcon(approved_icon);
+//       else
+//         item->setIcon(warning_icon);
+//     }
+// #endif  // USE_RETRO_ACHIEVEMENTS
 
     m_code_list->addItem(item);
   }
