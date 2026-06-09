@@ -156,7 +156,7 @@ private:
 
   void AddOptionsMenu();
   void AddToolsMenu();
-  void AddHelpMenu();
+  void AddAboutMenu();
   void AddMovieMenu();
   void AddJITMenu();
   void AddSymbolsMenu();

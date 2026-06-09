@@ -43,9 +43,9 @@ NetPlaySetupDialog::NetPlaySetupDialog(const GameListModel& game_list_model, QWi
   const std::string traversal_choice = Config::Get(Config::NETPLAY_TRAVERSAL_CHOICE);
   const int connect_port = Config::Get(Config::NETPLAY_CONNECT_PORT);
   const int host_port = Config::Get(Config::NETPLAY_HOST_PORT);
-  const int host_listen_port = Config::Get(Config::NETPLAY_LISTEN_PORT);
-  const bool enable_chunked_upload_limit = Config::Get(Config::NETPLAY_ENABLE_CHUNKED_UPLOAD_LIMIT);
-  const u32 chunked_upload_limit = Config::Get(Config::NETPLAY_CHUNKED_UPLOAD_LIMIT);
+//  const int host_listen_port = Config::Get(Config::NETPLAY_LISTEN_PORT);
+//  const bool enable_chunked_upload_limit = Config::Get(Config::NETPLAY_ENABLE_CHUNKED_UPLOAD_LIMIT);
+//  const u32 chunked_upload_limit = Config::Get(Config::NETPLAY_CHUNKED_UPLOAD_LIMIT);
 #ifdef USE_UPNP
   const bool use_upnp = Config::Get(Config::NETPLAY_USE_UPNP);
 
@@ -57,8 +57,8 @@ NetPlaySetupDialog::NetPlaySetupDialog(const GameListModel& game_list_model, QWi
   m_connect_port_box->setValue(connect_port);
   m_host_port_box->setValue(host_port);
 
-  m_host_force_port_box->setValue(host_listen_port);
-  m_host_force_port_box->setEnabled(false);
+//  m_host_force_port_box->setValue(host_listen_port);
+//  m_host_force_port_box->setEnabled(false);
 
   m_host_server_browser->setChecked(use_index);
 
@@ -66,15 +66,15 @@ NetPlaySetupDialog::NetPlaySetupDialog(const GameListModel& game_list_model, QWi
   m_host_server_region->setCurrentIndex(
       m_host_server_region->findData(QString::fromStdString(index_region)));
 
-  m_host_server_name->setEnabled(use_index);
-  m_host_server_name->setText(QString::fromStdString(index_name));
+//  m_host_server_name->setEnabled(use_index);
+//  m_host_server_name->setText(QString::fromStdString(index_name));
 
-  m_host_server_password->setEnabled(use_index);
-  m_host_server_password->setText(QString::fromStdString(index_password));
+//  m_host_server_password->setEnabled(use_index);
+//  m_host_server_password->setText(QString::fromStdString(index_password));
 
-  m_host_chunked_upload_limit_check->setChecked(enable_chunked_upload_limit);
-  m_host_chunked_upload_limit_box->setValue(chunked_upload_limit);
-  m_host_chunked_upload_limit_box->setEnabled(enable_chunked_upload_limit);
+//  m_host_chunked_upload_limit_check->setChecked(enable_chunked_upload_limit);
+//  m_host_chunked_upload_limit_box->setValue(chunked_upload_limit);
+//  m_host_chunked_upload_limit_box->setEnabled(enable_chunked_upload_limit);
 
   OnConnectionTypeChanged(m_connection_type->currentIndex());
 
@@ -135,13 +135,13 @@ void NetPlaySetupDialog::CreateMainLayout()
   auto* host_layout = new QGridLayout;
   m_host_port_label = new QLabel(tr("Port:"));
   m_host_port_box = new QSpinBox;
-  m_host_force_port_check = new QCheckBox(tr("Force Listen Port:"));
-  m_host_force_port_box = new QSpinBox;
-  m_host_chunked_upload_limit_check = new QCheckBox(tr("Limit Chunked Upload Speed:"));
-  m_host_chunked_upload_limit_box = new QSpinBox;
+//  m_host_force_port_check = new QCheckBox(tr("Force Listen Port:"));
+//  m_host_force_port_box = new QSpinBox;
+//  m_host_chunked_upload_limit_check = new QCheckBox(tr("Limit Chunked Upload Speed:"));
+//  m_host_chunked_upload_limit_box = new QSpinBox;
   m_host_server_browser = new QCheckBox(tr("Show in server browser"));
-  m_host_server_name = new QLineEdit;
-  m_host_server_password = new QLineEdit;
+//  m_host_server_name = new QLineEdit;
+//  m_host_server_password = new QLineEdit;
   m_host_server_region = new QComboBox;
 
 #ifdef USE_UPNP
@@ -151,18 +151,18 @@ void NetPlaySetupDialog::CreateMainLayout()
   m_host_button = new NonDefaultQPushButton(tr("Host"));
 
   m_host_port_box->setMaximum(65535);
-  m_host_force_port_box->setMaximum(65535);
-  m_host_chunked_upload_limit_box->setRange(1, 1000000);
-  m_host_chunked_upload_limit_box->setSingleStep(100);
-  m_host_chunked_upload_limit_box->setSuffix(QStringLiteral(" kbps"));
+//  m_host_force_port_box->setMaximum(65535);
+//  m_host_chunked_upload_limit_box->setRange(1, 1000000);
+//  m_host_chunked_upload_limit_box->setSingleStep(100);
+//  m_host_chunked_upload_limit_box->setSuffix(QStringLiteral(" kbps"));
 
-  m_host_chunked_upload_limit_check->setToolTip(tr(
-      "This will limit the speed of chunked uploading per client, which is used for save sync."));
+//  m_host_chunked_upload_limit_check->setToolTip(tr(
+//      "This will limit the speed of chunked uploading per client, which is used for save sync."));
 
-  m_host_server_name->setToolTip(tr("Name of your session shown in the server browser"));
-  m_host_server_name->setPlaceholderText(tr("Name"));
-  m_host_server_password->setToolTip(tr("Password for joining your game (leave empty for none)"));
-  m_host_server_password->setPlaceholderText(tr("Password"));
+//  m_host_server_name->setToolTip(tr("Name of your session shown in the server browser"));
+//  m_host_server_name->setPlaceholderText(tr("Name"));
+//  m_host_server_password->setToolTip(tr("Password for joining your game (leave empty for none)"));
+//  m_host_server_password->setPlaceholderText(tr("Password"));
 
   for (const auto& region : NetPlayIndex::GetRegions())
   {
@@ -178,13 +178,13 @@ void NetPlaySetupDialog::CreateMainLayout()
 #endif
   host_layout->addWidget(m_host_server_browser, 1, 0);
   host_layout->addWidget(m_host_server_region, 1, 1);
-  host_layout->addWidget(m_host_server_name, 1, 2);
-  host_layout->addWidget(m_host_server_password, 1, 3);
+//  host_layout->addWidget(m_host_server_name, 1, 2);
+//  host_layout->addWidget(m_host_server_password, 1, 3);
   host_layout->addWidget(m_host_games, 2, 0, 1, -1);
-  host_layout->addWidget(m_host_force_port_check, 3, 0);
-  host_layout->addWidget(m_host_force_port_box, 3, 1, Qt::AlignLeft);
-  host_layout->addWidget(m_host_chunked_upload_limit_check, 4, 0);
-  host_layout->addWidget(m_host_chunked_upload_limit_box, 4, 1, Qt::AlignLeft);
+//  host_layout->addWidget(m_host_force_port_check, 3, 0);
+//  host_layout->addWidget(m_host_force_port_box, 3, 1, Qt::AlignLeft);
+//  host_layout->addWidget(m_host_chunked_upload_limit_check, 4, 0);
+//  host_layout->addWidget(m_host_chunked_upload_limit_box, 4, 1, Qt::AlignLeft);
   host_layout->addWidget(m_host_button, 4, 3, 2, 1, Qt::AlignRight);
 
   host_widget->setLayout(host_layout);
@@ -225,18 +225,18 @@ void NetPlaySetupDialog::ConnectWidgets()
 
   connect(m_host_games, &QListWidget::itemDoubleClicked, this, &NetPlaySetupDialog::accept);
 
-  connect(m_host_force_port_check, &QCheckBox::toggled,
-          [this](bool value) { m_host_force_port_box->setEnabled(value); });
-  connect(m_host_chunked_upload_limit_check, &QCheckBox::toggled, this, [this](bool value) {
-    m_host_chunked_upload_limit_box->setEnabled(value);
-    SaveSettings();
-  });
-  connect(m_host_chunked_upload_limit_box, &QSpinBox::valueChanged, this,
-          &NetPlaySetupDialog::SaveSettings);
+//  connect(m_host_force_port_check, &QCheckBox::toggled,
+//          [this](bool value) { m_host_force_port_box->setEnabled(value); });
+//  connect(m_host_chunked_upload_limit_check, &QCheckBox::toggled, this, [this](bool value) {
+//    m_host_chunked_upload_limit_box->setEnabled(value);
+//    SaveSettings();
+//  });
+//  connect(m_host_chunked_upload_limit_box, &QSpinBox::valueChanged, this,
+//          &NetPlaySetupDialog::SaveSettings);
 
   connect(m_host_server_browser, &QCheckBox::toggled, this, &NetPlaySetupDialog::SaveSettings);
-  connect(m_host_server_name, &QLineEdit::textChanged, this, &NetPlaySetupDialog::SaveSettings);
-  connect(m_host_server_password, &QLineEdit::textChanged, this, &NetPlaySetupDialog::SaveSettings);
+//  connect(m_host_server_name, &QLineEdit::textChanged, this, &NetPlaySetupDialog::SaveSettings);
+//  connect(m_host_server_password, &QLineEdit::textChanged, this, &NetPlaySetupDialog::SaveSettings);
   connect(m_host_server_region,
           static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this,
           &NetPlaySetupDialog::SaveSettings);
@@ -256,8 +256,8 @@ void NetPlaySetupDialog::ConnectWidgets()
           &NetPlaySetupDialog::ResetTraversalHost);
   connect(m_host_server_browser, &QCheckBox::toggled, this, [this](bool value) {
     m_host_server_region->setEnabled(value);
-    m_host_server_name->setEnabled(value);
-    m_host_server_password->setEnabled(value);
+//    m_host_server_name->setEnabled(value);
+//    m_host_server_password->setEnabled(value);
   });
 }
 
@@ -276,21 +276,21 @@ void NetPlaySetupDialog::SaveSettings()
   Config::SetBaseOrCurrent(Config::NETPLAY_USE_UPNP, m_host_upnp->isChecked());
 #endif
 
-  if (m_host_force_port_check->isChecked())
-    Config::SetBaseOrCurrent(Config::NETPLAY_LISTEN_PORT,
-                             static_cast<u16>(m_host_force_port_box->value()));
+//  if (m_host_force_port_check->isChecked())
+//    Config::SetBaseOrCurrent(Config::NETPLAY_LISTEN_PORT,
+//                             static_cast<u16>(m_host_force_port_box->value()));
 
-  Config::SetBaseOrCurrent(Config::NETPLAY_ENABLE_CHUNKED_UPLOAD_LIMIT,
-                           m_host_chunked_upload_limit_check->isChecked());
-  Config::SetBaseOrCurrent(Config::NETPLAY_CHUNKED_UPLOAD_LIMIT,
-                           m_host_chunked_upload_limit_box->value());
+//  Config::SetBaseOrCurrent(Config::NETPLAY_ENABLE_CHUNKED_UPLOAD_LIMIT,
+//                           m_host_chunked_upload_limit_check->isChecked());
+//  Config::SetBaseOrCurrent(Config::NETPLAY_CHUNKED_UPLOAD_LIMIT,
+//                           m_host_chunked_upload_limit_box->value());
 
   Config::SetBaseOrCurrent(Config::NETPLAY_USE_INDEX, m_host_server_browser->isChecked());
   Config::SetBaseOrCurrent(Config::NETPLAY_INDEX_REGION,
                            m_host_server_region->currentData().toString().toStdString());
-  Config::SetBaseOrCurrent(Config::NETPLAY_INDEX_NAME, m_host_server_name->text().toStdString());
-  Config::SetBaseOrCurrent(Config::NETPLAY_INDEX_PASSWORD,
-                           m_host_server_password->text().toStdString());
+//  Config::SetBaseOrCurrent(Config::NETPLAY_INDEX_NAME, m_host_server_name->text().toStdString());
+//  Config::SetBaseOrCurrent(Config::NETPLAY_INDEX_PASSWORD,
+//                           m_host_server_password->text().toStdString());
 }
 
 void NetPlaySetupDialog::OnConnectionTypeChanged(int index)
@@ -303,8 +303,8 @@ void NetPlaySetupDialog::OnConnectionTypeChanged(int index)
 #ifdef USE_UPNP
   m_host_upnp->setHidden(index != 0);
 #endif
-  m_host_force_port_check->setHidden(index == 0);
-  m_host_force_port_box->setHidden(index == 0);
+//  m_host_force_port_check->setHidden(index == 0);
+//  m_host_force_port_box->setHidden(index == 0);
 
   m_reset_traversal_button->setHidden(index == 0);
 
@@ -340,11 +340,11 @@ void NetPlaySetupDialog::accept()
       return;
     }
 
-    if (m_host_server_browser->isChecked() && m_host_server_name->text().isEmpty())
-    {
-      ModalMessageBox::critical(this, tr("Error"), tr("You must provide a name for your session!"));
-      return;
-    }
+//    if (m_host_server_browser->isChecked() && m_host_server_name->text().isEmpty())
+//    {
+//      ModalMessageBox::critical(this, tr("Error"), tr("You must provide a name for your session!"));
+//      return;
+//    }
 
     if (m_host_server_browser->isChecked() &&
         m_host_server_region->currentData().toString().isEmpty())

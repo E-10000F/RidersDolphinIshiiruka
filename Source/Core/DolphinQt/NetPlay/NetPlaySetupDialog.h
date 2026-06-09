@@ -66,13 +66,13 @@ private:
   QSpinBox* m_host_port_box;
   QListWidget* m_host_games;
   QPushButton* m_host_button;
-  QCheckBox* m_host_force_port_check;
-  QSpinBox* m_host_force_port_box;
-  QCheckBox* m_host_chunked_upload_limit_check;
-  QSpinBox* m_host_chunked_upload_limit_box;
+  // QCheckBox* m_host_force_port_check;
+  // QSpinBox* m_host_force_port_box;
+  // QCheckBox* m_host_chunked_upload_limit_check;
+  // QSpinBox* m_host_chunked_upload_limit_box;
   QCheckBox* m_host_server_browser;
-  QLineEdit* m_host_server_name;
-  QLineEdit* m_host_server_password;
+  // QLineEdit* m_host_server_name;
+  // QLineEdit* m_host_server_password;
   QComboBox* m_host_server_region;
 
 #ifdef USE_UPNP

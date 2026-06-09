@@ -268,7 +268,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
   }
   else if (SConfig::GetInstance().GetGameID() == "GXSRTE")
   {
-    discord_presence.largeImageKey = "sonicriderste";
+    discord_presence.largeImageKey = "sonicriderste2";
     discord_presence.largeImageText = "Sonic Riders: Tournament Edition";
     discord_presence.details = "Sonic Riders: Tournament Edition";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
@@ -284,7 +284,7 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
   }
   else if (SConfig::GetInstance().GetGameID() == "GDXE8P")
   {
-    discord_presence.largeImageKey = "sonicridersdx";
+    discord_presence.largeImageKey = "sonicridersdx2";
     discord_presence.largeImageText = "Sonic Riders DX";
     discord_presence.details = "Sonic Riders DX";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
@@ -292,7 +292,15 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
   }
   else if (SConfig::GetInstance().GetGameID() == "SRDX8P")
   {
-    discord_presence.largeImageKey = "sonicridersdx";
+    discord_presence.largeImageKey = "sonicridersdx2";
+    discord_presence.largeImageText = "Sonic Riders DX";
+    discord_presence.details = "Sonic Riders DX";
+    discord_presence.smallImageKey = "dolphin_logo_big_thin";
+    discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
+  }
+  else if (SConfig::GetInstance().GetGameID() == "SRDE8P")
+  {
+    discord_presence.largeImageKey = "sonicridersdx2";
     discord_presence.largeImageText = "Sonic Riders DX";
     discord_presence.details = "Sonic Riders DX";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
@@ -333,8 +341,8 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
   else if (SConfig::GetInstance().GetGameID() == "RS9X8P")
   {
     discord_presence.largeImageKey = "sonicriderszg_pal2";
-    discord_presence.largeImageText = "Sonic Riders Project-Z";
-    discord_presence.details = "Sonic Riders Project-Z";
+    discord_presence.largeImageText = "Sonic Riders Anti-Gravity";
+    discord_presence.details = "Sonic Riders Anti-Gravity";
     discord_presence.smallImageKey = "dolphin_logo_big_thin";
     discord_presence.smallImageText = "Riders Dolphin Ishiiruka is an emulator optimized for Sonic Riders.";
   }
@@ -363,7 +371,12 @@ void UpdateDiscordPresence(int party_size, SecretType type, const std::string& s
 // #endif  // USE_RETRO_ACHIEVEMENTS
   if (party_size > 0)
   {
-    if (party_size < 4)
+    if (party_size == 1) {
+      discord_presence.state = "Buffer Practicing";
+      // discord_presence.partySize = party_size;
+      // discord_presence.partyMax = 4;
+    }
+    else if (party_size > 1 && party_size < 4)
     {
       discord_presence.state = "In a party";
       discord_presence.partySize = party_size;

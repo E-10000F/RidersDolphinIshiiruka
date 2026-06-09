@@ -92,7 +92,7 @@ MenuBar::MenuBar(QWidget* parent) : QMenuBar(parent)
   AddViewMenu();
   AddJITMenu();
   AddSymbolsMenu();
-  AddHelpMenu();
+  AddAboutMenu();
 
   connect(&Settings::Instance(), &Settings::EmulationStateChanged, this,
           [=, this](Core::State state) { OnEmulationStateChanged(state); });
@@ -666,9 +666,9 @@ void MenuBar::InstallUpdateManually()
   updater->CheckForUpdate();
 }
 
-void MenuBar::AddHelpMenu()
+void MenuBar::AddAboutMenu()
 {
-  QMenu* help_menu = addMenu(tr("&Help"));
+  QMenu* help_menu = addMenu(tr("&About"));
 
   QAction* website = help_menu->addAction(tr("&Website"));
   connect(website, &QAction::triggered, this,
@@ -677,28 +677,28 @@ void MenuBar::AddHelpMenu()
   connect(documentation, &QAction::triggered, this, [] {
     QDesktopServices::openUrl(QUrl(QStringLiteral("https://dolphin-emu.org/docs/guides")));
   });
-  QAction* github = help_menu->addAction(tr("&GitHub Repository"));
-  connect(github, &QAction::triggered, this, [] {
-    QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/dolphin-emu/dolphin")));
-  });
+  // QAction* github = help_menu->addAction(tr("&GitHub Repository"));
+  // connect(github, &QAction::triggered, this, [] {
+  //   QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/E-10000F/RidersDolphinIshiiruka")));
+  // });
   QAction* bugtracker = help_menu->addAction(tr("&Bug Tracker"));
   connect(bugtracker, &QAction::triggered, this, [] {
     QDesktopServices::openUrl(
         QUrl(QStringLiteral("https://bugs.dolphin-emu.org/projects/emulator")));
   });
 
-  if (AutoUpdateChecker::SystemSupportsAutoUpdates())
-  {
-    help_menu->addSeparator();
+  // if (AutoUpdateChecker::SystemSupportsAutoUpdates())
+  // {
+  //   help_menu->addSeparator();
 
-    help_menu->addAction(tr("&Check for Updates..."), this, &MenuBar::InstallUpdateManually);
-  }
+  //   help_menu->addAction(tr("&Check for Updates..."), this, &MenuBar::InstallUpdateManually);
+  // }
 
-#ifndef __APPLE__
+// #ifndef __APPLE__
   help_menu->addSeparator();
-#endif
+// #endif
 
-  help_menu->addAction(tr("&About"), this, &MenuBar::ShowAboutDialog);
+  help_menu->addAction(tr("&Riders Dolphin Ishiiruka"), this, &MenuBar::ShowAboutDialog);
 }
 
 // void MenuBar::AddGameListTypeSection(QMenu* view_menu)

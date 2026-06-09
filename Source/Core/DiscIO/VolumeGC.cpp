@@ -167,9 +167,9 @@ const BlobReader& VolumeGC::GetBlobReader() const
 
 Platform VolumeGC::GetVolumeType() const
 {
-  if (m_is_triforce)
-    return Platform::Triforce;
-  else
+  // if (m_is_triforce)
+  //   return Platform::Triforce;
+  // else
     return Platform::GameCubeDisc;
 }
 

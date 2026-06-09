@@ -311,7 +311,7 @@ void SConfig::LoadDefaults()
 
   auto& system = Core::System::GetInstance();
   system.SetIsWii(false);
-  system.SetIsTriforce(false);
+  // system.SetIsTriforce(false);
 
   ResetRunningGameMetadata();
 }
@@ -335,7 +335,7 @@ struct SetGameMetadata
   {
     *region = disc.volume->GetRegion();
     system.SetIsWii(disc.volume->GetVolumeType() == DiscIO::Platform::WiiDisc);
-    system.SetIsTriforce(disc.volume->GetVolumeType() == DiscIO::Platform::Triforce);
+    // system.SetIsTriforce(disc.volume->GetVolumeType() == DiscIO::Platform::Triforce);
     config->m_disc_booted_from_game_list = true;
     config->SetRunningGameMetadata(*disc.volume, disc.volume->GetGamePartition());
     return true;
@@ -449,8 +449,8 @@ bool SConfig::SetPathsAndGameMetadata(Core::System& system, const BootParameters
   if (m_region == DiscIO::Region::Unknown)
     m_region = Config::Get(Config::MAIN_FALLBACK_REGION);
 
-  if (system.IsTriforce())
-    m_region = DiscIO::Region::DEV;
+  // if (system.IsTriforce())
+  //   m_region = DiscIO::Region::DEV;
 
   // Set up paths
   const std::string region_dir = Config::GetDirectoryForRegion(Config::ToGameCubeRegion(m_region));

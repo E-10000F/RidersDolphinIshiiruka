@@ -125,11 +125,11 @@ void DVDInterface::DoState(PointerWrap& p)
 
   m_adpcm_decoder.DoState(p);
 
-  if (m_system.IsTriforce())
-  {
-    AMMediaboard::DoState(p);
-    p.DoMarker("AMMediaboard");
-  }
+  // if (m_system.IsTriforce())
+  // {
+  //   AMMediaboard::DoState(p);
+  //   p.DoMarker("AMMediaboard");
+  // }
 }
 
 size_t DVDInterface::ProcessDTKSamples(s16* target_samples, size_t target_block_count,
@@ -289,16 +289,16 @@ void DVDInterface::Init()
   u64 userdata = PackFinishExecutingCommandUserdata(ReplyType::DTK, DIInterruptType::TCINT);
   core_timing.ScheduleEvent(0, m_finish_executing_command, userdata);
 
-  if (m_system.IsTriforce())
-  {
-    AMMediaboard::Init();
+  // if (m_system.IsTriforce())
+  // {
+  //   AMMediaboard::Init();
 
-    // The Triforce IPL expects the cover to be closed
-    m_DICVR.Hex = 0;
-    // The Triforce IPL checks this bit to set the physical memory to
-    // either 50MB(unset) or 24MB(set)
-    m_DICFG.Hex |= 8;
-  }
+  //   // The Triforce IPL expects the cover to be closed
+  //   m_DICVR.Hex = 0;
+  //   // The Triforce IPL checks this bit to set the physical memory to
+  //   // either 50MB(unset) or 24MB(set)
+  //   m_DICFG.Hex |= 8;
+  // }
 }
 
 // Resets state on the MN102 chip in the drive itself, but not the DI registers exposed on the
@@ -349,10 +349,10 @@ void DVDInterface::Shutdown()
 {
   m_system.GetDVDThread().Stop();
 
-  if (m_system.IsTriforce())
-  {
-    AMMediaboard::Shutdown();
-  }
+  // if (m_system.IsTriforce())
+  // {
+  //   AMMediaboard::Shutdown();
+  // }
 }
 
 static u64 GetDiscEndOffset(const DiscIO::VolumeDisc& disc)
@@ -725,15 +725,15 @@ bool DVDInterface::CheckReadPreconditions()
   }
 
   // SegaBoot doesn't read the Disc ID
-  if (!m_system.IsTriforce())
-  {
-    if (m_drive_state == DriveState::DiscIdNotRead)
-    {
-      ERROR_LOG_FMT(DVDINTERFACE, "Disc id not read.");
-      SetDriveError(DriveError::NoDiscID);
-      return false;
-    }
-  }
+  // if (!m_system.IsTriforce())
+  // {
+  //   if (m_drive_state == DriveState::DiscIdNotRead)
+  //   {
+  //     ERROR_LOG_FMT(DVDINTERFACE, "Disc id not read.");
+  //     SetDriveError(DriveError::NoDiscID);
+  //     return false;
+  //   }
+  // }
   return true;
 }
 
@@ -784,21 +784,21 @@ void DVDInterface::ExecuteCommand(ReplyType reply_type)
   DIInterruptType interrupt_type = DIInterruptType::TCINT;
   bool command_handled_by_thread = false;
 
-  if (m_system.IsTriforce())
-  {
-    if (!AMMediaboard::ExecuteCommand(m_DICMDBUF, &m_DIIMMBUF, m_DIMAR, m_DILENGTH))
-    {
-      // Transfer is done
-      m_DICR.TSTART = 0;
-      m_DIMAR += m_DILENGTH;
-      m_DILENGTH = 0;
-      GenerateDIInterrupt(DIInterruptType::TCINT);
-      m_error_code = DriveError::None;
-      return;
-    }
-    // Normal read command pass on to normal handling
-    m_DICMDBUF[0] <<= 24;
-  }
+  // if (m_system.IsTriforce())
+  // {
+  //   if (!AMMediaboard::ExecuteCommand(m_DICMDBUF, &m_DIIMMBUF, m_DIMAR, m_DILENGTH))
+  //   {
+  //     // Transfer is done
+  //     m_DICR.TSTART = 0;
+  //     m_DIMAR += m_DILENGTH;
+  //     m_DILENGTH = 0;
+  //     GenerateDIInterrupt(DIInterruptType::TCINT);
+  //     m_error_code = DriveError::None;
+  //     return;
+  //   }
+  //   // Normal read command pass on to normal handling
+  //   m_DICMDBUF[0] <<= 24;
+  // }
 
   // DVDLowRequestError needs access to the error code set by the previous command
   if (static_cast<DICommand>(m_DICMDBUF[0] >> 24) != DICommand::RequestError)

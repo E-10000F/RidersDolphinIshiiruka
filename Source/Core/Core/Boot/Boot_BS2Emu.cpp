@@ -230,16 +230,16 @@ bool CBoot::RunApploader(Core::System& system, const Core::CPUThreadGuard& guard
 
   branch_watch.SetRecordingActive(guard, resume_branch_watch);
 
-  if (system.IsTriforce())
-  {
-    auto& memory = system.GetMemory();
+  // if (system.IsTriforce())
+  // {
+  //   auto& memory = system.GetMemory();
 
-    AMMediaboard::InitDIMM(volume);
+  //   AMMediaboard::InitDIMM(volume);
 
-    // Triforce disc register obfuscation
-    AMMediaboard::InitKeys(memory.Read_U32(0), memory.Read_U32(4), memory.Read_U32(8));
-    AMMediaboard::FirmwareMap(false);
-  }
+  //   // Triforce disc register obfuscation
+  //   AMMediaboard::InitKeys(memory.Read_U32(0), memory.Read_U32(4), memory.Read_U32(8));
+  //   AMMediaboard::FirmwareMap(false);
+  // }
 
   return true;
 }

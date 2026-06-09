@@ -375,11 +375,11 @@ void NetworkWidget::Update()
   m_socket_table->setDisabled(false);
   m_socket_table->setRowCount(0);
   m_ssl_table->setRowCount(0);
-  if (system.IsTriforce())
-  {
-    UpdateTriforceSocketTable();
-  }
-  else if (system.IsWii())
+  // if (system.IsTriforce())
+  // {
+  //   UpdateTriforceSocketTable();
+  // }
+  if (system.IsWii())
   {
     m_ssl_table->setDisabled(false);
     UpdateWiiSocketTable(system);

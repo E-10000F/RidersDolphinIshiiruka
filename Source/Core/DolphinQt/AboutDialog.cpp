@@ -43,7 +43,7 @@ Built off of: Dolphin-2603a<br><br>
 
 <p>
 Riders Dolphin Ishiiruka is a free and open-source GameCube and Wii emulator<br>
-optimized for the games and mods of Sonic Riders(2006) and Sonic Riders Zero Gravity.
+optimized for the games Sonic Riders (2006) and Sonic Riders: Zero Gravity and their respective mods.
 </p>
 
 <p>

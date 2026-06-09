@@ -148,10 +148,10 @@ void ExpansionInterfaceManager::Init(const Sram* override_sram)
 
   // Automatically connect the Triforce Baseboard in Triforce mode
   EXIDeviceType sp1_device = Config::Get(Config::MAIN_SERIAL_PORT_1);
-  if (m_system.IsTriforce())
-  {
-    sp1_device = EXIDeviceType::Baseboard;
-  }
+  // if (m_system.IsTriforce())
+  // {
+  //   sp1_device = EXIDeviceType::Baseboard;
+  // }
 
   m_channels[SlotToEXIChannel(Slot::SP1)]->AddDevice(sp1_device, SlotToEXIDevice(Slot::SP1));
   m_channels[SlotToEXIChannel(Slot::SP2)]->AddDevice(Config::Get(Config::MAIN_SERIAL_PORT_2),
