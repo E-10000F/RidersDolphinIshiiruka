@@ -165,7 +165,7 @@ private:
   QAction* m_golf_mode_overlay_action;
   QAction* m_fixed_delay_action;
   QAction* m_hide_remote_gbas_action;
-  // QCheckBox* m_brawlmusic_off;
+  QAction* m_enable_savestates_action;
   QCheckBox* m_spectator_mode;
   QPushButton* m_quit_button;
   QSplitter* m_splitter;

@@ -5,21 +5,21 @@
 
 #include "DolphinQt/Config/Mapping/MappingWidget.h"
 
-class QHBoxLayout;
-
-class HotkeyGBA final : public MappingWidget
-{
-  Q_OBJECT
-public:
-  explicit HotkeyGBA(MappingWindow* window);
-
-  InputConfig* GetConfig() override;
-
-private:
-  void LoadSettings() override;
-  void SaveSettings() override;
-  void CreateMainLayout();
-
-  // Main
-  QHBoxLayout* m_main_layout;
-};
+// class QHBoxLayout;
+// 
+// class HotkeyGBA final : public MappingWidget
+// {
+//   Q_OBJECT
+// public:
+//   explicit HotkeyGBA(MappingWindow* window);
+// 
+//   InputConfig* GetConfig() override;
+// 
+// private:
+//   void LoadSettings() override;
+//   void SaveSettings() override;
+//   void CreateMainLayout();
+// 
+//   // Main
+//   QHBoxLayout* m_main_layout;
+// };

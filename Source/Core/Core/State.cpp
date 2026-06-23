@@ -45,6 +45,7 @@
 #include "Core/NetPlayProto.h"
 #include "Core/PowerPC/PowerPC.h"
 #include "Core/System.h"
+#include "Core/Config/NetplaySettings.h"
 
 #include "UICommon/UICommon.h"
 
@@ -204,10 +205,13 @@ static bool CheckIfStateLoadIsAllowed(Core::System& system)
   if (!Core::IsRunningOrStarting(system))
     return false;
 
-  if (NetPlay::IsNetPlayRunning())
-  {
-    OSD::AddMessage("Loading savestates is disabled in Netplay to prevent desyncs");
-    return false;
+  if (NetPlay::IsNetPlayRunning()) {
+    if (Config::Get(Config::NETPLAY_ENABLE_SAVESTATES) == true) {
+      return true;
+    } else {
+      OSD::AddMessage("Loading savestates is disabled in Netplay to prevent desyncs");
+      return false;
+    }
   }
 
   // if (AchievementManager::GetInstance().IsHardcoreModeActive())

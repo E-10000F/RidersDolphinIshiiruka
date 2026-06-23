@@ -235,6 +235,8 @@ void NetPlayDialog::CreateMainLayout()
   m_record_input_action->setCheckable(true);
   m_golf_mode_overlay_action = m_other_menu->addAction(tr("Show Golf Mode Overlay"));
   m_golf_mode_overlay_action->setCheckable(true);
+  m_enable_savestates_action = m_other_menu->addAction(tr("Enable Savestates"));
+  m_enable_savestates_action->setCheckable(true);
   // m_hide_remote_gbas_action = m_other_menu->addAction(tr("Hide Remote GBAs"));
   // m_hide_remote_gbas_action->setCheckable(true);
 
@@ -441,6 +443,7 @@ void NetPlayDialog::ConnectWidgets()
   connect(m_host_input_authority_action, &QAction::toggled, this, &NetPlayDialog::SaveSettings);
   connect(m_golf_mode_action, &QAction::toggled, this, &NetPlayDialog::SaveSettings);
   connect(m_golf_mode_overlay_action, &QAction::toggled, this, &NetPlayDialog::SaveSettings);
+  connect(m_enable_savestates_action, &QAction::toggled, this, &NetPlayDialog::SaveSettings);
   connect(m_fixed_delay_action, &QAction::toggled, this, &NetPlayDialog::SaveSettings);
   // connect(m_hide_remote_gbas_action, &QAction::toggled, this, &NetPlayDialog::SaveSettings);
   connect(m_spectator_mode, &QCheckBox::toggled, this, &NetPlayDialog::SaveSettings);
@@ -909,8 +912,8 @@ void NetPlayDialog::SetOptionsEnabled(bool enabled)
     m_strict_settings_sync_action->setEnabled(enabled);
     m_host_input_authority_action->setEnabled(enabled);
     m_golf_mode_action->setEnabled(enabled);
+    m_enable_savestates_action->setEnabled(enabled);
     m_fixed_delay_action->setEnabled(enabled);
-    // m_brawlmusic_off->setEnabled(enabled);
     m_spectator_mode->setEnabled(enabled);
   }
 
@@ -1199,6 +1202,7 @@ void NetPlayDialog::LoadSettings()
   const bool golf_mode_overlay = Config::Get(Config::NETPLAY_GOLF_MODE_OVERLAY);
   // const bool hide_remote_gbas = Config::Get(Config::NETPLAY_HIDE_REMOTE_GBAS);
   const bool spectator_mode = Config::Get(Config::NETPLAY_SPECTATOR_MODE);
+  const bool enable_savestates = Config::Get(Config::NETPLAY_ENABLE_SAVESTATES);
 
   m_minimum_buffer_size_box->setValue(minimum_buffer_size);
   m_player_buffer_size_box->setValue(player_buffer_size);
@@ -1215,6 +1219,7 @@ void NetPlayDialog::LoadSettings()
   m_record_input_action->setChecked(record_inputs);
   m_strict_settings_sync_action->setChecked(strict_settings_sync);
   m_golf_mode_overlay_action->setChecked(golf_mode_overlay);
+  m_enable_savestates_action->setChecked(enable_savestates);
   // m_hide_remote_gbas_action->setChecked(hide_remote_gbas);
 
   m_spectator_mode->setChecked(spectator_mode);
@@ -1262,6 +1267,7 @@ void NetPlayDialog::SaveSettings()
   Config::SetBase(Config::NETPLAY_GOLF_MODE_OVERLAY, m_golf_mode_overlay_action->isChecked());
   // Config::SetBase(Config::NETPLAY_HIDE_REMOTE_GBAS, m_hide_remote_gbas_action->isChecked());
   Config::SetBase(Config::NETPLAY_SPECTATOR_MODE, m_spectator_mode->isChecked());
+  Config::SetBase(Config::NETPLAY_ENABLE_SAVESTATES, m_enable_savestates_action->isChecked());
 
   std::string network_mode;
   if (m_fixed_delay_action->isChecked())

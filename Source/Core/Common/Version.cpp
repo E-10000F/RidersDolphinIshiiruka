@@ -10,7 +10,7 @@
 namespace Common
 {
 #define EMULATOR_NAME "Riders Dolphin Ishiiruka"
-#define EMULATOR_VER "Beta 2-2603a"
+#define EMULATOR_VER "2603a"
 
 #ifdef _DEBUG
 #define BUILD_TYPE_STR "Debug "

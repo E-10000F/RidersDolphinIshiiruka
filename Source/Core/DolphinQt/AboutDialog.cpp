@@ -30,10 +30,9 @@ AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent)
       QStringLiteral(R"(
 <p style='font-size:38pt; font-weight:400;'>Riders Dolphin Ishiiruka</p>
 
-<p style='font-size:18pt;'>%VERSION_STRING%</p>
+<p style='font-size:18pt;'>Built off of: Dolphin-2603a</p>
 
 <p style='font-size: small;'>
-Built off of: Dolphin-2603a<br><br>
 %QT_VERSION%
 </p>
 
