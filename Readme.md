@@ -1,3 +1,34 @@
+# Riders Dolphin Ishiiruka
+
+![Untitled-1](https://github.com/user-attachments/assets/9dd25bc7-a19a-45de-b076-44de284ed69f)
+
+This fork is a *heavily* modified version of the Dolphin Emulator based off of version "2603a" (Yes, the name Ishiiruka is for swag) designed for the use of Sonic Riders(2006) and Sonic Riders Zero Gravity (+ Mods) exclusively (It *can* play other games, just not recommended).
+Several features from base Dolphin have been removed or made unaccessible for the sake of optimization and/or to avoid users tinkering into settings that could cause issues in performance.
+
+The following list are some of the things that were removed/made unaccessible:
+
+  * Dual Core in its entirety.
+  * Auto Updater System.
+  * Usage Statistics Report System.
+  * Audio Stretching Settings.
+  * GBA Emulation Core and all internal settings.
+  * Triforce Emulation Core and all internal settings.
+  * CPU Clock and Memory Override Settings.
+  * "Specialized" and "Exclusive Ubershares" Shader Compilation settings.
+  * All Development focused tools (FIFO Player, Debugging UI and its features).
+  * Savedata sharing/loading in netplay.
+
+And many more that aren't as important, however it wasn't all removing ofc, i've added my own fair share of features and other stuff like:
+
+  * Comes with the most optimal settings for low-end devices out of the box.
+  * A dedicated "Netplay Setup" button on the toolbar.
+  * Custom Discord Rich Presence support for (at the time of writing) ALL Sonic Riders Games and Mods.
+  * Automatic copying the netplay lobby code when creating a netplay session.
+  * Separated Minimum Buffer and Player Buffer in the netplay window.
+  * Spectator mode toggle in the netplay window.
+  * Savestates toggle in the netplay window's "Other" tab.
+  * .INI files with gecko codes and the most optimal settings for (again, at the time of writing) all Sonic Riders Games and Mods.
+
 # Dolphin - A GameCube and Wii Emulator
 
 [Homepage](https://dolphin-emu.org/) | [Project Site](https://github.com/dolphin-emu/dolphin) | [Buildbot](https://dolphin.ci/) | [Forums](https://forums.dolphin-emu.org/) | [Wiki](https://wiki.dolphin-emu.org/) | [GitHub Wiki](https://github.com/dolphin-emu/dolphin/wiki) | [Issue Tracker](https://bugs.dolphin-emu.org/projects/emulator/issues) | [Coding Style](https://github.com/dolphin-emu/dolphin/blob/master/Contributing.md) | [Transifex Page](https://app.transifex.com/dolphinemu/dolphin-emu/dashboard/) | [Analytics](https://mon.dolphin-emu.org/)
