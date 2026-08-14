@@ -11,7 +11,6 @@
 #include <type_traits>
 
 #include "Common/CommonTypes.h"
-#include "Core/NetPlayServer.h"
 
 namespace Core
 {

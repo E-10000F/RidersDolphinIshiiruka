@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2016 Jeremy Newton -->
+<component type="desktop-application">
+  <id>org.RidersDolphinIshiiruka.dolphin-emu</id>
+  <name>Riders Dolphin Ishiiruka</name>
+  <developer id="org.riders-dolphin-ishiiruka-emu">
+    <name>Dolphin Emulator Project</name>
+  </developer>
+  <summary>GameCube and Wii Emulator specified for Sonic Riders games.</summary>
+  <metadata_license>CC-BY-SA-3.0</metadata_license>
+  <project_license>GPL-2.0+</project_license>
+  <content_rating type="oars-1.0"/>
+  <description><p>A fork of Dolphin Emulator 2603a optimized for Sonic Riders(2006), Sonic Riders Zero Gravity and their mods.</p></description>
+  <launchable type="desktop-id">riders-dolphin-ishiiruka.desktop</launchable>
+  <provides>
+    <binary>riders-dolphin-ishiiruka</binary>
+    <id>riders-dolphin-ishiiruka.desktop</id>
+  </provides>
+</component>
